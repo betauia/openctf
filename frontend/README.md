@@ -25,7 +25,7 @@ Logins come from `.env.dev`. The backend creates both accounts on startup:
 Add the example challenges:
 
 ```sh
-cat backend/seed.sql | docker compose exec -T database psql -U openctf -d openctf
+cat backend/seed/challenges.sql | docker compose exec -T database psql -U openctf -d openctf
 ```
 
 ## Commands
