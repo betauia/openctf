@@ -6,11 +6,33 @@ export type User = {
   rank: number;
 };
 
+export type Player = {
+  id: string;
+  username: string;
+  score: number;
+  rank: number;
+};
+
 export type Member = {
   id: string;
   username: string;
   score: number;
   solves: number;
+};
+
+export type MemberDetail = {
+  id: string;
+  username: string;
+  score: number;
+  team_id: string | null;
+  team: string | null;
+  solves: {
+    challenge_id: string;
+    challenge: string;
+    category: string;
+    points: number;
+    solved_at: string;
+  }[];
 };
 
 export type Team = {
@@ -29,53 +51,6 @@ export type MyTeam = Team & {
   invite_code?: string;
 };
 
-export type PublicSettings = {
-  ctf_name: string;
-  ctf_start: string | null;
-  ctf_end: string | null;
-  registration: boolean;
-  max_team_size: number;
-  rules: string;
-  theme: ThemeId;
-  updated_at: string;
-};
-
-export type ThemeId = "uiactf" | "betauia";
-
-export type Challenge = {
-  id: string;
-  title: string;
-  description?: string | null;
-  author?: string | null;
-  points: number;
-  category: string;
-  difficulty: string;
-  solves: number;
-  connection_info?: string | null;
-  docker_image?: string | null;
-  docker_port: number;
-  is_visible: boolean;
-};
-
-export type ChallengeFile = {
-  id: string;
-  filename: string;
-};
-
-export type SubmitResult = {
-  correct: boolean;
-  challenge_id: string | null;
-  points: number;
-};
-
-export type Solve = {
-  uid: string;
-  username: string;
-  team_id: string | null;
-  team: string | null;
-  solved_at: string;
-};
-
 export type ActivityEntry = {
   challenge_id: string;
   username: string;
@@ -83,38 +58,6 @@ export type ActivityEntry = {
   category: string;
   points: number;
   solved_at: string;
-};
-
-export type MemberDetail = {
-  id: string;
-  username: string;
-  score: number;
-  team_id: string | null;
-  team: string | null;
-  solves: {
-    challenge_id: string;
-    challenge: string;
-    category: string;
-    points: number;
-    solved_at: string;
-  }[];
-};
-
-export type Instance = {
-  id: string;
-  name: string;
-  image: string;
-  status: string;
-  provider: string;
-  created_at: string;
-  host_ip: string | null;
-  host_port: string | null;
-};
-
-export type ScoreSeries = {
-  team_id: string;
-  team_name: string;
-  points: { at: string; score: number }[];
 };
 
 export type Progress = {
@@ -128,6 +71,60 @@ export type Comparison = {
   missing: { id: string; title: string; category: string; points: number }[];
 };
 
+export type Challenge = {
+  id: string;
+  title: string;
+  description?: string | null;
+  author?: string | null;
+  points: number;
+  category: string;
+  difficulty: string;
+  solves: number;
+  connection_info?: string | null;
+  docker_image?: string | null;
+  docker_port: number;
+  files: string[];
+  is_visible: boolean;
+};
+
+export type ChallengeFile = {
+  id: string;
+  filename: string;
+};
+
+export type Solve = {
+  uid: string;
+  username: string;
+  team_id: string | null;
+  team: string | null;
+  solved_at: string;
+};
+
+export type SubmitResult = {
+  correct: boolean;
+  challenge_id: string | null;
+  points: number;
+};
+
+export type ScoreSeries = {
+  team_id: string;
+  team_name: string;
+  points: { at: string; score: number }[];
+};
+
+export type PublicSettings = {
+  ctf_name: string;
+  ctf_start: string | null;
+  ctf_end: string | null;
+  registration: boolean;
+  max_team_size: number;
+  rules: string;
+  theme: ThemeId;
+  updated_at: string;
+};
+
+export type ThemeId = "uiactf" | "betauia";
+
 export type SolveEvent = {
   challenge_id: string;
   challenge: string;
@@ -140,9 +137,13 @@ export type SolveEvent = {
   solved_at: string;
 };
 
-export type Player = {
+export type Instance = {
   id: string;
-  username: string;
-  score: number;
-  rank: number;
+  name: string;
+  image: string;
+  status: string;
+  provider: string;
+  created_at: string;
+  host_ip: string | null;
+  host_port: string | null;
 };

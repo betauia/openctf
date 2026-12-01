@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { CAT_ICON } from "#library/categories.js";
+  import Avatar from "#components/ui/Avatar.svelte";
+  import CategoryIcon from "#components/ui/CategoryIcon.svelte";
+  import EmptyState from "#components/ui/EmptyState.svelte";
+  import { challengesHref } from "#library/filters.js";
   import type { MemberDetail } from "#library/types.js";
-  import { fmt, initial, timeAgo } from "#library/utils.js";
+  import { formatLabel, timeAgo } from "#library/utils.js";
   import { ArrowLeft, ArrowRight, Users } from "lucide-svelte";
 
   let { member }: { member: MemberDetail } = $props();
@@ -14,9 +17,7 @@
   </button>
 
   <section class="card p-6 flex items-center gap-5">
-    <div class="avatar w-16 h-16 text-2xl rounded-lg">
-      {initial(member.username)}
-    </div>
+    <Avatar name={member.username} size="xl" />
     <div class="flex-1 min-w-0">
       <h1 class="m-0 text-2xl font-bold text-text truncate">
         {member.username}
@@ -52,28 +53,22 @@
   <section class="card overflow-hidden">
     <div class="px-5 pt-4 pb-3 card-title">Solves</div>
     {#if member.solves.length === 0}
-      <div class="text-center py-10 text-xs text-text/25 border-t border-text/5">No solves yet</div>
+      <EmptyState divided>No solves yet</EmptyState>
     {:else}
       {#each member.solves as solve (solve.challenge_id)}
-        {@const Icon = CAT_ICON[solve.category]}
         <a
-          href="/challenges?open={solve.challenge_id}"
+          href={challengesHref({ open: solve.challenge_id })}
           title="Open {solve.challenge}"
           class="group flex items-center gap-4 px-5 py-3 border-t border-text/5 no-underline
             transition-colors duration-100 hover:bg-text/4"
         >
-          <span
-            class="flex items-center justify-center w-8 h-8 rounded-md shrink-0 cat-{solve.category}"
-            title={fmt(solve.category)}
-          >
-            {#if Icon}<Icon size="0.875rem" />{/if}
-          </span>
+          <CategoryIcon category={solve.category} />
           <div class="flex-1 min-w-0">
             <div class="text-body font-medium text-muted-text truncate group-hover:text-text">
               {solve.challenge}
             </div>
             <div class="text-label text-text/30 mt-0.5">
-              {fmt(solve.category)}
+              {formatLabel(solve.category)}
             </div>
           </div>
           <span class="text-body font-bold text-pts tabular-nums">

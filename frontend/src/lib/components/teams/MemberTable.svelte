@@ -1,18 +1,10 @@
 <script lang="ts">
+  import Avatar from "#components/ui/Avatar.svelte";
+  import Tag from "#components/ui/Tag.svelte";
   import type { Member } from "#library/types.js";
-  import { initial } from "#library/utils.js";
   import { Crown, UserPlus, X } from "lucide-svelte";
 
-  let {
-    members,
-    teamScore,
-    meId,
-    captainId,
-    maxTeamSize = null,
-    onselect,
-    onkick,
-    oncaptain,
-  }: {
+  type Props = {
     members: Member[];
     teamScore: number;
     meId: string;
@@ -21,9 +13,24 @@
     onselect: (member: Member) => void;
     onkick?: (member: Member) => void;
     oncaptain?: (member: Member) => void;
-  } = $props();
+  };
+  let { members, teamScore, meId, captainId, maxTeamSize = null, onselect, onkick, oncaptain }: Props = $props();
 
   let openSlots = $derived(maxTeamSize ? Math.max(0, maxTeamSize - members.length) : 0);
+
+  function selectOnEnter(e: KeyboardEvent, member: Member) {
+    if (e.key === "Enter") onselect(member);
+  }
+
+  function makeCaptain(e: MouseEvent, member: Member) {
+    e.stopPropagation();
+    if (confirm(`Make ${member.username} captain? You will lose captain rights.`)) oncaptain?.(member);
+  }
+
+  function kick(e: MouseEvent, member: Member) {
+    e.stopPropagation();
+    if (confirm(`Remove ${member.username} from the team?`)) onkick?.(member);
+  }
 </script>
 
 <section class="card overflow-hidden">
@@ -35,19 +42,17 @@
   </div>
 
   {#each members as member (member.id)}
-    {@const pct = teamScore ? Math.round((member.score / teamScore) * 100) : 0}
+    {@const share = teamScore ? Math.round((member.score / teamScore) * 100) : 0}
     {@const isMe = member.id === meId}
     <div
       role="button"
       tabindex="0"
       onclick={() => onselect(member)}
-      onkeydown={(e) => e.key === "Enter" && onselect(member)}
+      onkeydown={(e) => selectOnEnter(e, member)}
       class="group flex items-center gap-4 px-5 py-3 border-t border-text/5 cursor-pointer
         transition-colors duration-100 hover:bg-text/3"
     >
-      <div class="avatar w-9 h-9 text-body rounded-md">
-        {initial(member.username)}
-      </div>
+      <Avatar name={member.username} size="lg" />
 
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
@@ -65,9 +70,7 @@
             </span>
           {/if}
           {#if isMe}
-            <span class="text-3xs tracking-[0.1em] text-accent bg-accent/12 border border-accent/28 py-px px-1.5">
-              you
-            </span>
+            <Tag label="you" />
           {/if}
         </div>
         <div class="text-label text-text/30 mt-0.5">
@@ -78,10 +81,10 @@
 
       <div class="hidden sm:flex items-center gap-2.5 w-40">
         <div class="flex-1 h-1 rounded-full bg-background overflow-hidden">
-          <div class="h-full rounded-full bg-accent" style="width: {pct}%"></div>
+          <div class="h-full rounded-full bg-accent" style="width: {share}%"></div>
         </div>
         <span class="text-2xs text-text/30 w-8 text-right tabular-nums">
-          {pct}%
+          {share}%
         </span>
       </div>
 
@@ -94,10 +97,7 @@
           {#if !isMe}
             {#if oncaptain}
               <button
-                onclick={(e) => {
-                  e.stopPropagation();
-                  if (confirm(`Make ${member.username} captain? You will lose captain rights.`)) oncaptain(member);
-                }}
+                onclick={(e) => makeCaptain(e, member)}
                 title="Make captain"
                 aria-label="Make {member.username} captain"
                 class="opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center justify-center w-7 h-7
@@ -109,10 +109,7 @@
             {/if}
             {#if onkick}
               <button
-                onclick={(e) => {
-                  e.stopPropagation();
-                  if (confirm(`Remove ${member.username} from the team?`)) onkick(member);
-                }}
+                onclick={(e) => kick(e, member)}
                 title="Remove from team"
                 aria-label="Remove {member.username}"
                 class="opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center justify-center w-7 h-7

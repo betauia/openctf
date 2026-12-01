@@ -13,7 +13,7 @@ import {
   Image,
 } from "lucide-svelte";
 
-export const CAT_ICON: Record<string, typeof Globe> = {
+export const CATEGORY_ICONS: Record<string, typeof Globe> = {
   web: Globe,
   pwn: Brain,
   crypto: Lock,

@@ -1,50 +1,50 @@
 <script lang="ts">
-  import { invalidateAll, replaceState } from "$app/navigation";
+  import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
   import ChallengeTable from "#components/challenges/ChallengeTable.svelte";
-  import FlagField, { type FlagResult } from "#components/challenges/FlagField.svelte";
+  import FilterMenu from "#components/challenges/FilterMenu.svelte";
+  import FlagField from "#components/challenges/FlagField.svelte";
+  import type { FlagResult } from "#components/challenges/FlagField.svelte";
   import Sidebar from "#components/challenges/Sidebar.svelte";
   import StatCards from "#components/challenges/StatCards.svelte";
+  import SearchInput from "#components/ui/SearchInput.svelte";
   import * as api from "#library/api.js";
-  import { Search } from "lucide-svelte";
+  import { challengesHref, matchesFilter, readFilter } from "#library/filters.js";
+  import type { ChallengeFilter } from "#library/filters.js";
+  import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
 
   let search = $state("");
-  let activeCat = $state(page.url.searchParams.get("cat") ?? "all");
-  let openId = $state(page.url.searchParams.get("open"));
-
+  let url = $derived(page.shallow?.url ?? page.url);
+  let filter = $derived(readFilter(url.searchParams));
+  let activeCat = $derived(filter.cat ?? "all");
+  let openId = $derived(url.searchParams.get("open"));
   let solved = $derived(new Set(data.solvedIds));
-  let open = $derived(data.challenges.find((c) => c.id === openId));
+  let solvedCount = $derived(data.challenges.filter((c) => solved.has(c.id)).length);
+  let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
 
   let matching = $derived(
     data.challenges
       .map((c, i) => ({ ...c, n: i + 1 }))
       .filter(
-        (c) =>
-          (activeCat === "all" || c.category === activeCat) && c.title.toLowerCase().includes(search.toLowerCase()),
+        (c) => matchesFilter(c, filter, solved.has(c.id)) && c.title.toLowerCase().includes(search.toLowerCase()),
       ),
   );
+
+  function navigate(next: ChallengeFilter, open: string | null = openId) {
+    goto(challengesHref({ ...next, open }), { shallow: true, replace: true });
+  }
 
   async function submitFlag(flag: string, challengeId?: string): Promise<FlagResult> {
     try {
       const result = await api.submitFlag(flag, challengeId);
       if (!result.correct) return { ok: false, message: "Incorrect flag, try again." };
-      await invalidateAll();
       return { ok: true, message: result.points ? `Correct! +${result.points} points` : "Already solved" };
     } catch (e) {
-      return { ok: false, message: e instanceof Error ? e.message : "Submission failed." };
-    }
-  }
-
-  function close() {
-    openId = null;
-    if (page.url.searchParams.has("open")) {
-      const url = new URL(page.url.href);
-      url.searchParams.delete("open");
-      replaceState(url, {});
+      return { ok: false, message: errorMessage(e, "Submission failed.") };
     }
   }
 </script>
@@ -52,7 +52,7 @@
 <svelte:head><title>Challenges - OpenCTF</title></svelte:head>
 
 <div class="flex flex-col md:flex-row h-page mt-nav text-muted-text">
-  <Sidebar challenges={data.challenges} {solved} bind:activeCat />
+  <Sidebar challenges={data.challenges} {solved} {activeCat} onselect={(cat) => navigate({ ...filter, cat })} />
 
   <main class="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden bg-raised">
     <StatCards
@@ -61,38 +61,29 @@
       teams={data.teams}
       players={data.players}
       settings={data.settings}
-      solvedCount={data.challenges.filter((c) => solved.has(c.id)).length}
+      {solvedCount}
       total={data.challenges.length}
     />
 
     <div class="flex flex-wrap items-center gap-3 px-4 pt-3 pb-1 shrink-0">
-      <label
-        class="flex items-center gap-2 w-full sm:w-55 h-[2.125rem] px-3 rounded-md bg-background border
-          border-text/10 transition-colors duration-100 focus-within:border-accent/60 cursor-text"
-      >
-        <Search size="0.8125rem" class="shrink-0 text-text/30" />
-        <input
-          type="text"
-          placeholder="Search challenges..."
-          bind:value={search}
-          class="flex-1 min-w-0 bg-transparent border-none outline-none p-0 text-xs text-muted-text"
-        />
-      </label>
+      <FilterMenu challenges={data.challenges} {filter} shown={matching.length} onchange={navigate} />
 
-      <FlagField label="Flag" placeholder="CTF&lbrace;submit_flag_here&rbrace;" onsubmit={(flag) => submitFlag(flag)} />
+      <SearchInput bind:value={search} placeholder="Search challenges..." class="w-full sm:w-55" />
+      <FlagField label="Flag" placeholder="CTF&lbrace;submit_flag_here&rbrace;" onsubmit={submitFlag} />
     </div>
 
-    <ChallengeTable rows={matching} {solved} onselect={(c) => (openId = c.id)} />
+    <ChallengeTable rows={matching} {solved} onselect={(c) => navigate(filter, c.id)} />
   </main>
 </div>
 
-{#if open}
-  {#key open.id}
+{#if openChallenge}
+  {#key openChallenge.id}
     <ChallengeModal
-      challenge={open}
-      solved={solved.has(open.id)}
-      onclose={close}
-      onsubmit={(flag) => submitFlag(flag, open?.id)}
+      challenge={openChallenge}
+      solved={solved.has(openChallenge.id)}
+      onclose={() => navigate(filter, null)}
+      onfilter={(next) => navigate(next, null)}
+      onsubmit={(flag) => submitFlag(flag, openChallenge?.id)}
     />
   {/key}
 {/if}

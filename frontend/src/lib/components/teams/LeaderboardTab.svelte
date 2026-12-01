@@ -1,6 +1,7 @@
 <script lang="ts">
+  import Avatar from "#components/ui/Avatar.svelte";
+  import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
-  import { initial } from "#library/utils.js";
   import { Users } from "lucide-svelte";
 
   let { teams, myTeam }: { teams: Team[]; myTeam: Team | null } = $props();
@@ -23,22 +24,22 @@
           duration-100 hover:bg-text/3 {mine ? 'bg-accent/5' : ''}"
       >
         <span
-          class="w-7 text-center text-xs font-bold tabular-nums
-            {team.rank === 1 ? 'text-pts' : team.rank <= 3 ? 'text-text/60' : 'text-text/25'}"
+          class={[
+            "w-7 text-center text-xs font-bold tabular-nums",
+            team.rank === 1 && "text-pts",
+            team.rank !== 1 && team.rank <= 3 && "text-text/60",
+            team.rank > 3 && "text-text/25",
+          ]}
         >
           {team.rank}
         </span>
-        <div class="avatar w-9 h-9 text-body rounded-md">
-          {initial(team.name)}
-        </div>
+        <Avatar name={team.name} size="lg" />
         <div class="flex-1 min-w-0 flex items-center gap-2">
           <span class="text-body font-medium truncate {mine ? 'text-accent' : 'text-muted-text'}">
             {team.name}
           </span>
           {#if mine}
-            <span class="text-3xs tracking-[0.1em] text-accent bg-accent/12 border border-accent/28 py-px px-1.5">
-              your team
-            </span>
+            <Tag label="your team" />
           {/if}
         </div>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-label text-text/35 w-24">

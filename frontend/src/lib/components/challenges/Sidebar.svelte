@@ -1,25 +1,26 @@
 <script lang="ts">
-  import { CAT_ICON } from "#library/categories.js";
+  import { CATEGORY_ICONS } from "#library/categories.js";
   import type { Challenge } from "#library/types.js";
-  import { fmt } from "#library/utils.js";
+  import { formatLabel } from "#library/utils.js";
   import { Hash } from "lucide-svelte";
 
   let {
     challenges,
     solved,
-    activeCat = $bindable(),
-  }: { challenges: Challenge[]; solved: Set<string>; activeCat: string } = $props();
+    activeCat,
+    onselect,
+  }: { challenges: Challenge[]; solved: Set<string>; activeCat: string; onselect: (cat: string) => void } = $props();
 
   let entries = $derived(
     ["all", ...new Set(challenges.map((c) => c.category))].map((cat) => {
-      const inCat = cat === "all" ? challenges : challenges.filter((c) => c.category === cat);
-      const done = inCat.filter((c) => solved.has(c.id)).length;
+      const inCategory = cat === "all" ? challenges : challenges.filter((c) => c.category === cat);
+      const solvedCount = inCategory.filter((c) => solved.has(c.id)).length;
       return {
         cat,
-        label: cat === "all" ? "All" : fmt(cat),
-        total: inCat.length,
-        pct: inCat.length > 0 ? (done / inCat.length) * 100 : 0,
-        Icon: cat === "all" ? Hash : CAT_ICON[cat],
+        label: cat === "all" ? "All" : formatLabel(cat),
+        total: inCategory.length,
+        pct: inCategory.length > 0 ? (solvedCount / inCategory.length) * 100 : 0,
+        Icon: cat === "all" ? Hash : CATEGORY_ICONS[cat],
       };
     }),
   );
@@ -31,10 +32,12 @@
 >
   {#each entries as { cat, label, total, pct, Icon } (cat)}
     <button
-      onclick={() => (activeCat = cat)}
-      class="group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none border-none
-        bg-transparent text-text/45 cursor-pointer text-left md:w-full transition-colors duration-100 hover:bg-text/3"
-      class:active={activeCat === cat}
+      onclick={() => onselect(cat)}
+      class={[
+        "group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none border-none",
+        "bg-transparent text-text/45 cursor-pointer text-left md:w-full transition-colors duration-100 hover:bg-text/3",
+        activeCat === cat && "active",
+      ]}
     >
       <div class="flex items-center gap-2 md:gap-2.5 md:mb-2 whitespace-nowrap">
         <div

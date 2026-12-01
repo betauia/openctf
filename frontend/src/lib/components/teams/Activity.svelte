@@ -1,6 +1,9 @@
 <script lang="ts">
+  import Avatar from "#components/ui/Avatar.svelte";
+  import EmptyState from "#components/ui/EmptyState.svelte";
+  import { challengesHref } from "#library/filters.js";
   import type { ActivityEntry } from "#library/types.js";
-  import { initial, timeAgo } from "#library/utils.js";
+  import { timeAgo } from "#library/utils.js";
   import { ArrowRight } from "lucide-svelte";
 
   let { entries, error = null }: { entries: ActivityEntry[]; error?: string | null } = $props();
@@ -17,18 +20,16 @@
     {#if error}
       <div class="text-center py-10 text-xs text-wrong/70">{error}</div>
     {:else if entries.length === 0}
-      <div class="text-center py-10 text-xs text-text/25">No solves yet</div>
+      <EmptyState>No solves yet</EmptyState>
     {:else}
       {#each entries as entry (entry.username + entry.challenge_id)}
         <a
-          href="/challenges?open={entry.challenge_id}"
+          href={challengesHref({ open: entry.challenge_id })}
           title="Open {entry.challenge}"
           class="group flex items-center gap-3 py-2.5 px-5 border-t border-text/5 no-underline
             transition-colors duration-100 hover:bg-text/4"
         >
-          <div class="avatar w-7 h-7 text-label rounded">
-            {initial(entry.username)}
-          </div>
+          <Avatar name={entry.username} size="sm" />
           <div class="flex items-center flex-wrap gap-1.5 text-xs flex-1 min-w-0">
             <span class="text-muted-text font-semibold">{entry.username}</span>
             <span class="text-text/30">solved</span>

@@ -1,26 +1,22 @@
 <script lang="ts">
+  import { formatDateTime } from "#library/utils.js";
   import { ArrowLeft } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
 
-  let rows = $derived(
-    data.instance
-      ? [
-          { label: "Image", value: data.instance.image },
-          { label: "Status", value: data.instance.status },
-          { label: "Provider", value: data.instance.provider },
-          { label: "Created", value: new Date(data.instance.created_at).toLocaleString() },
-          {
-            label: "Host",
-            value:
-              data.instance.host_ip && data.instance.host_port
-                ? `${data.instance.host_ip}:${data.instance.host_port}`
-                : "—",
-          },
-        ]
-      : [],
-  );
+  let rows = $derived.by(() => {
+    const instance = data.instance;
+    if (!instance) return [];
+    const host = instance.host_ip && instance.host_port ? `${instance.host_ip}:${instance.host_port}` : "—";
+    return [
+      { label: "Image", value: instance.image },
+      { label: "Status", value: instance.status },
+      { label: "Provider", value: instance.provider },
+      { label: "Created", value: formatDateTime(instance.created_at) },
+      { label: "Host", value: host },
+    ];
+  });
 </script>
 
 <svelte:head>

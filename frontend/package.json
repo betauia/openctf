@@ -16,8 +16,13 @@
     "build": "svelte-kit sync && vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "test:layout": "playwright test",
-    "test:layout:docker": "docker run --rm --network host -e OCTF_USER -e OCTF_PASS -e OCTF_URL -v \"$PWD\":/app -w /app mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test",
+    "test": "playwright test",
+    "test:layout": "playwright test layout --project=chromium",
+    "test:flows": "playwright test flows public",
+    "test:report": "playwright show-report",
+    "test:docker": "docker run --rm --network host -e OCTF_USER -e OCTF_PASS -e OCTF_URL -v \"$PWD\":/app -w /app mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test",
+    "test:layout:docker": "docker run --rm --network host -e OCTF_USER -e OCTF_PASS -e OCTF_URL -v \"$PWD\":/app -w /app mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test layout --project=chromium",
+    "test:flows:docker": "docker run --rm --network host -e OCTF_USER -e OCTF_PASS -e OCTF_URL -v \"$PWD\":/app -w /app mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test flows public",
     "format": "prettier --write ."
   },
   "dependencies": {
