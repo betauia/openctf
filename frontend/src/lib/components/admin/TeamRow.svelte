@@ -1,6 +1,7 @@
 <script lang="ts">
   import CopyButton from "#components/CopyButton.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
+  import Tag from "#components/ui/Tag.svelte";
   import type { AdminTeam } from "#library/types.js";
   import { Ban, Eye, EyeOff, Pencil, ShieldCheck, Trash2 } from "lucide-svelte";
 
@@ -99,14 +100,10 @@
           {team.name}
         </a>
         {#if team.banned}
-          <span class="text-3xs tracking-[0.1em] text-wrong bg-wrong/10 border border-wrong/30 py-px px-1.5">
-            banned
-          </span>
+          <Tag label="banned" tone="wrong" />
         {/if}
         {#if team.hidden}
-          <span class="text-3xs tracking-[0.1em] text-text/50 bg-text/5 border border-text/15 py-px px-1.5">
-            hidden
-          </span>
+          <Tag label="hidden" tone="muted" />
         {/if}
       </div>
     {/if}

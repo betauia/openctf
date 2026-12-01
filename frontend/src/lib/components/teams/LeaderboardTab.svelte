@@ -41,6 +41,9 @@
           {#if mine}
             <Tag label="your team" />
           {/if}
+          {#if team.banned}
+            <Tag label="banned" tone="wrong" />
+          {/if}
         </div>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-label text-text/35 w-24">
           <Users size="0.6875rem" />
