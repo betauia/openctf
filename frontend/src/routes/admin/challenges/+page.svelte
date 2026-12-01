@@ -81,14 +81,6 @@
           onchange={(value) => (visibility = value)}
           class="w-[15rem]"
         />
-        {#if filter.cat}
-          <button
-            onclick={() => toggleCategory(filter.cat!)}
-            class="p-0 bg-transparent border-none text-label text-accent cursor-pointer hover:underline"
-          >
-            Clear {formatLabel(filter.cat)}
-          </button>
-        {/if}
       </div>
 
       {#if shown.length === 0}
