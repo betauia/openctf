@@ -2,10 +2,27 @@
   import { page } from "$app/state";
   import { ArrowLeft, House } from "lucide-svelte";
 
+  const NOT_FOUND_JOKES = [
+    "This page is hidden better than the flag. Unlike the flag, it doesn't exist.",
+    "You found a 404. Sadly, it's worth 0 points.",
+    "We ran strings on this URL. Nothing.",
+    "This route was rm -rf'd before the CTF started.",
+    "Nice recon, but there's nothing to exploit here.",
+    "Even the OSINT team couldn't find this page.",
+    "The flag is not in this page. Neither is the page.",
+    "Segmentation fault (page dumped).",
+    "No flag here. Try harder, but somewhere else.",
+    "This page was solved by nobody, because it doesn't exist.",
+  ];
+
   let notFound = $derived(page.status === 404);
+  let joke = $derived.by(() => {
+    page.url.pathname;
+    return NOT_FOUND_JOKES[Math.floor(Math.random() * NOT_FOUND_JOKES.length)];
+  });
 </script>
 
-<svelte:head><title>{page.status} - OpenCTF</title></svelte:head>
+<svelte:head><title>{page.status} | OpenCTF</title></svelte:head>
 
 <div class="min-h-page mt-nav bg-raised text-text flex items-center justify-center px-6">
   <div class="w-full max-w-[28rem] card rounded-xl p-8 text-center">
@@ -14,7 +31,7 @@
       {notFound ? "Page not found" : "Something went wrong"}
     </h1>
     <p class="m-0 mt-2 text-body leading-[1.7] text-text/45">
-      {notFound ? "There's nothing at this address." : (page.error?.message ?? "An unexpected error occurred.")}
+      {notFound ? joke : (page.error?.message ?? "An unexpected error occurred.")}
     </p>
     <div class="flex items-center justify-center gap-2 mt-6">
       <button

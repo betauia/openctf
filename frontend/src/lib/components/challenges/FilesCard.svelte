@@ -4,14 +4,18 @@
   import { errorMessage } from "#library/utils.js";
   import { Download, File } from "lucide-svelte";
 
-  let { challengeId, files }: { challengeId: string; files: ChallengeFile[] } = $props();
+  let {
+    challengeId,
+    files,
+    admin = false,
+  }: { challengeId: string; files: ChallengeFile[]; admin?: boolean } = $props();
 
   let error = $state("");
 
   async function download(file: ChallengeFile) {
     error = "";
     try {
-      await api.downloadFile(challengeId, file);
+      await api.downloadFile(challengeId, file, admin);
     } catch (e) {
       error = errorMessage(e, "Download failed.");
     }

@@ -23,7 +23,7 @@
   }
 </script>
 
-<svelte:head><title>Teams - OpenCTF</title></svelte:head>
+<svelte:head><title>Teams | OpenCTF</title></svelte:head>
 
 <div class="flex flex-col h-page mt-nav bg-raised text-muted-text">
   {#if data.member.error}

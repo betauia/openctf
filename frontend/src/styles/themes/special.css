@@ -6,4 +6,6 @@
   --color-correct-dark: #388e3c; /** Darker shade of correct color **/
   --color-wrong: #ef5350; /** Wrong flag feedback **/
   --color-wrong-dark: #c62828; /** Darker shade of wrong color **/
+  --color-warning: #ffa726; /** Countdown in its last hour **/
+  --color-upcoming: #26c6da; /** Countdown before the CTF starts **/
 }

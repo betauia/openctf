@@ -4,7 +4,7 @@
   let { data }: PageProps = $props();
 </script>
 
-<svelte:head><title>Rules — {data.settings.ctf_name}</title></svelte:head>
+<svelte:head><title>Rules | {data.settings.ctf_name}</title></svelte:head>
 
 <div class="min-h-page mt-nav bg-raised text-text">
   <div class="max-w-[48rem] mx-auto p-6 flex flex-col gap-4">

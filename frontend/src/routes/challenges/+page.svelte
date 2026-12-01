@@ -5,15 +5,13 @@
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
   import ChallengeTable from "#components/challenges/ChallengeTable.svelte";
   import FilterMenu from "#components/challenges/FilterMenu.svelte";
-  import FlagField from "#components/challenges/FlagField.svelte";
-  import type { FlagResult } from "#components/challenges/FlagField.svelte";
+  import FlagField, { submitFlag } from "#components/challenges/FlagField.svelte";
   import Sidebar from "#components/challenges/Sidebar.svelte";
   import StatCards from "#components/challenges/StatCards.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
-  import * as api from "#library/api.js";
   import { challengesHref, matchesFilter, readFilter } from "#library/filters.js";
   import type { ChallengeFilter } from "#library/filters.js";
-  import { errorMessage } from "#library/utils.js";
+
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -47,19 +45,9 @@
     openTab = tab;
     navigate(filter, id);
   }
-
-  async function submitFlag(flag: string, challengeId?: string): Promise<FlagResult> {
-    try {
-      const result = await api.submitFlag(flag, challengeId);
-      if (!result.correct) return { ok: false, message: "Incorrect flag, try again." };
-      return { ok: true, message: result.points ? `Correct! +${result.points} points` : "Already solved" };
-    } catch (e) {
-      return { ok: false, message: errorMessage(e, "Submission failed.") };
-    }
-  }
 </script>
 
-<svelte:head><title>Challenges - OpenCTF</title></svelte:head>
+<svelte:head><title>Challenges | OpenCTF</title></svelte:head>
 
 <div class="flex flex-col md:flex-row h-page mt-nav text-muted-text">
   <Sidebar challenges={data.challenges} {solved} {activeCat} onselect={(cat) => navigate({ ...filter, cat })} />

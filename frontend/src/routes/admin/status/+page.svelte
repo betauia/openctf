@@ -18,7 +18,7 @@
   });
 </script>
 
-<svelte:head><title>Admin: Status</title></svelte:head>
+<svelte:head><title>Admin | Status</title></svelte:head>
 
 <div>
   <div class="max-w-[75rem] mx-auto p-6 flex flex-col gap-4">

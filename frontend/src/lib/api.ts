@@ -113,8 +113,8 @@ export const challengeFiles = (challengeId: string) => get<ChallengeFile[]>(`/ch
 export const submitFlag = (flag: string, challenge_id?: string) =>
   post<SubmitResult>("/challenges/submit", { flag, challenge_id });
 
-export async function downloadFile(challengeId: string, file: ChallengeFile) {
-  const response = await authed("GET", `/challenges/${challengeId}/files/${file.id}`);
+export async function downloadFile(challengeId: string, file: ChallengeFile, admin = false) {
+  const response = await authed("GET", `${admin ? "/admin" : ""}/challenges/${challengeId}/files/${file.id}`);
   const url = URL.createObjectURL(await response.blob());
   const link = Object.assign(document.createElement("a"), { href: url, download: file.filename });
   link.click();
@@ -126,6 +126,8 @@ export const updateAdminTeam = (id: string, body: { name?: string; banned?: bool
   patch<Ok>(`/admin/teams/${id}`, body);
 export const deleteAdminTeam = (id: string) => del<Ok>(`/admin/teams/${id}`);
 export const adminChallenges = () => get<AdminChallenge[]>("/admin/challenges");
+export const adminChallengeFiles = (challengeId: string) =>
+  get<ChallengeFile[]>(`/admin/challenges/${challengeId}/files`);
 
 export const listInstances = () => get<Instance[]>("/admin/instances");
 export const createInstance = (challenge_id: string) => post<Instance>("/instances", { challenge_id });

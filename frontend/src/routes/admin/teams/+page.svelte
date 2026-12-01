@@ -40,7 +40,7 @@
   }
 </script>
 
-<svelte:head><title>Admin: Teams</title></svelte:head>
+<svelte:head><title>Admin | Teams</title></svelte:head>
 
 <div class="flex justify-center">
   <div class="w-full max-w-[64rem] pt-6 pb-10 px-6 flex flex-col gap-6">

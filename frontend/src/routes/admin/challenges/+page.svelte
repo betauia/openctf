@@ -1,16 +1,15 @@
 <script lang="ts">
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
   import FilterMenu from "#components/challenges/FilterMenu.svelte";
-  import type { FlagResult } from "#components/challenges/FlagField.svelte";
+  import { submitFlag } from "#components/challenges/FlagField.svelte";
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
-  import * as api from "#library/api.js";
   import { matchesFilter } from "#library/filters.js";
   import type { ChallengeFilter } from "#library/filters.js";
   import type { AdminChallenge } from "#library/types.js";
-  import { errorMessage, formatDateTime, formatLabel } from "#library/utils.js";
+  import { formatDateTime, formatLabel } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -50,6 +49,11 @@
     openId = id;
   }
 
+  function filterFromPopup(next: ChallengeFilter) {
+    filter = next;
+    openId = null;
+  }
+
   function toggleCategory(category: string) {
     filter = { ...filter, cat: filter.cat === category ? null : category };
   }
@@ -63,19 +67,9 @@
     if (challenge.docker_image) return `docker: ${challenge.docker_image}:${challenge.docker_port}`;
     return null;
   }
-
-  async function submitFlag(flag: string, challengeId?: string): Promise<FlagResult> {
-    try {
-      const result = await api.submitFlag(flag, challengeId);
-      if (!result.correct) return { ok: false, message: "Incorrect flag, try again." };
-      return { ok: true, message: result.points ? `Correct! +${result.points} points` : "Already solved" };
-    } catch (e) {
-      return { ok: false, message: errorMessage(e, "Submission failed.") };
-    }
-  }
 </script>
 
-<svelte:head><title>Admin: Challenges</title></svelte:head>
+<svelte:head><title>Admin | Challenges</title></svelte:head>
 
 <div class="flex justify-center">
   <div class="w-full max-w-[64rem] pt-6 pb-10 px-6 flex flex-col gap-6">
@@ -94,7 +88,13 @@
 
     <section class="card p-4 flex flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3">
-        <FilterMenu challenges={data.challenges} {filter} shown={shown.length} onchange={(next) => (filter = next)} />
+        <FilterMenu
+          challenges={data.challenges}
+          {filter}
+          shown={shown.length}
+          keepCategory={false}
+          onchange={(next) => (filter = next)}
+        />
         <SearchInput bind:value={query} placeholder="Search title or author" class="flex-1 min-w-[12rem]" />
         <SegmentedControl
           options={VISIBILITIES}
@@ -211,12 +211,10 @@
       challenge={openChallenge}
       solved={solved.has(openChallenge.id)}
       onclose={() => (openId = null)}
-      onfilter={(next) => {
-        filter = next;
-        openId = null;
-      }}
+      onfilter={filterFromPopup}
       onsubmit={(flag) => submitFlag(flag, openChallenge?.id)}
       initialTab={openTab}
+      admin
     />
   {/key}
 {/if}

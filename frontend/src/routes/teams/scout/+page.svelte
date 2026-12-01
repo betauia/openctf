@@ -19,7 +19,7 @@
   let scoreDiff = $derived((selected?.score ?? 0) - (data.myTeam?.score ?? 0));
 </script>
 
-<svelte:head><title>Scout teams - OpenCTF</title></svelte:head>
+<svelte:head><title>Scout | OpenCTF</title></svelte:head>
 
 <div class="flex flex-col md:flex-row min-h-page md:h-page mt-nav bg-raised text-muted-text">
   <ScoutSidebar teams={data.teams} myTeam={data.myTeam} {highlighted} />

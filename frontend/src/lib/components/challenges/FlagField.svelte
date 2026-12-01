@@ -1,8 +1,23 @@
+<script lang="ts" module>
+  import * as api from "#library/api.js";
+  import { errorMessage } from "#library/utils.js";
+
+  export type FlagResult = { ok: boolean; message: string };
+
+  export async function submitFlag(flag: string, challengeId?: string): Promise<FlagResult> {
+    try {
+      const result = await api.submitFlag(flag, challengeId);
+      if (!result.correct) return { ok: false, message: "Incorrect flag, try again." };
+      return { ok: true, message: result.points ? `Correct! +${result.points} points` : "Already solved" };
+    } catch (e) {
+      return { ok: false, message: errorMessage(e, "Submission failed.") };
+    }
+  }
+</script>
+
 <script lang="ts">
   import { confetti } from "#library/confetti.js";
   import { CornerDownLeft, Check, Flag } from "lucide-svelte";
-
-  export type FlagResult = { ok: boolean; message: string };
 
   let {
     label,

@@ -17,6 +17,8 @@
   --color-correct-dark: var(--color-correct-dark);
   --color-wrong: var(--color-wrong);
   --color-wrong-dark: var(--color-wrong-dark);
+  --color-warning: var(--color-warning);
+  --color-upcoming: var(--color-upcoming);
 
   --text-4xs: 0.5rem;
   --text-3xs: 0.5625rem;

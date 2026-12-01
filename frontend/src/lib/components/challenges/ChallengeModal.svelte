@@ -19,6 +19,7 @@
     onsubmit,
     onfilter,
     initialTab = "overview",
+    admin = false,
   }: {
     challenge: Challenge;
     solved: boolean;
@@ -26,6 +27,7 @@
     onfilter: (filter: ChallengeFilter) => void;
     onsubmit: (flag: string) => Promise<FlagResult>;
     initialTab?: "overview" | "solves";
+    admin?: boolean;
   } = $props();
 
   let tab = $state<"overview" | "solves">(untrack(() => initialTab));
@@ -38,7 +40,7 @@
   let solvesError = $state("");
 
   let id = $derived(challenge.id);
-  let files = $derived(api.challengeFiles(id).catch((): ChallengeFile[] => []));
+  let files = $derived((admin ? api.adminChallengeFiles(id) : api.challengeFiles(id)).catch((): ChallengeFile[] => []));
   let description = $derived(challenge.description ?? "No description provided.");
   let descLong = $derived(description.length > 200 || description.split("\n").length > 4);
   let collapsed = $derived(descLong && !descExpanded);
@@ -222,7 +224,7 @@
 
         {#await files then fileList}
           {#if fileList.length > 0}
-            <FilesCard challengeId={id} files={fileList} />
+            <FilesCard challengeId={id} files={fileList} {admin} />
           {/if}
         {/await}
       </div>

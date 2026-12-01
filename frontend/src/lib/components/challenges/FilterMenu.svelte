@@ -11,11 +11,13 @@
     challenges,
     filter,
     shown,
+    keepCategory = true,
     onchange,
   }: {
     challenges: Challenge[];
     filter: ChallengeFilter;
     shown: number;
+    keepCategory?: boolean;
     onchange: (filter: ChallengeFilter) => void;
   } = $props();
 
@@ -43,6 +45,7 @@
       filter.fresh,
       filter.remote,
       filter.files,
+      !keepCategory && filter.cat,
     ].filter(Boolean).length,
   );
 
@@ -183,7 +186,7 @@
       <div class="flex items-center justify-between px-4 py-2.5 border-t border-text/8">
         <span class="text-label text-text/40 tabular-nums">{shown} of {challenges.length} challenges</span>
         <button
-          onclick={() => onchange({ cat: filter.cat })}
+          onclick={() => onchange(keepCategory ? { cat: filter.cat } : {})}
           disabled={!activeCount}
           class="bg-transparent border-none p-0 text-label text-accent cursor-pointer disabled:text-text/20
             disabled:cursor-default"

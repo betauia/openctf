@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>Container: {data.instance?.name ?? "unknown"}</title>
+  <title>Container | {data.instance?.name ?? "unknown"}</title>
 </svelte:head>
 
 <div>

@@ -26,7 +26,7 @@
   }
 </script>
 
-<svelte:head><title>Login — OpenCTF</title></svelte:head>
+<svelte:head><title>Login | OpenCTF</title></svelte:head>
 
 <div class="bg-raised text-text pt-nav min-h-screen flex items-center justify-center">
   <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
