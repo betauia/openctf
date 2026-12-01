@@ -154,7 +154,7 @@ func (q *Queries) ListChallengeFiles(ctx context.Context, arg ListChallengeFiles
 const listChallenges = `-- name: ListChallenges :many
 SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, docker_image, docker_port, is_visible, created_by_id, uploaded_at FROM challenges
 WHERE $1::bool OR is_visible
-ORDER BY category
+ORDER BY category, points, title
 `
 
 // Unless include_hidden is set, only visible challenges are returned.

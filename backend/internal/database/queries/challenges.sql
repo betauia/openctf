@@ -2,7 +2,7 @@
 -- Unless include_hidden is set, only visible challenges are returned.
 SELECT * FROM challenges
 WHERE @include_hidden::bool OR is_visible
-ORDER BY category;
+ORDER BY category, points, title;
 
 -- name: GetChallenge :one
 SELECT * FROM challenges
