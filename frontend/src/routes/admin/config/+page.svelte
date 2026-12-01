@@ -32,7 +32,7 @@
 <svelte:head><title>Admin: Config</title></svelte:head>
 
 <div class="flex justify-center">
-  <div class="w-full max-w-[48rem] py-10 px-6 flex flex-col gap-6">
+  <div class="w-full max-w-[48rem] pt-6 pb-10 px-6 flex flex-col gap-6">
     <h1 class="text-2xl font-bold text-text/92 m-0">Config</h1>
 
     {#if data.settings}

@@ -57,7 +57,7 @@
 <svelte:head><title>Admin: Challenges</title></svelte:head>
 
 <div class="flex justify-center">
-  <div class="w-full max-w-[64rem] py-10 px-6 flex flex-col gap-6">
+  <div class="w-full max-w-[64rem] pt-6 pb-10 px-6 flex flex-col gap-6">
     <div class="flex flex-col gap-1">
       <h1 class="text-2xl font-bold text-text/92 m-0">Challenges</h1>
       <p class="m-0 text-xs text-text/45">Challenges are added through the import, there is no editor yet.</p>

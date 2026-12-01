@@ -1,4 +1,5 @@
-import { DIFFICULTIES, type ChallengeFilter } from "./filters";
+import { DIFFICULTIES } from "./filters";
+import type { ChallengeFilter } from "./filters";
 import { formatLabel } from "./utils";
 
 export type Match = { score: number; hits: Set<number> };
@@ -72,7 +73,7 @@ export function parseFilter(query: string, categories: string[], authors: string
 
   for (const word of text.split(/\s+/)) {
     if (categories.includes(word)) filter.cat = word;
-    if (DIFFICULTIES.includes(word)) filter.diff = [...(filter.diff ?? []), word];
+    if (DIFFICULTIES.includes(word) && !filter.diff?.includes(word)) filter.diff = [...(filter.diff ?? []), word];
   }
 
   return Object.keys(filter).length > 0 ? filter : null;
