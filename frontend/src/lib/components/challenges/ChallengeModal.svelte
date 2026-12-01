@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import CopyButton from "#components/CopyButton.svelte";
   import ChallengeHeader from "#components/challenges/ChallengeHeader.svelte";
   import FilesCard from "#components/challenges/FilesCard.svelte";
@@ -17,15 +18,17 @@
     onclose,
     onsubmit,
     onfilter,
+    initialTab = "overview",
   }: {
     challenge: Challenge;
     solved: boolean;
     onclose: () => void;
     onfilter: (filter: ChallengeFilter) => void;
     onsubmit: (flag: string) => Promise<FlagResult>;
+    initialTab?: "overview" | "solves";
   } = $props();
 
-  let tab = $state<"overview" | "solves">("overview");
+  let tab = $state<"overview" | "solves">(untrack(() => initialTab));
   let descExpanded = $state(false);
   let instanceId = $state<string | null>(null);
   let connection = $state<{ host: string; port: string } | null>(null);
@@ -111,6 +114,9 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="fixed inset-0 z-100 flex items-center justify-center bg-black/65" onclick={closeOnBackdrop}>
   <div
+    role="dialog"
+    aria-modal="true"
+    aria-label={challenge.title}
     class="flex w-[34rem] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-xl bg-raised border border-text/8"
   >
     <ChallengeHeader {challenge} {solved} bind:tab {onclose} {onfilter} />

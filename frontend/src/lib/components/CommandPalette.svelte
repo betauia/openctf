@@ -2,8 +2,8 @@
   import { goto } from "$app/navigation";
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import * as api from "#library/api.js";
-  import { challengesHref } from "#library/filters.js";
-  import { fuzzyMatch, highlight } from "#library/search.js";
+  import { challengesHref, matchesFilter } from "#library/filters.js";
+  import { describeFilter, fuzzyMatch, highlight, parseFilter } from "#library/search.js";
   import type { Match } from "#library/search.js";
   import type { Challenge, Team } from "#library/types.js";
   import { ArrowDown, ArrowUp, CornerDownLeft, Search } from "lucide-svelte";
@@ -15,8 +15,11 @@
     points?: number;
     rank?: number;
     solved?: boolean;
+    count?: number;
   };
   type Result = Item & Match & { index: number };
+
+  let { isAdmin = false }: { isAdmin?: boolean } = $props();
 
   const PAGES: Item[] = [
     { label: "Challenges", href: "/challenges" },
@@ -24,6 +27,12 @@
     { label: "Scoreboard", href: "/scoreboard" },
     { label: "Projector view", href: "/scoreboard?tv" },
     { label: "Rules", href: "/rules" },
+  ];
+  const ADMIN_PAGES: Item[] = [
+    { label: "Config", href: "/admin/config" },
+    { label: "Teams admin", href: "/admin/teams" },
+    { label: "Challenges admin", href: "/admin/challenges" },
+    { label: "Status", href: "/admin/status" },
   ];
 
   const UNMATCHED: Match = { score: Infinity, hits: new Set() };
@@ -36,20 +45,33 @@
   let teams = $state<Team[]>([]);
   let solvedIds = $state(new Set<string>());
 
-  let sources = $derived([
+  let search = $derived(query.trim().toLowerCase());
+
+  let suggestion = $derived.by((): Item[] => {
+    const categories = [...new Set(challenges.map((c) => c.category))];
+    const authors = [...new Set(challenges.flatMap((c) => (c.author ? [c.author] : [])))];
+    const filter = parseFilter(query, categories, authors);
+    if (!filter) return [];
+    const count = challenges.filter((c) => matchesFilter(c, filter, solvedIds.has(c.id))).length;
+    return [{ label: `Show ${describeFilter(filter)}`, href: challengesHref(filter), count }];
+  });
+
+  let sources: { name: string; items: Item[]; always?: boolean }[] = $derived([
+    { name: "Filter", items: suggestion, always: true },
     { name: "Pages", items: PAGES },
     { name: "Challenges", items: challenges.map(challengeItem) },
     { name: "Teams", items: teams.map(teamItem) },
+    { name: "Admin", items: isAdmin ? ADMIN_PAGES : [] },
   ]);
 
   let groups = $derived.by(() => {
     let index = 0;
     return sources
-      .map(({ name, items }) => {
-        const wholeGroup = namesGroup(name);
+      .map(({ name, items, always }) => {
+        const wholeGroup = search.length >= 2 && name.toLowerCase().startsWith(search);
         const results: Result[] = items
           .flatMap((item) => {
-            const match = fuzzyMatch(item.label, query) ?? (wholeGroup ? UNMATCHED : null);
+            const match = always ? UNMATCHED : (fuzzyMatch(item.label, query) ?? (wholeGroup ? UNMATCHED : null));
             return match ? [{ ...item, ...match }] : [];
           })
           .sort((a, b) => a.score - b.score)
@@ -77,11 +99,6 @@
     challenges = challengeList;
     teams = teamList;
     solvedIds = new Set(solves);
-  }
-
-  function namesGroup(name: string) {
-    const search = query.trim().toLowerCase();
-    return search.length >= 2 && name.toLowerCase().startsWith(search);
   }
 
   function challengeItem(challenge: Challenge): Item {
@@ -199,6 +216,12 @@
                 {#if part.hit}<span class="text-accent font-semibold">{part.text}</span>{:else}{part.text}{/if}
               {/each}
             </span>
+            {#if result.count !== undefined}
+              <span class="shrink-0 text-label text-text/35 tabular-nums">
+                {result.count}
+                {result.count === 1 ? "challenge" : "challenges"}
+              </span>
+            {/if}
             {#if result.rank}
               <span class="shrink-0 text-label text-text/35 tabular-nums">#{result.rank}</span>
             {/if}

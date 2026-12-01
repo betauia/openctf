@@ -39,25 +39,25 @@
         activeCat === cat && "active",
       ]}
     >
-      <div class="flex items-center gap-2 md:gap-2.5 md:mb-2 whitespace-nowrap">
-        <div
+      <span class="flex items-center gap-2 md:gap-2.5 md:mb-2 whitespace-nowrap">
+        <span
           class="w-7.5 h-7.5 bg-elevated rounded-md flex items-center justify-center shrink-0
             text-text/40 transition-colors duration-100
             group-[.active]:bg-[color-mix(in_srgb,var(--accent-color)_18%,var(--elevated-color))]
             group-[.active]:text-accent"
         >
           {#if Icon}<Icon size="0.8125rem" />{/if}
-        </div>
+        </span>
         <span
           class="text-body tracking-[0.03em] text-text/55 transition-colors duration-100
             group-hover:text-text/80 group-[.active]:text-text/90"
         >
           {label} <em class="not-italic text-2xs text-text/20 ml-1">{total}</em>
         </span>
-      </div>
-      <div class="hidden md:block h-0.5 bg-elevated ml-10 overflow-hidden">
-        <div class="h-full bg-accent transition-[width] duration-300 ease-out" style="width: {pct}%"></div>
-      </div>
+      </span>
+      <span class="hidden md:block h-0.5 bg-elevated ml-10 overflow-hidden">
+        <span class="block h-full bg-accent transition-[width] duration-300 ease-out" style="width: {pct}%"></span>
+      </span>
     </button>
   {/each}
 </aside>

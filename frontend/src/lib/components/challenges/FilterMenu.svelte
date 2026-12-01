@@ -1,5 +1,6 @@
 <script lang="ts">
   import AuthorSelect from "#components/challenges/AuthorSelect.svelte";
+  import SegmentedControl from "#components/ui/SegmentedControl.svelte";
   import { DIFFICULTIES } from "#library/filters.js";
   import type { ChallengeFilter } from "#library/filters.js";
   import type { Challenge } from "#library/types.js";
@@ -126,25 +127,19 @@
 
   {#if open}
     <div
+      role="dialog"
+      aria-label="Filter options"
       class="absolute left-0 top-full mt-2 z-40 w-[19rem] rounded-lg bg-elevated border border-text/10
         shadow-lg shadow-black/30 text-muted-text"
     >
       <div class="flex flex-col gap-4 p-4">
         <section>
           <div class="mb-2 text-label text-text/40">Status</div>
-          <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md bg-background border border-text/8">
-            {#each STATUSES as status (status.label)}
-              {@const selected = (filter.status ?? null) === status.value}
-              <button
-                onclick={() => patchFilter({ status: status.value })}
-                aria-pressed={selected}
-                class="py-1 rounded text-xs border-none cursor-pointer transition-colors duration-100
-                  {selected ? 'bg-accent/15 text-text' : 'bg-transparent text-text/45 hover:text-text/75'}"
-              >
-                {status.label}
-              </button>
-            {/each}
-          </div>
+          <SegmentedControl
+            options={STATUSES}
+            value={filter.status ?? null}
+            onchange={(status) => patchFilter({ status })}
+          />
         </section>
 
         <section>

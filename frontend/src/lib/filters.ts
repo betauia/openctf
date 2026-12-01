@@ -37,8 +37,8 @@ export function readFilter(params: QueryParams): ChallengeFilter {
   };
 }
 
-export function challengesHref(filter: ChallengeFilter & { open?: string | null } = {}) {
-  const { cat, author, diff, status, min, max, fresh, remote, files, open } = filter;
+export function challengesHref(filter: ChallengeFilter & { open?: string | null; tab?: "solves" } = {}) {
+  const { cat, author, diff, status, min, max, fresh, remote, files, open, tab } = filter;
   const params = new URLSearchParams();
   if (cat && cat !== "all") params.set("cat", cat);
   if (author) params.set("author", author);
@@ -50,6 +50,7 @@ export function challengesHref(filter: ChallengeFilter & { open?: string | null 
   if (remote) params.set("remote", "1");
   if (files) params.set("files", "1");
   if (open) params.set("open", open);
+  if (open && tab) params.set("tab", tab);
   const query = params.toString();
   return query ? `/challenges?${query}` : "/challenges";
 }

@@ -46,6 +46,10 @@ export type Team = {
   rank: number;
 };
 
+export type AdminTeam = Team & {
+  invite_code?: string;
+};
+
 export type MyTeam = Team & {
   members: Member[];
   invite_code?: string;
@@ -85,6 +89,10 @@ export type Challenge = {
   docker_port: number;
   files: string[];
   is_visible: boolean;
+};
+
+export type AdminChallenge = Challenge & {
+  updated_at: string;
 };
 
 export type ChallengeFile = {

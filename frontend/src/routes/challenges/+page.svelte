@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
+  import { untrack } from "svelte";
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
   import ChallengeTable from "#components/challenges/ChallengeTable.svelte";
   import FilterMenu from "#components/challenges/FilterMenu.svelte";
@@ -18,6 +19,9 @@
   let { data }: PageProps = $props();
 
   let search = $state("");
+  let openTab = $state<"overview" | "solves">(
+    untrack(() => (page.url.searchParams.get("tab") === "solves" ? "solves" : "overview")),
+  );
   let url = $derived(page.shallow?.url ?? page.url);
   let filter = $derived(readFilter(url.searchParams));
   let activeCat = $derived(filter.cat ?? "all");
@@ -35,7 +39,13 @@
   );
 
   function navigate(next: ChallengeFilter, open: string | null = openId) {
+    if (!open) openTab = "overview";
     goto(challengesHref({ ...next, open }), { shallow: true, replace: true });
+  }
+
+  function showChallenge(id: string, tab: "overview" | "solves") {
+    openTab = tab;
+    navigate(filter, id);
   }
 
   async function submitFlag(flag: string, challengeId?: string): Promise<FlagResult> {
@@ -72,7 +82,13 @@
       <FlagField label="Flag" placeholder="CTF&lbrace;submit_flag_here&rbrace;" onsubmit={submitFlag} />
     </div>
 
-    <ChallengeTable rows={matching} {solved} onselect={(c) => navigate(filter, c.id)} />
+    <ChallengeTable
+      rows={matching}
+      {solved}
+      onselect={(c) => showChallenge(c.id, "overview")}
+      onfilter={(next) => navigate(next, null)}
+      onsolves={(c) => showChallenge(c.id, "solves")}
+    />
   </main>
 </div>
 
@@ -84,6 +100,7 @@
       onclose={() => navigate(filter, null)}
       onfilter={(next) => navigate(next, null)}
       onsubmit={(flag) => submitFlag(flag, openChallenge?.id)}
+      initialTab={openTab}
     />
   {/key}
 {/if}

@@ -49,7 +49,10 @@ test.describe("challenge popup", () => {
   test("the category pill filters the table by category", async ({ page }) => {
     const [challenge] = challenges;
     await openPage(page, `/challenges?open=${challenge.id}`);
-    await page.getByTitle(new RegExp(`^Show all ${challenge.category} challenges$`, "i")).click();
+    await page
+      .getByRole("dialog", { name: challenge.title })
+      .getByTitle(new RegExp(`^Show all ${challenge.category} challenges$`, "i"))
+      .click();
     await expect(page).toHaveURL(new RegExp(`cat=${challenge.category}`));
     await expect(rows(page)).toHaveCount(challenges.filter((c) => c.category === challenge.category).length);
   });
@@ -58,7 +61,10 @@ test.describe("challenge popup", () => {
     const [challenge] = challenges;
     const difficulty = challenge.difficulty.toLowerCase();
     await openPage(page, `/challenges?open=${challenge.id}`);
-    await page.getByTitle(new RegExp(`^Show all ${difficulty} challenges$`, "i")).click();
+    await page
+      .getByRole("dialog", { name: challenge.title })
+      .getByTitle(new RegExp(`^Show all ${difficulty} challenges$`, "i"))
+      .click();
     await expect(page).toHaveURL(new RegExp(`diff=${difficulty}`));
     await expect(rows(page)).toHaveCount(challenges.filter((c) => c.difficulty.toLowerCase() === difficulty).length);
   });
@@ -105,7 +111,10 @@ test.describe("filter menu", () => {
   test("difficulty toggles combine and show in the URL and badge", async ({ page }) => {
     await openPage(page, "/challenges");
     await page.getByLabel("Filters").click();
-    await page.getByRole("button", { name: "Easy", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Filter options" })
+      .getByRole("button", { name: "Easy", exact: true })
+      .click();
     await expect(page).toHaveURL(/diff=easy/);
     await expect(rows(page)).toHaveCount(challenges.filter((c) => c.difficulty.toLowerCase() === "easy").length);
     await expect(page.getByLabel("Filters")).toContainText("1");
@@ -194,6 +203,17 @@ test.describe("command palette", () => {
     await expect(page.getByRole("option", { selected: true })).toHaveText("Teams");
     await page.keyboard.press("ArrowUp");
     await expect(page.getByRole("option", { selected: true })).toHaveText("Challenges");
+  });
+
+  test("filter words become a challenge filter suggestion", async ({ page }) => {
+    const category = challenges[0].category;
+    await openPage(page, "/scoreboard");
+    await page.keyboard.press("Control+k");
+    await palette(page).fill(`unsolved ${category}`);
+    const suggestion = page.getByRole("group", { name: "Filter" }).getByRole("option");
+    await expect(suggestion).toContainText(new RegExp(`Show unsolved ${category} challenges`, "i"));
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/challenges\\?cat=${category}&status=unsolved`));
   });
 
   test("shows a message when nothing matches", async ({ page }) => {

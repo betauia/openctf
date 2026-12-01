@@ -20,7 +20,7 @@
 
 <svelte:head><title>Admin: Status</title></svelte:head>
 
-<div class="min-h-page mt-nav bg-raised text-text">
+<div>
   <div class="max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
     <section class="card overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
