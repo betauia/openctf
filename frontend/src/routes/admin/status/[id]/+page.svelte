@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AdminPage from "#components/admin/AdminPage.svelte";
   import { formatDateTime } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
@@ -22,36 +23,34 @@
   <title>Container | {data.instance?.name ?? "unknown"}</title>
 </svelte:head>
 
-<div>
-  <div class="max-w-[48rem] mx-auto p-6 flex flex-col gap-4">
-    <section class="card overflow-hidden">
-      {#if data.instance}
-        <div class="px-5 pt-4 pb-3">
-          <div class="card-title">
-            {data.instance.name}
-          </div>
-          <div class="font-mono text-label text-text/35 mt-0.5">
-            {data.instance.id}
-          </div>
+<AdminPage width="md">
+  <section class="card overflow-hidden">
+    {#if data.instance}
+      <div class="px-5 pt-4 pb-3">
+        <div class="card-title">
+          {data.instance.name}
         </div>
-        {#each rows as row (row.label)}
-          <div class="flex items-center gap-4 px-5 py-2.5 border-t border-text/5">
-            <span class="w-24 shrink-0 text-label tracking-[0.1em] text-text/35">
-              {row.label}
-            </span>
-            <span class="font-mono text-body text-muted-text break-all">
-              {row.value}
-            </span>
-          </div>
-        {/each}
-      {:else}
-        <div class="py-14 px-6 text-center">
-          <div class="text-body text-text/60">No such container</div>
-          <div class="text-label text-text/30 mt-1">
-            {data.error ? "The backend has no instance API right now." : "It may have been stopped."}
-          </div>
+        <div class="font-mono text-label text-text/35 mt-0.5">
+          {data.instance.id}
         </div>
-      {/if}
-    </section>
-  </div>
-</div>
+      </div>
+      {#each rows as row (row.label)}
+        <div class="flex items-center gap-4 px-5 py-2.5 border-t border-text/5">
+          <span class="w-24 shrink-0 text-label tracking-[0.1em] text-text/35">
+            {row.label}
+          </span>
+          <span class="font-mono text-body text-muted-text break-all">
+            {row.value}
+          </span>
+        </div>
+      {/each}
+    {:else}
+      <div class="py-14 px-6 text-center">
+        <div class="text-body text-text/60">No such container</div>
+        <div class="text-label text-text/30 mt-1">
+          {data.error ? "The backend has no instance API right now." : "It may have been stopped."}
+        </div>
+      </div>
+    {/if}
+  </section>
+</AdminPage>

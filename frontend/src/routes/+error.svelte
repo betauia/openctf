@@ -2,24 +2,37 @@
   import { page } from "$app/state";
   import { ArrowLeft, House } from "lucide-svelte";
 
-  const NOT_FOUND_JOKES = [
-    "This page is hidden better than the flag. Unlike the flag, it doesn't exist.",
-    "You found a 404. Sadly, it's worth 0 points.",
-    "We ran strings on this URL. Nothing.",
-    "This route was rm -rf'd before the CTF started.",
-    "Nice recon, but there's nothing to exploit here.",
-    "Even the OSINT team couldn't find this page.",
-    "The flag is not in this page. Neither is the page.",
-    "Segmentation fault (page dumped).",
-    "No flag here. Try harder, but somewhere else.",
-    "This page was solved by nobody, because it doesn't exist.",
+  const JOKES = [
+    "You've wandered off the map. Points for exploring, minus points for everything else.",
+    "404: flag not found. Also page not found. Also your sense of direction, apparently.",
+    "This page is like your teammate's \"I'll look at the pwn challenge\": it never showed up.",
+    "We checked robots.txt, the source, the cookies and the EXIF data. It's just gone.",
+    "Congratulations, you found the only challenge with no flag and no challenge.",
+    "Fuzzing the URL bar? Bold. Wrong, but bold.",
+    "This page has been base64-decoded into nothing. Twice.",
+    "Even with admin privileges this page wouldn't exist. We asked the backend team, they blamed the frontend.",
+    "The page you're looking for is in another castle. The castle is also a 404.",
+    "Have you tried turning the URL off and on again?",
+    "sudo find / -name {page} 2>/dev/null returned nothing. Not even sudo can help you.",
+    'Error 404: hint unlocked. The hint is "go back".',
+    "This page got first blood on not existing.",
+    "Our SOC has been notified that you are lost. They're laughing.",
+    "Plot twist: the real flag was the 404s we hit along the way.",
   ];
 
   let notFound = $derived(page.status === 404);
   let joke = $derived.by(() => {
-    page.url.pathname;
-    return NOT_FOUND_JOKES[Math.floor(Math.random() * NOT_FOUND_JOKES.length)];
+    const name = page.url.pathname.split("/").filter(Boolean).at(-1) ?? "/";
+    return JOKES[Math.floor(Math.random() * JOKES.length)].replace("{page}", readable(name));
   });
+
+  function readable(segment: string) {
+    try {
+      return decodeURIComponent(segment);
+    } catch {
+      return segment;
+    }
+  }
 </script>
 
 <svelte:head><title>{page.status} | OpenCTF</title></svelte:head>

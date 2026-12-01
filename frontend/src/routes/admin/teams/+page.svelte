@@ -1,5 +1,6 @@
 <script lang="ts">
   import { invalidate } from "$app/navigation";
+  import AdminPage from "#components/admin/AdminPage.svelte";
   import TeamRow from "#components/admin/TeamRow.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
@@ -42,39 +43,35 @@
 
 <svelte:head><title>Admin | Teams</title></svelte:head>
 
-<div class="flex justify-center">
-  <div class="w-full max-w-[64rem] pt-6 pb-10 px-6 flex flex-col gap-6">
-    <h1 class="text-2xl font-bold text-text/92 m-0">Teams</h1>
+<AdminPage title="Teams">
+  <div class="flex flex-wrap items-center gap-3">
+    <SearchInput bind:value={query} placeholder="Search teams" class="flex-1 min-w-56" />
+    <SegmentedControl options={FILTERS} value={matches} onchange={(value) => (matches = value)} />
+  </div>
 
-    <div class="flex flex-wrap items-center gap-3">
-      <SearchInput bind:value={query} placeholder="Search teams" class="flex-1 min-w-56" />
-      <SegmentedControl options={FILTERS} value={matches} onchange={(value) => (matches = value)} />
+  <section class="card overflow-hidden">
+    <div class="flex items-center justify-between px-5 pt-4 pb-3">
+      <div class="card-title">All teams</div>
+      <div class="text-label text-text/30 tabular-nums">
+        {shownTeams.length} / {data.teams.length}
+      </div>
     </div>
 
-    <section class="card overflow-hidden">
-      <div class="flex items-center justify-between px-5 pt-4 pb-3">
-        <div class="card-title">All teams</div>
-        <div class="text-label text-text/30 tabular-nums">
-          {shownTeams.length} / {data.teams.length}
-        </div>
-      </div>
+    {#each shownTeams as team (team.id)}
+      <TeamRow
+        {team}
+        busy={busyId === team.id}
+        onupdate={(body) => act(team, api.updateAdminTeam(team.id, body), "Could not update the team")}
+        ondelete={() => act(team, api.deleteAdminTeam(team.id), "Could not delete the team")}
+      />
+    {:else}
+      <EmptyState divided>
+        {data.teams.length ? "No teams match" : "No teams yet"}
+      </EmptyState>
+    {/each}
+  </section>
 
-      {#each shownTeams as team (team.id)}
-        <TeamRow
-          {team}
-          busy={busyId === team.id}
-          onupdate={(body) => act(team, api.updateAdminTeam(team.id, body), "Could not update the team")}
-          ondelete={() => act(team, api.deleteAdminTeam(team.id), "Could not delete the team")}
-        />
-      {:else}
-        <EmptyState divided>
-          {data.teams.length ? "No teams match" : "No teams yet"}
-        </EmptyState>
-      {/each}
-    </section>
-
-    {#if error}
-      <div class="text-xs text-wrong">{error}</div>
-    {/if}
-  </div>
-</div>
+  {#if error}
+    <div class="text-xs text-wrong">{error}</div>
+  {/if}
+</AdminPage>
