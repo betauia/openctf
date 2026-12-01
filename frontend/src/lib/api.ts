@@ -1,5 +1,7 @@
 import type {
   ActivityEntry,
+  AdminChallenge,
+  AdminTeam,
   Challenge,
   ChallengeFile,
   Comparison,
@@ -118,6 +120,12 @@ export async function downloadFile(challengeId: string, file: ChallengeFile) {
   link.click();
   URL.revokeObjectURL(url);
 }
+
+export const adminTeams = () => get<AdminTeam[]>("/admin/teams?limit=100");
+export const updateAdminTeam = (id: string, body: { name?: string; banned?: boolean; hidden?: boolean }) =>
+  patch<Ok>(`/admin/teams/${id}`, body);
+export const deleteAdminTeam = (id: string) => del<Ok>(`/admin/teams/${id}`);
+export const adminChallenges = () => get<AdminChallenge[]>("/admin/challenges");
 
 export const listInstances = () => get<Instance[]>("/admin/instances");
 export const createInstance = (challenge_id: string) => post<Instance>("/instances", { challenge_id });

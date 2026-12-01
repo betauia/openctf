@@ -60,21 +60,21 @@
           {team.rank}
         </span>
         <Avatar name={team.name} size="md" />
-        <div class="flex-1 min-w-0">
-          <div class="text-body truncate {own ? 'text-accent' : 'text-muted-text'}">
+        <span class="block flex-1 min-w-0">
+          <span class="block text-body truncate {own ? 'text-accent' : 'text-muted-text'}">
             {team.name}
-          </div>
-          <div
+          </span>
+          <span
             class={[
-              "text-label",
+              "block text-label",
               own
                 ? "text-text/35"
                 : { "text-text/40": diff === 0, "text-wrong/80": diff > 0, "text-correct/80": diff < 0 },
             ]}
           >
             {own ? "your team" : standing(diff)}
-          </div>
-        </div>
+          </span>
+        </span>
         <span class="text-xs font-bold text-pts tabular-nums">
           {team.score}
         </span>

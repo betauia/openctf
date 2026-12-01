@@ -1,201 +1,159 @@
 # OpenCTF frontend
 
-SvelteKit 3 + Svelte 5 (runes), Tailwind v4, TypeScript, served by `adapter-node` on
-port 4000. Pages render in the browser (`ssr = false` in `src/routes/+layout.ts`); the
-Node server only serves the app shell and proxies `/api/*` to the Go backend.
+The web app for OpenCTF: challenges, teams, the scoreboard and the admin pages. Built with
+SvelteKit 3, Svelte 5, Tailwind v4 and TypeScript. It talks to the Go backend in
+`../backend` through a small proxy.
+
+## Quick start
+
+From the repo root:
 
 ```sh
-npm install
-npm run dev      # vite dev
-npm run check    # svelte-check, must stay at 0 errors
-npm run build    # production build
+docker compose up
 ```
 
-Needs the Go backend reachable at `BACKEND_URL` (default `http://backend:8000`, the
-compose service name). With `docker compose up` from the repo root, the frontend is on
-http://localhost:4000 and the backend on http://localhost:8000.
+- Frontend: http://localhost:4000
+- Backend: http://localhost:8000
 
-## Accounts for local testing
+Logins come from `.env.dev`. The backend creates both accounts on startup:
 
-`.env.dev` holds the dev values:
+| Account | Username             | Password         | Notes                                                 |
+| ------- | -------------------- | ---------------- | ----------------------------------------------------- |
+| Admin   | `admin`              | `ADMIN_PASSWORD` | Can open the admin pages                              |
+| Player  | `OCTF_USER` (player) | `OCTF_PASS`      | Used by the browser tests; create or join a team once |
 
-- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — the backend creates this admin (username `admin`)
-  on startup, so it survives a database wipe.
-- `OCTF_USER` / `OCTF_PASS` — the test player used by the browser tests. The backend
-  creates this account on startup too, but not a team for it: after a database wipe,
-  sign in as it and create or join a team once.
-
-Seed challenges with:
+Add the example challenges:
 
 ```sh
 cat backend/seed.sql | docker compose exec -T database psql -U openctf -d openctf
 ```
 
-## Browser tests
+## Commands
 
-Playwright, in `tests/`. `tests/login.ts` signs in once before the run, so set a player
-that is in a team (`OCTF_USER` / `OCTF_PASS`, both in `.env.dev`). `OCTF_URL` overrides
-the default `http://localhost:4000`.
+Run these in `frontend/`.
 
-- `layout.spec.ts` (Chromium): every page, a filtered challenge list, the projector view
-  and the challenge popup at 19 screen sizes, from phone and 1024x768 projectors to
-  5120x1440 ultrawide, plus live resizing. Fails on sideways scrolling, elements past the
-  screen edge, text under 8px, or a page error.
-- `flows.spec.ts` (Chromium and Firefox): the challenge popup and shareable links, popup
-  pills, sidebar, search, wrong flags, the filter menu, the Ctrl+K search, the projector
-  view and the nav.
-- `public.spec.ts` (Chromium and Firefox): signed-out visitors go to login without a
-  session warning, and a wrong password shows an error.
+| Command                      | What it does                                   |
+| ---------------------------- | ---------------------------------------------- |
+| `npm run dev`                | Dev server with hot reload                     |
+| `npm run check`              | Type check (must stay at 0 errors, 0 warnings) |
+| `npm run build`              | Production build                               |
+| `npx prettier --write src`   | Format the code                                |
+| `npm run test:docker`        | All browser tests, in Docker                   |
+| `npm run test:layout:docker` | Only the layout tests                          |
+| `npm run test:flows:docker`  | Only the click-through tests                   |
+| `npm run test:report`        | Open the report of the last test run           |
 
-The tests read the challenge list from the API, so they work with whatever is seeded.
+The `:docker` scripts run Playwright in its official image, so you don't need browsers
+installed. Drop `:docker` to use a local Playwright install instead.
 
-```sh
-npm test                    # everything, local Playwright
-npm run test:layout         # layout only
-npm run test:flows          # flows + signed-out tests
-npm run test:report         # open the HTML report of the last run
-npm run test:docker         # same as npm test, in the pinned Playwright image
-npm run test:layout:docker
-npm run test:flows:docker
-```
+## Tests
 
-Failures keep a trace and a screenshot in `test-results/`.
+The browser tests sign in as the player from `.env.dev` (who must be in a team) and read
+the challenges from the API, so they work with whatever is seeded.
 
-## Backend status
+- **Layout:** every page at 19 screen sizes, from phones and 1024x768 projectors to
+  5120x1440 ultrawides. Fails if anything sticks out, scrolls sideways, has text under
+  8px, or throws an error.
+- **Flows** (Chromium and Firefox): clicks through the challenge popup and links,
+  filters, the Ctrl+K search, the projector view and the nav.
+- **Signed out:** visitors land on login without a "session expired" warning; a wrong
+  password shows an error.
 
-Every page calls the real endpoints; nothing is mocked. All of them exist except the
-container instances API, which the backend has not built yet:
+Failed tests keep a screenshot and trace in `test-results/`.
 
-| Area         | Endpoints                                                                                                                                                                       | Backend                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Auth         | `POST /api/auth/{login,register,logout,refresh}`, `GET /api/auth/me`, `GET /api/auth/solves`                                                                                    | implemented                                               |
-| Teams        | `GET/POST /api/teams`, `GET/PATCH /api/teams/mine`, `POST /api/teams/join`, `POST /api/teams/mine/leave`, `PUT /api/teams/mine/captain`, `DELETE /api/teams/mine/members/{uid}` | implemented                                               |
-| Team stats   | `GET /api/teams/{id}/{activity,progress,compare}`, `GET /api/users/{id}`                                                                                                        | implemented                                               |
-| Scoreboard   | `GET /api/scoreboard`, `GET /api/scoreboard/players`                                                                                                                            | implemented                                               |
-| Challenges   | `GET /api/challenges`, `POST /api/challenges/submit`, `GET /api/challenges/{id}/{solves,files}`, `GET /api/challenges/{id}/files/{fid}`                                         | implemented                                               |
-| Settings     | `GET /api/settings` (public), `PUT /api/admin/settings`                                                                                                                         | implemented                                               |
-| Live updates | `GET /api/live`                                                                                                                                                                 | implemented                                               |
-| Instances    | `GET/POST /api/instances`, `DELETE /api/instances/{id}`                                                                                                                         | **missing** — `/admin/status` says so instead of erroring |
+## How it works
 
-`POST /api/challenges/submit` takes `{flag, challenge_id?}` and returns
-`{correct, challenge_id, points}`. `challenge_id` scopes the check to one challenge (the
-modal); without it the backend finds the challenge the flag belongs to (the global flag
-bar). Players must be in a team to submit.
+- **Single-page app.** Pages render in the browser. The Node server only serves the app
+  and forwards `/api/*` to the backend (`src/routes/api/[...path]/+server.ts`).
+- **Login.** The backend sets `HttpOnly` cookies, so page scripts never see the tokens.
+  When the 15-minute session runs out, `lib/api.ts` refreshes it once and retries.
+- **Live updates.** The layout keeps one connection to `/api/live`. Each solve shows a
+  toast and reloads the current page's data, so scores and counts stay current.
+- **Themes.** Each theme is a CSS file in `src/styles/themes/`. `betauia.css` is the
+  default, and others override it under `:root[data-theme="<id>"]`. An admin picks the
+  theme for the whole site.
 
-Still not returned by the backend: the roster of a team other than your own
-(`GET /api/teams` has `member_count` only).
+## Admin
 
-Access control is decided by the backend's policy engine
-(`backend/internal/policies/default.json`). The frontend only hides what a user can't
-use; it never grants anything.
+Admins get an **Admin** link in the nav. Every admin page has breadcrumbs and the section
+links at the top. Other users get a 404.
 
-## Auth
+| Page                | What you can do                                                         |
+| ------------------- | ----------------------------------------------------------------------- |
+| `/admin/config`     | Event name, start and end, registration, team size, rules, theme        |
+| `/admin/teams`      | See every team (including hidden and banned), rename, hide, ban, delete |
+| `/admin/challenges` | See every challenge, including hidden ones (read only for now)          |
+| `/admin/status`     | Container instances (waiting on the backend)                            |
 
-The backend sets `HttpOnly` `session` (15 min) and `refresh` (14 days) cookies. The
-`/api` proxy forwards only those two cookies to the backend and passes their
-`Set-Cookie` headers back (adding `Secure` on https), so scripts on the page never see
-the tokens. On a 401, `lib/api.ts` calls `/api/auth/refresh` once and retries. Old
-builds kept the tokens in `localStorage`; `api.ts` deletes those leftovers on load.
+To add an admin page, create it under `src/routes/admin/`, then add one line to
+`SECTIONS` in `src/routes/admin/+layout.svelte` and one to `ADMIN_PAGES` in
+`src/lib/components/CommandPalette.svelte`.
 
-## Themes
+## Not in the backend yet
 
-Each theme is a CSS file in `src/styles/themes/` that sets the colour variables, and is
-listed in `THEMES` in `src/lib/themes.ts`. `betauia.css` is the default under `:root`;
-other themes override it under `:root[data-theme="<id>"]` (see `uiactf.css`), so a theme
-only needs the variables it changes. `special.css` holds colours shared by every theme. An admin picks
-the theme for the whole site on `/admin/config`; it is saved as `theme` in the backend
-settings, so every visitor gets it. The inline script in `src/app.html` applies the last
-seen theme from `localStorage` before the page draws, to avoid a flash of the default.
+- Creating, editing or deleting challenges, and showing flags to admins
+- Container instances (`/api/instances`)
+- Listing another team's members, so admins can't kick members or change captains
+- Saving the theme and rules: the backend keeps them in memory, so they reset when it
+  restarts
+- Admin users page (the endpoints arrive with backend PR #34)
 
-To add a theme: add the CSS file, import it in `src/styles/global.css`, add it to
-`THEMES` and to the `ThemeId` type in `src/lib/types.ts`.
-
-## Real-time data
-
-The root layout opens one stream, `GET /api/live` (server-sent events). On every
-`solve` event it shows a toast and re-runs the current page's load functions (debounced,
-and deferred while the tab is hidden), so counts, scores and the leaderboard stay
-current without page-specific patching. `api.listen` reads the stream with `fetch`
-rather than `EventSource` and reconnects when it drops.
-
-## Layout
+## Where things live
 
 ```
 src/
-  app.html                  shell; applies the cached theme before first paint
-  routes/
-    +layout.svelte          nav, live stream, global css
-    +layout.ts              signed-in user and public settings (ssr off)
-    +error.svelte           shows the real status and message
-    api/[...path]/+server.ts  proxies every /api/* call to the Go backend
-    challenges/  teams/  teams/scout/  scoreboard/  rules/
-    login/  register/
-    admin/status/  admin/config/
+  routes/                 one folder per page
+    +layout.svelte        nav, Ctrl+K search, live updates, solve toasts
+    admin/                admin pages, with their shared breadcrumb bar
+    api/[...path]/        proxy to the backend
   lib/
-    api.ts          one typed function per endpoint, throws ApiError; token handling
-    load.ts         required() / optional() / tolerated() for load functions
-    redirect.ts     safe ?redirectTo= handling for login
-    themes.ts       theme list and applyTheme()
-    types.ts        response shapes as the API returns them
-    filters.ts      challenge filters: read from / write to the URL, match a challenge
-    search.ts       fuzzy matching and highlighting for the Ctrl+K search
-    confetti.ts     solve celebration on a correct flag
-    utils.ts        formatting helpers and errorMessage()
-    categories.ts   category icons
-    components/     challenges/, teams/, scoreboard/, shared top-level components
-      ui/           small shared building blocks: Avatar, CategoryBadge, CategoryIcon,
-                    SearchInput, Tag, ProgressBar, ArrowLink, EmptyState
-  styles/           global.css + themes; category and difficulty colours
-tests/              Playwright layout, flow and signed-out tests
+    api.ts                one function per backend endpoint
+    types.ts              the shapes the backend returns
+    filters.ts            challenge filters and the links that share them
+    search.ts             Ctrl+K matching and "unsolved crypto under 200" filter words
+    utils.ts              formatting helpers
+    components/           page pieces, grouped by page
+      ui/                 small shared pieces: Avatar, CategoryBadge, SearchInput, ...
+  styles/                 global.css and the theme files
+tests/                    Playwright browser tests
 ```
 
 ## Code style
 
-Prettier (`npx prettier --write src`) owns formatting; `npm run check` must stay at 0
-errors and 0 warnings. Everything below is what Prettier can't decide.
+Prettier handles formatting. These are the rules it can't check.
 
-**No comments.** Names and structure carry the meaning. If code needs a comment, rename
-or split it instead.
+**General**
 
-**Components** (`.svelte`)
+- No code comments. Make names and structure explain the code instead.
+- Descriptive names (`challenge`, `team`). Single letters only in one-line callbacks.
+- Show errors with `errorMessage(e, "fallback")` from `lib/utils.ts`.
 
-- The `<script>` reads top to bottom in this order: imports, props, constants
-  (`UPPER_CASE`), `$state`, `$derived`, `$effect`, functions. Imports go `$app`/`svelte`,
-  then `#components`, then `#library`, then packages (`lucide-svelte`), then
-  `./$types`.
-- Props are destructured from `$props()` with an inline type. With more than about six
-  props, declare `type Props = { ... }` above and write `let { ... }: Props = $props()`.
-  Callback props are named `on<verb>` (`onselect`, `onclose`).
-- Markup only calls things. An event handler with more than one statement, or any
-  branching, becomes a named function in the script (`function rename() {}` not
-  `onclick={() => { a; b; if (c) d }}`).
-- Conditional classes use Svelte's array/object form, not nested ternaries in a string:
-  `class={["base classes", active && "text-accent", { "opacity-50": solved }]}`. A single
-  `{a ? "x" : "y"}` inside a class string is fine.
-- Markup repeated inside one file becomes a `{#snippet}`. Markup repeated across files
-  becomes a component (small shared pieces go in `components/ui/`), and only then. Icons
-  come from `lucide-svelte`, never text characters or hand-drawn SVG.
-- A component that grows past about 250 lines, or holds sections that don't share state,
-  is split into child components in the same folder.
-- Async actions use `try/catch` with `errorMessage(e, "fallback")` from `utils.ts` for
-  the user-facing text.
+**Svelte components**
+
+- Script order: imports, props, constants (`UPPER_CASE`), `$state`, `$derived`,
+  `$effect`, functions.
+- Callback props are named `on<verb>` (`onselect`, `onclose`). With more than about six
+  props, declare a `type Props`.
+- Keep logic out of the markup: any handler with more than one statement becomes a
+  named function.
+- Repeated markup in one file becomes a `{#snippet}`; repeated across files, a
+  component. Split a component when it passes about 250 lines.
+- Icons come from `lucide-svelte`, never text characters or hand-drawn SVG.
 
 **Styling**
 
-- Tailwind classes inline on the element. No `<style>` blocks, no new `@apply`
-  classes, no style-only components, no class strings stored in `<script>`. The existing
-  shared classes in `global.css` (`card`, `pill`, `avatar`, `field`, ...) are fine to use.
-- Long class lists wrap across lines at the same shallow indent as the element's other
-  attributes, grouped roughly as layout, box, text, colour, state.
-- Colours come from the theme tokens (`text-text/60`, `bg-accent`, `border-text/10`),
-  never raw values.
+- Tailwind classes go inline on the element. No `<style>` blocks, no new `@apply`, no
+  class strings in `<script>`. The shared classes in `global.css` (`card`, `pill`,
+  `field`, `btn-primary`, ...) are fine to use.
+- Wrap long class lists at the same indent as the element's other attributes.
+- Conditional classes use the array form:
+  `class={["base", active && "text-accent", { "opacity-50": solved }]}`.
+- Colours come from theme tokens (`text-text/60`, `bg-accent`), never raw values.
+- Classes containing `cat-` or `diff-` turn an element into a category or difficulty
+  badge. For any other use of those colours, use `style:color`.
 
-**TypeScript** (`lib/`)
+**TypeScript**
 
-- `api.ts`: one line per endpoint, grouped by area.
-- `types.ts`: shapes the API returns. Types used by one component live in that component.
-- Pure helpers live in `lib/` by topic (`utils.ts` for formatting, `filters.ts` for
-  challenge filters and links). Data that pages need is shaped in load functions, and
-  anything that is real aggregation belongs in a Go endpoint, not the browser.
-- Names say what a thing is: `challenge`, `team`, `member`. One-letter names only as
-  the parameter of a one-line callback (`(c) => c.id`).
+- `api.ts`: one line per endpoint. `types.ts`: the shapes the backend returns.
+- Shape page data in load functions. Real aggregation belongs in the backend, not the
+  browser.

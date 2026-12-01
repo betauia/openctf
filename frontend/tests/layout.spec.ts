@@ -11,6 +11,8 @@ const PAGES = [
   "/rules",
   "/admin/status",
   "/admin/config",
+  "/admin/teams",
+  "/admin/challenges",
   "/login",
   "/register",
   "/does-not-exist",

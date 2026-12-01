@@ -1,6 +1,7 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import { DIFFICULTIES } from "#library/filters.js";
+  import type { ChallengeFilter } from "#library/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel, pad2 } from "#library/utils.js";
   import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from "lucide-svelte";
@@ -11,10 +12,14 @@
     rows,
     solved,
     onselect,
+    onfilter,
+    onsolves,
   }: {
     rows: Row[];
     solved: Set<string>;
     onselect: (challenge: Challenge) => void;
+    onfilter: (filter: ChallengeFilter) => void;
+    onsolves: (challenge: Challenge) => void;
   } = $props();
 
   const COLLAPSE_KEY = "openctf_solved_collapsed";
@@ -50,6 +55,16 @@
     return sort.desc ? -order : order;
   }
 
+  function filterFromCell(event: MouseEvent, filter: ChallengeFilter) {
+    event.stopPropagation();
+    onfilter(filter);
+  }
+
+  function showSolves(event: MouseEvent, challenge: Challenge) {
+    event.stopPropagation();
+    onsolves(challenge);
+  }
+
   function sortBy(key: SortKey) {
     sort = { key, desc: sort.key === key && !sort.desc };
   }
@@ -81,7 +96,7 @@
             {@const active = sort.key === key && !(key === "n" && !sort.desc)}
             {@const Icon = !active ? ArrowUpDown : sort.desc ? ArrowDown : ArrowUp}
             <th
-              class="th {i === 1 ? 'text-left w-[40%]' : 'text-center'}"
+              class={["th", i === 1 ? "text-left w-[40%]" : "text-center"]}
               aria-sort={sort.key === key ? (sort.desc ? "descending" : "ascending") : "none"}
             >
               <button onclick={() => sortBy(key)} class="group relative inline-flex items-center cursor-pointer p-0">
@@ -118,19 +133,37 @@
             </td>
             <td class="td text-body text-muted-text font-medium">{challenge.title}</td>
             <td class="td text-center">
-              <CategoryBadge category={challenge.category} icon />
+              <button
+                onclick={(e) => filterFromCell(e, { cat: challenge.category })}
+                title="Show all {formatLabel(challenge.category)} challenges"
+                class="p-0 bg-transparent border-none cursor-pointer transition-opacity duration-100 hover:opacity-75"
+              >
+                <CategoryBadge category={challenge.category} icon />
+              </button>
             </td>
-            <td class="td text-xs text-text/45 text-center">{challenge.solves}</td>
+            <td class="td text-center">
+              <button
+                onclick={(e) => showSolves(e, challenge)}
+                title="See who solved {challenge.title}"
+                class="px-1.5 py-0.5 rounded bg-transparent border-none text-xs text-text/45 tabular-nums cursor-pointer
+                  transition-colors duration-100 hover:text-text hover:bg-text/6"
+              >
+                {challenge.solves}
+              </button>
+            </td>
             <td class="td text-body font-bold text-pts text-center">
               {challenge.points}
             </td>
             <td class="td text-center">
-              <span
-                class="inline-flex items-center gap-1 py-0.5 px-1.75 text-2xs tracking-[0.07em]
+              <button
+                onclick={(e) => filterFromCell(e, { diff: [challenge.difficulty.toLowerCase()] })}
+                title="Show all {formatLabel(challenge.difficulty)} challenges"
+                class="inline-flex items-center gap-1 py-0.5 px-1.75 border-none text-2xs tracking-[0.07em]
+                  cursor-pointer transition-opacity duration-100 hover:opacity-75
                   diff-{challenge.difficulty.toLowerCase()}"
               >
                 {formatLabel(challenge.difficulty)}
-              </span>
+              </button>
             </td>
           </tr>
         {/snippet}

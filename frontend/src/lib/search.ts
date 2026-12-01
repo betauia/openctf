@@ -1,3 +1,6 @@
+import { DIFFICULTIES, type ChallengeFilter } from "./filters";
+import { formatLabel } from "./utils";
+
 export type Match = { score: number; hits: Set<number> };
 
 export function fuzzyMatch(text: string, query: string): Match | null {
@@ -31,4 +34,63 @@ export function highlight(text: string, hits: Set<number>) {
     else parts.push({ text: text[i], hit });
   }
   return parts;
+}
+
+const PHRASES: [RegExp, ChallengeFilter][] = [
+  [/\b(nobody solved|no solves|not solved by anyone|first blood)\b/, { fresh: true }],
+  [/\b(has|with) files?\b/, { files: true }],
+  [/\b(remote|connection|instance|netcat)\b/, { remote: true }],
+  [/\b(unsolved|todo)\b/, { status: "unsolved" }],
+  [/\bsolved\b/, { status: "solved" }],
+];
+
+export function parseFilter(query: string, categories: string[], authors: string[]): ChallengeFilter | null {
+  let text = ` ${query.toLowerCase().replace(/\b(pts|points?)\b/g, " ")} `;
+  const filter: ChallengeFilter = {};
+
+  function take(pattern: RegExp) {
+    const match = text.match(pattern);
+    if (match) text = text.replace(match[0], " ");
+    return match;
+  }
+
+  for (const [pattern, result] of PHRASES) if (take(pattern)) Object.assign(filter, result);
+
+  const byName = text.match(/\bby\s+(\S+)/)?.[1];
+  const author = authors.find((name) => name.toLowerCase() === byName);
+  if (author) {
+    filter.author = author;
+    take(/\bby\s+\S+/);
+  }
+
+  const range = take(/(\d+)\s*(?:-|to)\s*(\d+)/);
+  if (range) Object.assign(filter, { min: +range[1], max: +range[2] });
+  const under = take(/(?:\b(?:under|below|less than|max)|<)\s*(\d+)/);
+  if (under) filter.max = +under[1];
+  const over = take(/(?:\b(?:over|above|more than|min)|>)\s*(\d+)/);
+  if (over) filter.min = +over[1];
+
+  for (const word of text.split(/\s+/)) {
+    if (categories.includes(word)) filter.cat = word;
+    if (DIFFICULTIES.includes(word)) filter.diff = [...(filter.diff ?? []), word];
+  }
+
+  return Object.keys(filter).length > 0 ? filter : null;
+}
+
+export function describeFilter(filter: ChallengeFilter): string {
+  const words = [
+    filter.status && formatLabel(filter.status).toLowerCase(),
+    filter.diff?.map(formatLabel).join(" or "),
+    filter.cat && formatLabel(filter.cat),
+    "challenges",
+    filter.fresh && "nobody has solved",
+    filter.files && "with files",
+    filter.remote && "that need a connection",
+    filter.min != null && filter.max != null && `${filter.min}–${filter.max} pts`,
+    filter.min != null && filter.max == null && `over ${filter.min} pts`,
+    filter.max != null && filter.min == null && `under ${filter.max} pts`,
+    filter.author && `by ${filter.author}`,
+  ];
+  return words.filter(Boolean).join(" ");
 }

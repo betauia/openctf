@@ -16,14 +16,7 @@
     { name: "Rules", href: "/rules" },
   ];
 
-  let adminLinks = $derived.by(() => {
-    if (user?.role !== "admin") return [];
-    if (!page.url.pathname.startsWith("/admin")) return [{ name: "Admin", href: "/admin/status" }];
-    return [
-      { name: "Status", href: "/admin/status" },
-      { name: "Config", href: "/admin/config" },
-    ];
-  });
+  let isAdmin = $derived(user?.role === "admin");
 
   async function logout() {
     await api.logout();
@@ -34,9 +27,11 @@
 {#snippet navLink(link: { name: string; href: string })}
   <a
     href={link.href}
-    class="flex items-center shrink-0 px-3 py-1 rounded-full no-underline text-label tracking-[0.1em]
-      transition-colors duration-100
-      {page.url.pathname.startsWith(link.href) ? 'text-text bg-accent/15' : 'text-text/35 hover:text-text/60'}"
+    class={[
+      "flex items-center shrink-0 px-3 py-1 rounded-full no-underline text-label tracking-[0.1em]",
+      "transition-colors duration-100",
+      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/15" : "text-text/35 hover:text-text/60",
+    ]}
   >
     {link.name}
   </a>
@@ -52,11 +47,9 @@
       {#each MAIN_LINKS as link (link.href)}
         {@render navLink(link)}
       {/each}
-      {#if adminLinks.length > 0}
+      {#if isAdmin}
         <div class="w-px h-4 shrink-0 bg-text/10 mx-1.5"></div>
-        {#each adminLinks as link (link.href)}
-          {@render navLink(link)}
-        {/each}
+        {@render navLink({ name: "Admin", href: "/admin" })}
       {/if}
     </div>
 

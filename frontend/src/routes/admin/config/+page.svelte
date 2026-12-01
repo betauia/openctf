@@ -1,6 +1,7 @@
 <script lang="ts">
   import { invalidateAll } from "$app/navigation";
   import ThemeLogo from "#components/ThemeLogo.svelte";
+  import SettingsForm from "#components/admin/SettingsForm.svelte";
   import * as api from "#library/api.js";
   import { THEMES } from "#library/themes.js";
   import type { ThemeId } from "#library/types.js";
@@ -30,9 +31,13 @@
 
 <svelte:head><title>Admin: Config</title></svelte:head>
 
-<div class="min-h-page mt-nav bg-raised text-text flex justify-center">
+<div class="flex justify-center">
   <div class="w-full max-w-[48rem] py-10 px-6 flex flex-col gap-6">
     <h1 class="text-2xl font-bold text-text/92 m-0">Config</h1>
+
+    {#if data.settings}
+      <SettingsForm settings={data.settings} />
+    {/if}
 
     <section class="card p-5">
       <div class="card-title mb-4">Theme</div>
@@ -44,18 +49,20 @@
             onclick={() => pick(theme.id)}
             aria-label={theme.name}
             disabled={saving !== null}
-            class="group relative text-left rounded-md border p-4 cursor-pointer transition-colors duration-100
-              disabled:cursor-wait
-              {selected ? 'border-accent bg-accent/8' : 'border-text/10 bg-background/40 hover:border-text/25'}"
+            class={[
+              "group relative text-left rounded-md border p-4 cursor-pointer transition-colors duration-100",
+              "disabled:cursor-wait",
+              selected ? "border-accent bg-accent/8" : "border-text/10 bg-background/40 hover:border-text/25",
+            ]}
           >
-            <div class="h-6 flex items-center mb-3">
+            <span class="h-6 flex items-center mb-3">
               <ThemeLogo theme={theme.id} color={theme.swatches[3]} class="h-full" />
-            </div>
-            <div class="flex items-center gap-1.5">
+            </span>
+            <span class="flex items-center gap-1.5">
               {#each theme.swatches as color (color)}
-                <span class="w-6 h-6 rounded border border-text/10" style="background: {color}"></span>
+                <span class="w-6 h-6 rounded border border-text/10" style:background={color}></span>
               {/each}
-            </div>
+            </span>
             {#if selected}
               <span
                 class="absolute top-3 right-3 flex items-center justify-center w-5 h-5 rounded-full bg-accent

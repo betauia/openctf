@@ -63,7 +63,7 @@
 {/if}
 
 {#if userId}
-  <CommandPalette />
+  <CommandPalette isAdmin={data.user?.role === "admin"} />
 {/if}
 
 {@render children()}

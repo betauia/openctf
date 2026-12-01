@@ -1,6 +1,5 @@
 <script lang="ts">
   import { formatDateTime } from "#library/utils.js";
-  import { ArrowLeft } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -23,13 +22,8 @@
   <title>Container: {data.instance?.name ?? "unknown"}</title>
 </svelte:head>
 
-<div class="min-h-page mt-nav bg-raised text-text">
+<div>
   <div class="max-w-[48rem] mx-auto p-6 flex flex-col gap-4">
-    <a href="/admin/status" class="back-btn self-start no-underline">
-      <ArrowLeft size="0.875rem" />
-      Status
-    </a>
-
     <section class="card overflow-hidden">
       {#if data.instance}
         <div class="px-5 pt-4 pb-3">
