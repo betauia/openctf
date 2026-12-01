@@ -1,6 +1,6 @@
 # OpenCTF frontend
 
-SvelteKit 2 + Svelte 5 (runes), Tailwind v4, TypeScript, served by `adapter-node` on
+SvelteKit 3 + Svelte 5 (runes), Tailwind v4, TypeScript, served by `adapter-node` on
 port 4000. Pages render in the browser (`ssr = false` in `src/routes/+layout.ts`); the
 Node server only serves the app shell and proxies `/api/*` to the Go backend.
 
@@ -21,8 +21,9 @@ http://localhost:4000 and the backend on http://localhost:8000.
 
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — the backend creates this admin (username `admin`)
   on startup, so it survives a database wipe.
-- `OCTF_USER` / `OCTF_PASS` — a player in a team, used by the layout tests. It lives in
-  the database only; after `docker compose down -v`, register it again.
+- `OCTF_USER` / `OCTF_PASS` — the test player used by the browser tests. The backend
+  creates this account on startup too, but not a team for it: after a database wipe,
+  sign in as it and create or join a team once.
 
 Seed challenges with:
 
@@ -30,19 +31,35 @@ Seed challenges with:
 cat backend/seed.sql | docker compose exec -T database psql -U openctf -d openctf
 ```
 
-## Layout tests
+## Browser tests
 
-`tests/layout.spec.ts` (Playwright) opens every page at phone through super-ultrawide
-sizes and fails on sideways scrolling, elements past the screen edge, text under 8px or
-a page error, and checks each page survives live resizing. `tests/login.ts` signs in
-first, so set a player that is in a team:
+Playwright, in `tests/`. `tests/login.ts` signs in once before the run, so set a player
+that is in a team (`OCTF_USER` / `OCTF_PASS`, both in `.env.dev`). `OCTF_URL` overrides
+the default `http://localhost:4000`.
+
+- `layout.spec.ts` (Chromium): every page, a filtered challenge list, the projector view
+  and the challenge popup at 19 screen sizes, from phone and 1024x768 projectors to
+  5120x1440 ultrawide, plus live resizing. Fails on sideways scrolling, elements past the
+  screen edge, text under 8px, or a page error.
+- `flows.spec.ts` (Chromium and Firefox): the challenge popup and shareable links, popup
+  pills, sidebar, search, wrong flags, the filter menu, the Ctrl+K search, the projector
+  view and the nav.
+- `public.spec.ts` (Chromium and Firefox): signed-out visitors go to login without a
+  session warning, and a wrong password shows an error.
+
+The tests read the challenge list from the API, so they work with whatever is seeded.
 
 ```sh
-OCTF_USER=… OCTF_PASS=… npm run test:layout          # local Playwright
-OCTF_USER=… OCTF_PASS=… npm run test:layout:docker   # pinned Playwright image, no local browsers
+npm test                    # everything, local Playwright
+npm run test:layout         # layout only
+npm run test:flows          # flows + signed-out tests
+npm run test:report         # open the HTML report of the last run
+npm run test:docker         # same as npm test, in the pinned Playwright image
+npm run test:layout:docker
+npm run test:flows:docker
 ```
 
-`OCTF_URL` overrides the default `http://localhost:4000`.
+Failures keep a trace and a screenshot in `test-results/`.
 
 ## Backend status
 
@@ -75,20 +92,17 @@ use; it never grants anything.
 ## Auth
 
 The backend sets `HttpOnly` `session` (15 min) and `refresh` (14 days) cookies. The
-`/api` proxy turns them into `x-session` / `x-refresh` response headers, `lib/api.ts`
-keeps them in `localStorage` and sends them back as headers, and the proxy turns those
-into cookies again. On a 401, `api.ts` calls `/api/auth/refresh` once and retries.
-
-Known weakness: tokens in `localStorage` are readable by any script on the page, so an
-XSS bug would leak a 14-day refresh token. Svelte escapes everything rendered, and there
-is no `{@html}` on user data, but there is also no Content-Security-Policy yet.
+`/api` proxy forwards only those two cookies to the backend and passes their
+`Set-Cookie` headers back (adding `Secure` on https), so scripts on the page never see
+the tokens. On a 401, `lib/api.ts` calls `/api/auth/refresh` once and retries. Old
+builds kept the tokens in `localStorage`; `api.ts` deletes those leftovers on load.
 
 ## Themes
 
 Each theme is a CSS file in `src/styles/themes/` that sets the colour variables, and is
-listed in `THEMES` in `src/lib/themes.ts`. `uiactf.css` is the default under `:root`;
-other themes override it under `:root[data-theme="<id>"]`, so a theme only needs the
-variables it changes. `special.css` holds colours shared by every theme. An admin picks
+listed in `THEMES` in `src/lib/themes.ts`. `betauia.css` is the default under `:root`;
+other themes override it under `:root[data-theme="<id>"]` (see `uiactf.css`), so a theme
+only needs the variables it changes. `special.css` holds colours shared by every theme. An admin picks
 the theme for the whole site on `/admin/config`; it is saved as `theme` in the backend
 settings, so every visitor gets it. The inline script in `src/app.html` applies the last
 seen theme from `localStorage` before the page draws, to avoid a flash of the default.
@@ -98,14 +112,11 @@ To add a theme: add the CSS file, import it in `src/styles/global.css`, add it t
 
 ## Real-time data
 
-The root layout opens one stream, `GET /api/live` (server-sent events), and pages patch
-their state from it — solves update counts, scores and the leaderboard in place, and a
-toast shows who solved what. `api.listen` reads the stream with `fetch` rather than
-`EventSource`, because the session travels in a header, and reconnects when it drops.
-
-Page data is held as `$state` seeded from the load function and re-seeded by an effect
-when the load re-runs, rather than as immutable props, so the stream can patch rows in
-place instead of refetching. See `src/routes/challenges/+page.svelte`.
+The root layout opens one stream, `GET /api/live` (server-sent events). On every
+`solve` event it shows a toast and re-runs the current page's load functions (debounced,
+and deferred while the tab is hidden), so counts, scores and the leaderboard stay
+current without page-specific patching. `api.listen` reads the stream with `fetch`
+rather than `EventSource` and reconnects when it drops.
 
 ## Layout
 
@@ -126,12 +137,65 @@ src/
     redirect.ts     safe ?redirectTo= handling for login
     themes.ts       theme list and applyTheme()
     types.ts        response shapes as the API returns them
-    utils.ts, categories.ts
-    components/     challenges/, teams/, CopyButton
+    filters.ts      challenge filters: read from / write to the URL, match a challenge
+    search.ts       fuzzy matching and highlighting for the Ctrl+K search
+    confetti.ts     solve celebration on a correct flag
+    utils.ts        formatting helpers and errorMessage()
+    categories.ts   category icons
+    components/     challenges/, teams/, scoreboard/, shared top-level components
+      ui/           small shared building blocks: Avatar, CategoryBadge, CategoryIcon,
+                    SearchInput, Tag, ProgressBar, ArrowLink, EmptyState
   styles/           global.css + themes; category and difficulty colours
-tests/              Playwright layout tests
+tests/              Playwright layout, flow and signed-out tests
 ```
 
-Conventions: Tailwind classes inline in markup — no `@apply`, no style-only components,
-no class strings hoisted into `<script>`. Data loading belongs in `+page.ts`, not in
-`$effect`.
+## Code style
+
+Prettier (`npx prettier --write src`) owns formatting; `npm run check` must stay at 0
+errors and 0 warnings. Everything below is what Prettier can't decide.
+
+**No comments.** Names and structure carry the meaning. If code needs a comment, rename
+or split it instead.
+
+**Components** (`.svelte`)
+
+- The `<script>` reads top to bottom in this order: imports, props, constants
+  (`UPPER_CASE`), `$state`, `$derived`, `$effect`, functions. Imports go `$app`/`svelte`,
+  then `#components`, then `#library`, then packages (`lucide-svelte`), then
+  `./$types`.
+- Props are destructured from `$props()` with an inline type. With more than about six
+  props, declare `type Props = { ... }` above and write `let { ... }: Props = $props()`.
+  Callback props are named `on<verb>` (`onselect`, `onclose`).
+- Markup only calls things. An event handler with more than one statement, or any
+  branching, becomes a named function in the script (`function rename() {}` not
+  `onclick={() => { a; b; if (c) d }}`).
+- Conditional classes use Svelte's array/object form, not nested ternaries in a string:
+  `class={["base classes", active && "text-accent", { "opacity-50": solved }]}`. A single
+  `{a ? "x" : "y"}` inside a class string is fine.
+- Markup repeated inside one file becomes a `{#snippet}`. Markup repeated across files
+  becomes a component (small shared pieces go in `components/ui/`), and only then. Icons
+  come from `lucide-svelte`, never text characters or hand-drawn SVG.
+- A component that grows past about 250 lines, or holds sections that don't share state,
+  is split into child components in the same folder.
+- Async actions use `try/catch` with `errorMessage(e, "fallback")` from `utils.ts` for
+  the user-facing text.
+
+**Styling**
+
+- Tailwind classes inline on the element. No `<style>` blocks, no new `@apply`
+  classes, no style-only components, no class strings stored in `<script>`. The existing
+  shared classes in `global.css` (`card`, `pill`, `avatar`, `field`, ...) are fine to use.
+- Long class lists wrap across lines at the same shallow indent as the element's other
+  attributes, grouped roughly as layout, box, text, colour, state.
+- Colours come from the theme tokens (`text-text/60`, `bg-accent`, `border-text/10`),
+  never raw values.
+
+**TypeScript** (`lib/`)
+
+- `api.ts`: one line per endpoint, grouped by area.
+- `types.ts`: shapes the API returns. Types used by one component live in that component.
+- Pure helpers live in `lib/` by topic (`utils.ts` for formatting, `filters.ts` for
+  challenge filters and links). Data that pages need is shaped in load functions, and
+  anything that is real aggregation belongs in a Go endpoint, not the browser.
+- Names say what a thing is: `challenge`, `team`, `member`. One-letter names only as
+  the parameter of a one-line callback (`(c) => c.id`).

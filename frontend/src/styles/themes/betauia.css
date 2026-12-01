@@ -1,11 +1,10 @@
-:root[data-theme="betauia"] {
-  --background-color: #0e1218;
-  --raised-color: #141922;
-  --elevated-color: #1c222c;
-  --text-color: #fdfdfd;
-  --muted-text: #b4bcc8;
-  --accent-color: #0085ff;
-  --accent-dark: #006acc;
-  --accent-secondary: #14b8a6;
-  --border-subtle: rgba(160, 170, 185, 0.1);
+:root {
+  --background-color: #0e1218; /** Main page background **/
+  --raised-color: #141922; /** Raised elements background **/
+  --elevated-color: #1c222c; /** Further raised elements **/
+  --text-color: #fdfdfd; /** General text color **/
+  --muted-text: #b4bcc8; /** Text color with transparency **/
+  --accent-color: #0085ff; /** Links, active states, buttons, etc **/
+  --accent-dark: #006acc; /** Darker shade of accent color **/
+  --border-subtle: rgba(160, 170, 185, 0.1); /** Subtle border color **/
 }

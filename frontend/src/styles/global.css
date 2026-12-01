@@ -30,41 +30,6 @@
   --spacing-page: calc(100vh - var(--spacing-nav));
 }
 
-:root {
-  --ui-scale: 1;
-}
-
-html,
-body,
-input,
-button,
-select,
-textarea {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-html {
-  font-size: calc(clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px) * var(--ui-scale));
-}
-
-html,
-body {
-  margin: 0;
-  background: var(--background-color);
-}
-
-@keyframes icon-pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 @theme static {
   --cat-web: #2979ff;
   --cat-pwn: #ef5350;
@@ -89,17 +54,47 @@ body {
 @source inline("diff-{easy,medium,hard,insane}");
 
 @utility cat-* {
-  --badge: --value(--cat-*);
+  color: --value(--cat-*);
+  background: color-mix(in srgb, --value(--cat-*) 12%, transparent);
 }
 
 @utility diff-* {
-  --badge: --value(--diff-*);
+  color: --value(--diff-*);
+  background: color-mix(in srgb, --value(--diff-*) 12%, transparent);
 }
 
-[class*="cat-"],
-[class*="diff-"] {
-  color: var(--badge);
-  background: color-mix(in srgb, var(--badge) 12%, transparent);
+:root {
+  --ui-scale: 1;
+}
+
+html {
+  font-size: calc(clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px) * var(--ui-scale));
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--background-color);
+}
+
+html,
+body,
+input,
+button,
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes icon-pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @layer components {
@@ -114,51 +109,36 @@ body {
   .pill {
     @apply inline-flex items-center gap-1.5 rounded-full border border-text/8 bg-text/5 py-1 px-2.5 text-label;
   }
-}
 
-.avatar {
-  @apply bg-accent/15 border border-accent/30 flex items-center justify-center
-    font-bold text-accent shrink-0;
-}
+  .th {
+    @apply py-2 px-3 text-label tracking-[0.12em] text-text/55;
+  }
 
-.th {
-  @apply py-2 px-3 text-label tracking-[0.12em] text-text/55;
-}
+  .td {
+    @apply py-2.5 px-3;
+  }
 
-.td {
-  @apply py-2.5 px-3;
-}
+  .empty {
+    @apply text-center py-20 text-body text-text/18;
+  }
 
-.trow {
-  @apply bg-elevated;
-}
+  .field {
+    @apply w-full box-border py-2.5 px-3 rounded-md bg-background border border-text/10 outline-none
+      text-sm leading-5 text-muted-text transition-colors duration-100 focus:border-accent/60;
+  }
 
-.trow:hover {
-  background: color-mix(in srgb, var(--elevated-color) 85%, white);
-}
+  .btn-primary {
+    @apply w-full p-2.75 rounded-md bg-accent border-none text-body font-semibold text-white cursor-pointer
+      transition-colors hover:enabled:bg-accent-dark disabled:cursor-default disabled:opacity-60;
+  }
 
-.empty {
-  @apply text-center py-20 text-text/18 text-body;
-}
+  .back-btn {
+    @apply flex items-center gap-1.25 p-0 mr-1.5 bg-transparent border-none text-label tracking-[0.06em]
+      text-text/30 cursor-pointer transition-colors duration-100 hover:text-muted-text;
+  }
 
-.back-btn {
-  @apply flex items-center gap-1.25 bg-transparent border-none text-text/30 text-label
-    tracking-[0.06em] cursor-pointer p-0 mr-1.5 transition-colors duration-100 hover:text-muted-text;
-}
-
-.icon-btn {
-  @apply inline-flex items-center rounded border border-text/8 py-1.25 px-2.25 text-body
-    cursor-pointer text-text/45 bg-text/5 transition-colors duration-150
-    hover:bg-text/10 hover:text-text/80;
-}
-
-.field {
-  @apply bg-background border border-text/10 rounded-md text-muted-text py-2.5 px-3 text-sm leading-5
-    outline-none w-full box-border transition-colors duration-100 focus:border-accent/60;
-}
-
-.btn-primary {
-  @apply w-full bg-accent border-none rounded-md text-white p-2.75 text-body font-semibold
-    cursor-pointer transition-colors hover:enabled:bg-accent-dark
-    disabled:cursor-default disabled:opacity-60;
+  .icon-btn {
+    @apply inline-flex items-center py-1.25 px-2.25 rounded border border-text/8 bg-text/5 text-body
+      text-text/45 cursor-pointer transition-colors duration-150 hover:bg-text/10 hover:text-text/80;
+  }
 }

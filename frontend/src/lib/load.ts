@@ -1,6 +1,7 @@
 import { error, redirect } from "@sveltejs/kit";
 import { ApiError } from "./api";
 import { loginFor } from "./redirect";
+import { errorMessage } from "./utils";
 import type { User } from "./types";
 
 export async function requireUser<T extends { user: User | null; signedOutBy: string | null }>({
@@ -15,12 +16,16 @@ export async function requireUser<T extends { user: User | null; signedOutBy: st
   return data as T & { user: User };
 }
 
+function rethrow(cause: unknown): never {
+  if (cause instanceof ApiError) error(cause.status, cause.message);
+  throw cause;
+}
+
 export async function required<T>(call: Promise<T>): Promise<T> {
   try {
     return await call;
   } catch (cause) {
-    if (cause instanceof ApiError) error(cause.status, cause.message);
-    throw cause;
+    rethrow(cause);
   }
 }
 
@@ -29,7 +34,7 @@ export async function optional<T>(call: Promise<T>): Promise<T | null> {
     return await call;
   } catch (cause) {
     if (cause instanceof ApiError && cause.status === 404) return null;
-    return required(Promise.reject(cause));
+    rethrow(cause);
   }
 }
 
@@ -37,6 +42,6 @@ export async function tolerated<T>(call: Promise<T>, fallback: T): Promise<{ val
   try {
     return { value: await call, error: null };
   } catch (cause) {
-    return { value: fallback, error: cause instanceof Error ? cause.message : String(cause) };
+    return { value: fallback, error: errorMessage(cause, String(cause)) };
   }
 }

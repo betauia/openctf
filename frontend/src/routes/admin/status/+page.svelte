@@ -1,16 +1,21 @@
 <script lang="ts">
-  import { Box, Search } from "lucide-svelte";
+  import SearchInput from "#components/ui/SearchInput.svelte";
+  import { formatDateTime } from "#library/utils.js";
+  import { Box } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
 
+  const COLUMNS = ["ID", "Name", "Image", "Status", "Created"];
+
   let filter = $state("");
 
-  let shown = $derived(
-    data.instances.value.filter((i) =>
-      [i.id, i.name, i.image, i.status].join(" ").toLowerCase().includes(filter.trim().toLowerCase()),
-    ),
-  );
+  let shown = $derived.by(() => {
+    const search = filter.trim().toLowerCase();
+    return data.instances.value.filter((instance) =>
+      [instance.id, instance.name, instance.image, instance.status].join(" ").toLowerCase().includes(search),
+    );
+  });
 </script>
 
 <svelte:head><title>Admin: Status</title></svelte:head>
@@ -25,18 +30,7 @@
             {data.instances.value.length} running
           </div>
         </div>
-        <label
-          class="flex items-center gap-2 w-full sm:w-64 h-[2.125rem] px-3 rounded-md bg-background border
-            border-text/10 transition-colors duration-100 focus-within:border-accent/60 cursor-text"
-        >
-          <Search size="0.8125rem" class="shrink-0 text-text/30" />
-          <input
-            type="text"
-            placeholder="Filter containers..."
-            bind:value={filter}
-            class="flex-1 min-w-0 bg-transparent border-none outline-none p-0 text-xs text-muted-text"
-          />
-        </label>
+        <SearchInput bind:value={filter} placeholder="Filter containers..." class="w-full sm:w-64" />
       </div>
 
       {#if data.instances.error}
@@ -56,8 +50,8 @@
           <table class="w-full min-w-[40rem] border-collapse text-left">
             <thead>
               <tr>
-                {#each ["ID", "Name", "Image", "Status", "Created"] as header (header)}
-                  <th class="th border-t border-text/5">{header}</th>
+                {#each COLUMNS as column (column)}
+                  <th class="th border-t border-text/5">{column}</th>
                 {/each}
               </tr>
             </thead>
@@ -75,7 +69,7 @@
                   </td>
                   <td class="td text-xs text-text/60">{instance.status}</td>
                   <td class="td text-xs text-text/40">
-                    {new Date(instance.created_at).toLocaleString()}
+                    {formatDateTime(instance.created_at)}
                   </td>
                 </tr>
               {/each}

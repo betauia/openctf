@@ -2,9 +2,8 @@ import * as api from "#library/api.js";
 import { optional, requireUser, required } from "#library/load.js";
 import type { PageLoad } from "./$types";
 
-const COLORS = [
-  "--accent-color",
-  "--accent-secondary",
+const LEADER_COLOR = "--accent-color";
+const SERIES_COLORS = [
   "--cat-misc",
   "--cat-rev",
   "--cat-crypto",
@@ -24,15 +23,16 @@ export const load: PageLoad = async (event) => {
     required(api.scoreboard()),
   ]);
 
-  const series = scoreboard.map((s, i) => ({
-    id: s.team_id,
-    name: s.team_name,
-    color: `var(${COLORS[i % COLORS.length]})`,
-    points: s.points.map((p) => [Date.parse(p.at), p.score] as [number, number]),
+  const series = scoreboard.map((team, index) => ({
+    id: team.team_id,
+    name: team.team_name,
+    color: `var(${index === 0 ? LEADER_COLOR : SERIES_COLORS[(index - 1) % SERIES_COLORS.length]})`,
+    points: team.points.map((p) => [Date.parse(p.at), p.score] as [number, number]),
   }));
 
   const start = settings?.ctf_start ? Date.parse(settings.ctf_start) : null;
-  const end = Math.min(Date.now(), settings?.ctf_end ? Date.parse(settings.ctf_end) : Date.now());
+  const now = Date.now();
+  const end = settings?.ctf_end ? Math.min(now, Date.parse(settings.ctf_end)) : now;
 
   return { user, teams, myTeam, series, start, end };
 };

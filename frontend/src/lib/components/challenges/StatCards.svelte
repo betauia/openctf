@@ -1,17 +1,10 @@
 <script lang="ts">
+  import TimeCard from "#components/TimeCard.svelte";
+  import ProgressBar from "#components/ui/ProgressBar.svelte";
   import type { MyTeam, Player, PublicSettings, Team, User as UserType } from "#library/types.js";
-  import { pad2 } from "#library/utils.js";
-  import { ArrowDown, ArrowRight, ArrowUp, Clock, Target, User, Users } from "lucide-svelte";
+  import { ArrowDown, ArrowRight, ArrowUp, Target, User, Users } from "lucide-svelte";
 
-  let {
-    user,
-    myTeam,
-    teams,
-    players,
-    settings,
-    solvedCount,
-    total,
-  }: {
+  type Props = {
     user: UserType;
     myTeam: MyTeam | null;
     teams: Team[];
@@ -19,57 +12,30 @@
     settings: PublicSettings | null;
     solvedCount: number;
     total: number;
-  } = $props();
+  };
+
+  let { user, myTeam, teams, players, settings, solvedCount, total }: Props = $props();
 
   let progressPct = $derived(total ? Math.round((solvedCount / total) * 100) : 0);
-
-  let now = $state(Date.now());
-  $effect(() => {
-    const timer = setInterval(() => (now = Date.now()), 1000);
-    return () => clearInterval(timer);
-  });
-
-  function countdown(ms: number) {
-    const seconds = Math.floor(ms / 1000);
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const clock = [hours, minutes, seconds % 60].map(pad2).join(":");
-    return days > 0 ? `${days}d ${clock}` : clock;
-  }
-
-  const when = (t: number) =>
-    new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-
-  let clock = $derived.by(() => {
-    const start = settings?.ctf_start ? Date.parse(settings.ctf_start) : null;
-    const end = settings?.ctf_end ? Date.parse(settings.ctf_end) : null;
-    if (start !== null && now < start)
-      return { label: "Starts in", value: countdown(start - now), sub: `Starts ${when(start)}` };
-    if (end === null) return { label: "Time left", value: "—", sub: "" };
-    if (now < end) return { label: "Time left", value: countdown(end - now), sub: `Ends ${when(end)}` };
-    return { label: "Time left", value: "Ended", sub: `Ended ${when(end)}` };
-  });
+  let userGap = $derived(pointsGap(players, user.id));
+  let teamGap = $derived(pointsGap(teams, myTeam?.id));
 
   function pointsGap(list: { id: string; score: number }[], id: string | undefined): number | null {
     const index = list.findIndex((entry) => entry.id === id);
     const neighbour = index === -1 ? undefined : list[index === 0 ? 1 : index - 1];
     return neighbour ? list[index].score - neighbour.score : null;
   }
-
-  let userGap = $derived(pointsGap(players, user.id));
-  let teamGap = $derived(pointsGap(teams, myTeam?.id));
 </script>
 
 {#snippet gapPill(gap: number | null)}
   {#if gap !== null}
     <span
-      class="pill gap-1 shrink-0 py-px px-2 font-medium tabular-nums
-        {gap > 0
-        ? 'text-correct bg-correct/10 border-correct/25'
-        : gap < 0
-          ? 'text-wrong bg-wrong/10 border-wrong/25'
-          : 'text-muted-text/70 bg-text/5 border-text/10'}"
+      class={[
+        "pill gap-1 shrink-0 py-px px-2 font-medium tabular-nums",
+        gap > 0 && "text-correct bg-correct/10 border-correct/25",
+        gap < 0 && "text-wrong bg-wrong/10 border-wrong/25",
+        gap === 0 && "text-muted-text/70 bg-text/5 border-text/10",
+      ]}
     >
       {#if gap > 0}
         <ArrowUp size="0.6875rem" class="shrink-0" />
@@ -85,16 +51,7 @@
 {/snippet}
 
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 px-4 pt-4 shrink-0">
-  <div class="min-w-0 card px-4 py-3">
-    <div class="flex items-center gap-1.5 text-label text-text/45">
-      <Clock size="0.75rem" />
-      {clock.label}
-    </div>
-    <div class="mt-1 text-xl font-bold text-text tabular-nums truncate">
-      {clock.value}
-    </div>
-    <div class="mt-0.5 text-label text-muted-text/60 truncate">{clock.sub}</div>
-  </div>
+  <TimeCard {settings} />
 
   <div class="min-w-0 card px-4 py-3">
     <div class="flex items-center gap-1.5 text-label text-text/45">
@@ -110,9 +67,7 @@
         {progressPct}%
       </span>
     </div>
-    <div class="mt-2 h-1 rounded-full bg-background overflow-hidden">
-      <div class="h-full rounded-full bg-accent transition-[width] duration-300" style="width: {progressPct}%"></div>
-    </div>
+    <ProgressBar percent={progressPct} class="mt-2 h-1" />
   </div>
 
   <div class="min-w-0 card px-4 py-3">

@@ -3,6 +3,7 @@
   import { page } from "$app/state";
   import * as api from "#library/api.js";
   import { afterLogin } from "#library/redirect.js";
+  import { errorMessage } from "#library/utils.js";
 
   let username = $state("");
   let email = $state("");
@@ -18,7 +19,7 @@
       await api.register({ username, email, password });
       await goto(afterLogin(page.url), { refreshAll: true });
     } catch (e) {
-      error = e instanceof Error ? e.message : "Registration failed";
+      error = errorMessage(e, "Registration failed");
       busy = false;
     }
   }

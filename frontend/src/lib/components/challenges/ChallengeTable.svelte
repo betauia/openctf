@@ -1,23 +1,11 @@
 <script lang="ts">
-  import { CAT_ICON } from "#library/categories.js";
+  import CategoryBadge from "#components/ui/CategoryBadge.svelte";
+  import { DIFFICULTIES } from "#library/filters.js";
   import type { Challenge } from "#library/types.js";
-  import { fmt, pad2 } from "#library/utils.js";
-  import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-svelte";
+  import { formatLabel, pad2 } from "#library/utils.js";
+  import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from "lucide-svelte";
 
   type Row = Challenge & { n: number };
-
-  const COLLAPSE_KEY = "openctf_solved_collapsed";
-  const DIFFICULTY = ["easy", "medium", "hard", "insane"];
-  const COLUMNS = [
-    { key: "n", label: "#" },
-    { key: "title", label: "Challenges" },
-    { key: "category", label: "Category" },
-    { key: "solves", label: "Solves" },
-    { key: "points", label: "Points" },
-    { key: "difficulty", label: "Difficulty" },
-  ] as const;
-
-  type SortKey = (typeof COLUMNS)[number]["key"];
 
   let {
     rows,
@@ -29,28 +17,44 @@
     onselect: (challenge: Challenge) => void;
   } = $props();
 
-  let collapsed = $state(load());
+  const COLLAPSE_KEY = "openctf_solved_collapsed";
+  const COLUMNS = [
+    { key: "n", label: "#" },
+    { key: "title", label: "Challenges" },
+    { key: "category", label: "Category" },
+    { key: "solves", label: "Solves" },
+    { key: "points", label: "Points" },
+    { key: "difficulty", label: "Difficulty" },
+  ] as const;
+
+  type SortKey = (typeof COLUMNS)[number]["key"];
+
+  let collapsed = $state(loadCollapsed());
   let sort = $state<{ key: SortKey; desc: boolean }>({ key: "n", desc: false });
 
-  const sortValue = (c: Row, key: SortKey) =>
-    key === "difficulty" ? DIFFICULTY.indexOf(c.difficulty.toLowerCase()) : c[key];
-
-  let sorted = $derived(
-    rows.toSorted((a, b) => {
-      const x = sortValue(a, sort.key);
-      const y = sortValue(b, sort.key);
-      const order = typeof x === "string" ? x.localeCompare(y as string) : x - (y as number);
-      return sort.desc ? -order : order;
-    }),
-  );
+  let sorted = $derived(rows.toSorted(compareRows));
   let unsolvedRows = $derived(sorted.filter((c) => !solved.has(c.id)));
   let solvedRows = $derived(sorted.filter((c) => solved.has(c.id)));
+
+  function sortValue(challenge: Row, key: SortKey) {
+    return key === "difficulty" ? DIFFICULTIES.indexOf(challenge.difficulty.toLowerCase()) : challenge[key];
+  }
+
+  function compareRows(first: Row, second: Row) {
+    const firstValue = sortValue(first, sort.key);
+    const secondValue = sortValue(second, sort.key);
+    const order =
+      typeof firstValue === "string"
+        ? firstValue.localeCompare(secondValue as string)
+        : firstValue - (secondValue as number);
+    return sort.desc ? -order : order;
+  }
 
   function sortBy(key: SortKey) {
     sort = { key, desc: sort.key === key && !sort.desc };
   }
 
-  function load() {
+  function loadCollapsed() {
     try {
       return localStorage.getItem(COLLAPSE_KEY) === "true";
     } catch {
@@ -58,7 +62,7 @@
     }
   }
 
-  function toggle() {
+  function toggleCollapsed() {
     collapsed = !collapsed;
     try {
       localStorage.setItem(COLLAPSE_KEY, String(collapsed));
@@ -93,55 +97,62 @@
         </tr>
       </thead>
 
-      <tbody>
-        {#snippet row(c: Row, isSolved: boolean)}
-          {@const Icon = CAT_ICON[c.category]}
+      <tbody
+        class="[&>tr:first-child>td:first-child]:rounded-tl-lg [&>tr:first-child>td:last-child]:rounded-tr-lg
+          [&>tr:last-child>td:first-child]:rounded-bl-lg [&>tr:last-child>td:last-child]:rounded-br-lg"
+      >
+        {#snippet row(challenge: Row, isSolved: boolean)}
           <tr
-            onclick={() => onselect(c)}
-            class="trow transition-colors duration-100 cursor-pointer"
-            class:opacity-50={isSolved}
+            onclick={() => onselect(challenge)}
+            class={[
+              "cursor-pointer [&>td]:bg-elevated [&>td]:transition-colors [&>td]:duration-100",
+              "hover:[&>td]:bg-[color-mix(in_srgb,var(--elevated-color)_85%,white)]",
+              isSolved && "opacity-50",
+            ]}
           >
-            <td class="td text-label text-center w-9 {isSolved ? 'text-[var(--diff-easy)]' : 'text-text/18'}">
-              {pad2(c.n)}
+            <td
+              class={["td text-label text-center w-9", !isSolved && "text-text/18"]}
+              style:color={isSolved ? "var(--diff-easy)" : undefined}
+            >
+              {pad2(challenge.n)}
             </td>
-            <td class="td text-body text-muted-text font-medium">{c.title}</td>
+            <td class="td text-body text-muted-text font-medium">{challenge.title}</td>
             <td class="td text-center">
-              <span class="inline-flex items-center gap-1 py-0.5 px-1.75 text-2xs tracking-[0.07em] cat-{c.category}">
-                {#if Icon}<Icon size="0.6875rem" />{/if}
-                {fmt(c.category)}
-              </span>
+              <CategoryBadge category={challenge.category} icon />
             </td>
-            <td class="td text-xs text-text/45 text-center">{c.solves}</td>
+            <td class="td text-xs text-text/45 text-center">{challenge.solves}</td>
             <td class="td text-body font-bold text-pts text-center">
-              {c.points}
+              {challenge.points}
             </td>
             <td class="td text-center">
               <span
                 class="inline-flex items-center gap-1 py-0.5 px-1.75 text-2xs tracking-[0.07em]
-                  diff-{c.difficulty.toLowerCase()}"
+                  diff-{challenge.difficulty.toLowerCase()}"
               >
-                {fmt(c.difficulty)}
+                {formatLabel(challenge.difficulty)}
               </span>
             </td>
           </tr>
         {/snippet}
 
-        {#each unsolvedRows as c (c.id)}
-          {@render row(c, false)}
+        {#each unsolvedRows as challenge (challenge.id)}
+          {@render row(challenge, false)}
         {/each}
 
         {#if solvedRows.length > 0}
           <tr>
             <td colspan="6" class="p-0 border-t border-b border-correct/18 bg-correct/6">
               <button
-                onclick={toggle}
-                style="color: var(--diff-easy)"
+                onclick={toggleCollapsed}
                 class="flex items-center gap-1.5 bg-transparent border-none cursor-pointer
                   text-2xs tracking-[0.1em] py-1.5 px-3 w-full"
+                style:color="var(--diff-easy)"
               >
-                <span class="text-4xs inline-flex transition-transform duration-150" class:-rotate-90={collapsed}>
-                  ▼
-                </span>
+                <ChevronDown
+                  size="0.6875rem"
+                  strokeWidth={2.5}
+                  class="transition-transform duration-150 {collapsed ? '-rotate-90' : ''}"
+                />
                 Solved
                 <span class="text-correct/50">({solvedRows.length})</span>
               </button>
@@ -149,8 +160,8 @@
           </tr>
 
           {#if !collapsed}
-            {#each solvedRows as c (c.id)}
-              {@render row(c, true)}
+            {#each solvedRows as challenge (challenge.id)}
+              {@render row(challenge, true)}
             {/each}
           {/if}
         {/if}

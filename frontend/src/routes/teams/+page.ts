@@ -4,9 +4,8 @@ import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async (event) => {
   const { user, settings } = await requireUser(event);
-  const { url } = event;
 
-  const memberId = url.searchParams.get("member");
+  const memberId = event.url.searchParams.get("member");
   const myTeam = await optional(api.myTeam());
 
   const [progress, activity, member] = await Promise.all([

@@ -11,23 +11,23 @@ const proxy: RequestHandler = async ({ request, params, url, cookies }) => {
   const target = new URL(`${BACKEND_URL}/api/${params.path}${url.search}`);
   if (!target.pathname.startsWith("/api/")) error(404, "Not found");
 
-  const headers = new Headers();
+  const backendHeaders = new Headers();
   for (const name of FORWARD_TO_BACKEND) {
     const value = request.headers.get(name);
-    if (value) headers.set(name, value);
+    if (value) backendHeaders.set(name, value);
   }
 
-  const parts = AUTH_COOKIES.flatMap((name) => {
+  const authCookies = AUTH_COOKIES.flatMap((name) => {
     const value = cookies.get(name);
     return value ? [`${name}=${value}`] : [];
   });
-  if (parts.length) headers.set("cookie", parts.join("; "));
+  if (authCookies.length) backendHeaders.set("cookie", authCookies.join("; "));
 
   let response: Response;
   try {
     response = await fetch(target, {
       method: request.method,
-      headers,
+      headers: backendHeaders,
       body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer(),
       redirect: "manual",
     });
@@ -35,19 +35,19 @@ const proxy: RequestHandler = async ({ request, params, url, cookies }) => {
     return json({ detail: `Cannot reach the backend at ${BACKEND_URL}` }, { status: 502 });
   }
 
-  const out = new Headers();
+  const browserHeaders = new Headers();
   for (const name of FORWARD_TO_BROWSER) {
     const value = response.headers.get(name);
-    if (value) out.set(name, value);
+    if (value) browserHeaders.set(name, value);
   }
 
-  for (const raw of response.headers.getSetCookie()) {
-    if (AUTH_COOKIES.includes(raw.slice(0, raw.indexOf("=")))) {
-      out.append("set-cookie", url.protocol === "https:" ? `${raw}; Secure` : raw);
-    }
+  for (const cookie of response.headers.getSetCookie()) {
+    const name = cookie.slice(0, cookie.indexOf("="));
+    if (!AUTH_COOKIES.includes(name)) continue;
+    browserHeaders.append("set-cookie", url.protocol === "https:" ? `${cookie}; Secure` : cookie);
   }
 
-  return new Response(response.body, { status: response.status, headers: out });
+  return new Response(response.body, { status: response.status, headers: browserHeaders });
 };
 
 export const GET = proxy;

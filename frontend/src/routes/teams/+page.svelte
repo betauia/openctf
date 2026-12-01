@@ -3,7 +3,7 @@
   import MemberDetail from "#components/teams/MemberDetail.svelte";
   import TeamTab from "#components/teams/TeamTab.svelte";
   import * as api from "#library/api.js";
-  import type { Member } from "#library/types.js";
+  import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -17,7 +17,7 @@
       await invalidateAll();
       return true;
     } catch (e) {
-      error = e instanceof Error ? e.message : "Failed";
+      error = errorMessage(e, "Failed");
       return false;
     }
   }
@@ -48,9 +48,9 @@
       progress={data.progress}
       oncreate={(name) => act(() => api.createTeam(name))}
       onjoin={(code) => act(() => api.joinTeam(code))}
-      onmember={(m: Member) => goto(`/teams?member=${m.id}`)}
-      onkick={(m: Member) => act(() => api.kickMember(m.id))}
-      oncaptain={(m: Member) => act(() => api.transferCaptain(m.id))}
+      onmember={(member) => goto(`/teams?member=${member.id}`)}
+      onkick={(member) => act(() => api.kickMember(member.id))}
+      oncaptain={(member) => act(() => api.transferCaptain(member.id))}
       onrename={(name) => act(() => api.updateTeam({ name }))}
       onregenerate={() => act(() => api.updateTeam({ regenerate_invite: true }))}
       onleave={() => act(api.leaveTeam)}

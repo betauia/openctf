@@ -4,9 +4,16 @@ export default defineConfig({
   testDir: "tests",
   globalSetup: "./tests/login.ts",
   fullyParallel: true,
-  reporter: "list",
+  retries: process.env.CI ? 1 : 0,
+  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   use: {
     baseURL: process.env.OCTF_URL ?? "http://localhost:4000",
     storageState: "tests/.auth.json",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
   },
+  projects: [
+    { name: "chromium", use: { browserName: "chromium" } },
+    { name: "firefox", use: { browserName: "firefox" }, testMatch: /(flows|public)\.spec\.ts/ },
+  ],
 });
