@@ -21,6 +21,7 @@
         total: inCategory.length,
         pct: inCategory.length > 0 ? (solvedCount / inCategory.length) * 100 : 0,
         Icon: cat === "all" ? Hash : CATEGORY_ICONS[cat],
+        color: cat === "all" ? "var(--accent-color)" : `var(--cat-${cat}, var(--accent-color))`,
       };
     }),
   );
@@ -30,9 +31,10 @@
   class="shrink-0 bg-background border-b md:border-b-0 md:border-r border-text/7 flex md:flex-col md:w-40
     overflow-x-auto md:overflow-x-hidden md:overflow-y-auto px-2 md:px-0 py-2 md:py-3 [scrollbar-width:none]"
 >
-  {#each entries as { cat, label, total, pct, Icon } (cat)}
+  {#each entries as { cat, label, total, pct, Icon, color } (cat)}
     <button
       onclick={() => onselect(cat)}
+      style:--item-color={color}
       class={[
         "group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none border-none",
         "bg-transparent text-text/45 cursor-pointer text-left md:w-full transition-colors duration-100 hover:bg-text/3",
@@ -43,8 +45,8 @@
         <span
           class="w-7.5 h-7.5 bg-elevated rounded-md flex items-center justify-center shrink-0
             text-text/40 transition-colors duration-100
-            group-[.active]:bg-[color-mix(in_srgb,var(--accent-color)_18%,var(--elevated-color))]
-            group-[.active]:text-accent"
+            group-[.active]:bg-[color-mix(in_srgb,var(--item-color)_18%,var(--elevated-color))]
+            group-[.active]:text-[var(--item-color)]"
         >
           {#if Icon}<Icon size="0.8125rem" />{/if}
         </span>
@@ -56,7 +58,8 @@
         </span>
       </span>
       <span class="hidden md:block h-0.5 bg-elevated ml-10 overflow-hidden">
-        <span class="block h-full bg-accent transition-[width] duration-300 ease-out" style="width: {pct}%"></span>
+        <span class="block h-full bg-[var(--item-color)] transition-[width] duration-300 ease-out" style="width: {pct}%"
+        ></span>
       </span>
     </button>
   {/each}
