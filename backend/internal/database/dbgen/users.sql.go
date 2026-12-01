@@ -76,6 +76,29 @@ func (q *Queries) EnsureAdmin(ctx context.Context, arg EnsureAdminParams) error 
 	return err
 }
 
+const ensureTestPlayer = `-- name: EnsureTestPlayer :exec
+INSERT INTO users (id, username, email, password_hash)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (username) DO NOTHING
+`
+
+type EnsureTestPlayerParams struct {
+	ID           uuid.UUID
+	Username     string
+	Email        string
+	PasswordHash string
+}
+
+func (q *Queries) EnsureTestPlayer(ctx context.Context, arg EnsureTestPlayerParams) error {
+	_, err := q.db.Exec(ctx, ensureTestPlayer,
+		arg.ID,
+		arg.Username,
+		arg.Email,
+		arg.PasswordHash,
+	)
+	return err
+}
+
 const getSessionUser = `-- name: GetSessionUser :one
 SELECT id, username, email, password_hash, score, role, team_id, banned FROM users
 WHERE users.id = $1

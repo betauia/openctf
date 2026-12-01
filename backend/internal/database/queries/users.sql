@@ -20,6 +20,11 @@ INSERT INTO users (id, username, email, password_hash, role)
 VALUES ($1, 'admin', $2, $3, 'admin')
 ON CONFLICT (username) DO NOTHING;
 
+-- name: EnsureTestPlayer :exec
+INSERT INTO users (id, username, email, password_hash)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (username) DO NOTHING;
+
 -- name: UserRank :one
 -- 1 + the number of users with a higher score.
 SELECT (COUNT(*) + 1)::int AS rank FROM users WHERE score > $1;
