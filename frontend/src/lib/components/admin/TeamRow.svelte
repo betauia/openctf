@@ -97,7 +97,7 @@
   </div>
 
   {#if team.invite_code}
-    <div class="hidden md:flex items-center gap-1.5 shrink-0 text-dim">
+    <div class="flex items-center gap-1.5 shrink-0 text-dim">
       <span class="font-mono text-2xs select-all">{team.invite_code}</span>
       <CopyButton text={team.invite_code} size="0.75rem" title="Copy invite code" class="icon-btn" />
     </div>

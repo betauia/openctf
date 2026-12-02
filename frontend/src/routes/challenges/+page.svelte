@@ -10,7 +10,6 @@
   import SearchInput from "#components/ui/SearchInput.svelte";
   import { challengesHref, matchesFilter, readFilter } from "#library/filters.js";
   import type { ChallengeFilter } from "#library/filters.js";
-
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -40,7 +39,7 @@
 
 <svelte:head><title>Challenges | OpenCTF</title></svelte:head>
 
-<div class="flex flex-col md:flex-row h-page mt-nav text-muted-text">
+<div class="flex h-page mt-nav text-muted-text">
   <Sidebar challenges={data.challenges} {solved} {activeCat} onselect={(cat) => navigate({ ...filter, cat })} />
 
   <main class="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden bg-raised">
@@ -57,7 +56,7 @@
     <div class="flex flex-wrap items-center gap-3 px-4 pt-3 pb-1 shrink-0">
       <FilterMenu challenges={data.challenges} {filter} shown={matching.length} onchange={navigate} />
 
-      <SearchInput bind:value={search} placeholder="Search challenges..." class="w-full sm:w-55" />
+      <SearchInput bind:value={search} placeholder="Search challenges..." class="w-55" />
       <FlagField label="Flag" placeholder="CTF&lbrace;submit_flag_here&rbrace;" onsubmit={submitFlag} />
     </div>
 

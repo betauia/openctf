@@ -44,7 +44,7 @@
           <Tag label="banned" tone="wrong" />
         {/if}
       </div>
-      <span class="hidden sm:inline-flex items-center gap-1.5 text-label text-dim w-24">
+      <span class="inline-flex items-center gap-1.5 text-label text-dim w-24">
         <Users size="0.6875rem" />
         {team.member_count}
         {team.member_count === 1 ? "member" : "members"}

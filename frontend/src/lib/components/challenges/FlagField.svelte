@@ -61,7 +61,7 @@
   }
 </script>
 
-<div class="relative {large ? 'w-full' : 'flex-1 min-w-0 sm:flex-none sm:w-80'}">
+<div class="relative {large ? 'w-full' : 'flex-none w-80'}">
   <form
     onsubmit={submit}
     data-form-type="other"

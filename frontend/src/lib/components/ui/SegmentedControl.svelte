@@ -25,7 +25,7 @@
       onclick={() => onchange(option.value)}
       aria-pressed={selected}
       class={[
-        "py-1 px-3 rounded text-xs transition-colors ",
+        "py-1 px-3 rounded text-xs transition-colors",
         selected ? "bg-accent/15 text-text" : "bg-transparent text-subtle hover:text-soft",
       ]}
     >

@@ -8,7 +8,7 @@
   let { value, onchange }: { value: ThemeId; onchange: (theme: ThemeId) => void } = $props();
 </script>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="grid grid-cols-2 gap-3">
   {#each THEMES as theme (theme.id)}
     {@const selected = theme.id === value}
     <button
@@ -17,7 +17,7 @@
       aria-label={theme.name}
       aria-pressed={selected}
       class={[
-        "relative text-left rounded-md border p-4 transition-colors ",
+        "relative text-left rounded-md border p-4 transition-colors",
         selected ? "border-accent bg-accent/8" : "border-text/10 bg-background/40 hover:border-text/25",
       ]}
     >

@@ -15,11 +15,11 @@
         label: "Starts in",
         value: countdown(start - now),
         sub: `Starts ${formatDateTime(start)}`,
-        state: "upcoming",
+        color: "text-upcoming",
       };
     }
     if (end === null) {
-      return { label: "Time left", value: "—", sub: "", state: "unset" };
+      return { label: "Time left", value: "—", sub: "", color: "text-subtle" };
     }
     if (now < end) {
       const remaining = end - now;
@@ -27,14 +27,14 @@
         label: "Time left",
         value: countdown(remaining),
         sub: `Ends ${formatDateTime(end)}`,
-        state: remaining < 10 * 60_000 ? "urgent" : remaining < 60 * 60_000 ? "closing" : "running",
+        color: remaining < 10 * 60_000 ? "text-wrong" : remaining < 60 * 60_000 ? "text-warning" : "text-correct",
       };
     }
     return {
       label: "Time left",
       value: "Ended",
       sub: `Ended ${formatDateTime(end)}`,
-      state: "ended",
+      color: "text-dim",
     };
   });
 
@@ -54,17 +54,7 @@
 </script>
 
 <div class="min-w-0 card px-4 py-3">
-  <div
-    class={[
-      "flex items-center gap-1.5 text-label transition-colors duration-300",
-      clock.state === "upcoming" && "text-upcoming",
-      clock.state === "running" && "text-correct",
-      clock.state === "closing" && "text-warning",
-      clock.state === "urgent" && "text-wrong",
-      clock.state === "unset" && "text-subtle",
-      clock.state === "ended" && "text-dim",
-    ]}
-  >
+  <div class={["flex items-center gap-1.5 text-label transition-colors duration-300", clock.color]}>
     <Clock size="0.75rem" />
     {clock.label}
   </div>

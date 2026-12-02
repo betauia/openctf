@@ -28,11 +28,6 @@ export class ApiError extends Error {
   }
 }
 
-try {
-  localStorage.removeItem("session");
-  localStorage.removeItem("refresh");
-} catch {}
-
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 type Ok = { ok: boolean };
 
@@ -107,7 +102,7 @@ export const listPlayers = () => get<Player[]>("/scoreboard/players?limit=1000")
 
 export const settings = () => get<PublicSettings>("/settings");
 export const adminSettings = () => get<PublicSettings>("/admin/settings");
-export const updateSettings = (body: Partial<Omit<PublicSettings, "updated_at">>) =>
+export const updateSettings = (body: Partial<PublicSettings>) =>
   put<PublicSettings>("/admin/settings", body);
 
 export const listChallenges = () => get<Challenge[]>("/challenges");

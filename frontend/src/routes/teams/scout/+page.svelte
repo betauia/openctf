@@ -22,14 +22,14 @@
 
 <svelte:head><title>Scout | OpenCTF</title></svelte:head>
 
-<div class="flex flex-col md:flex-row min-h-page md:h-page mt-nav bg-raised text-muted-text">
+<div class="flex h-page mt-nav bg-raised text-muted-text">
   <ScoutSidebar teams={data.teams} myTeam={data.myTeam} {highlighted} />
 
-  <main class="flex-1 min-w-0 md:overflow-y-auto">
+  <main class="flex-1 min-w-0 overflow-y-auto">
     {#if !selected}
       <div class="h-full flex items-center justify-center text-body text-dim">Pick a team on the left to scout it.</div>
     {:else}
-      <div class="max-w-[60rem] mx-auto p-4 sm:p-6 flex flex-col gap-4">
+      <div class="max-w-[60rem] mx-auto p-6 flex flex-col gap-4">
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">
@@ -89,13 +89,6 @@
                   <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
                 </div>
               </div>
-            {:else}
-              <div class="min-w-0 lg:col-span-2">
-                <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
-              </div>
-            {/if}
-
-            {#if comparing}
               <section class="card overflow-hidden">
                 <div class="flex items-center justify-between px-5 pt-4 pb-3">
                   <div class="card-title">Solved by them</div>
@@ -128,6 +121,10 @@
                   </EmptyState>
                 {/each}
               </section>
+            {:else}
+              <div class="min-w-0 lg:col-span-2">
+                <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
+              </div>
             {/if}
           </div>
 

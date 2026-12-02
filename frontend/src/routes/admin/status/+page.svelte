@@ -30,7 +30,7 @@
           {data.instances.value.length} running
         </div>
       </div>
-      <SearchInput bind:value={filter} placeholder="Filter containers..." class="w-full sm:w-64" />
+      <SearchInput bind:value={filter} placeholder="Filter containers..." class="w-64" />
     </div>
 
     {#if data.instances.error}

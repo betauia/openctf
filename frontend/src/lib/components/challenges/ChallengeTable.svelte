@@ -75,7 +75,7 @@
   }
 </script>
 
-<div class="flex-1 min-h-0 overflow-auto px-2 pt-1 pb-2 sm:px-4 sm:pb-4">
+<div class="flex-1 min-h-0 overflow-auto px-4 pt-1 pb-4">
   {#if rows.length === 0}
     <div class="text-center py-20 text-body text-faint">No challenges available</div>
   {:else}
@@ -126,9 +126,7 @@
             <td colspan="6" class="border-t border-b border-correct/18 bg-correct/6">
               <button
                 onclick={toggleCollapsed}
-                class="flex items-center gap-1.5
-                  text-2xs tracking-caps py-1.5 px-3 w-full"
-                style:color="var(--diff-easy)"
+                class="flex items-center gap-1.5 text-2xs tracking-caps py-1.5 px-3 w-full text-[var(--diff-easy)]"
               >
                 <ChevronDown
                   size="0.6875rem"

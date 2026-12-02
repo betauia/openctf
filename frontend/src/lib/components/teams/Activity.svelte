@@ -4,11 +4,8 @@
   import { challengesHref } from "#library/filters.js";
   import type { ActivityEntry, Player } from "#library/types.js";
   import { timeAgo } from "#library/utils.js";
-  let {
-    entries,
-    players = [],
-    error = null,
-  }: { entries: ActivityEntry[]; players?: Player[]; error?: string | null } = $props();
+
+  let { entries, players, error }: { entries: ActivityEntry[]; players: Player[]; error: string | null } = $props();
 
   let playerIds = $derived(new Map(players.map((player) => [player.username, player.id])));
 </script>

@@ -12,7 +12,7 @@
   {@render label("CTF name", "settings-name")}
   <input id="settings-name" type="text" maxlength="64" bind:value={draft.ctf_name} class="field" />
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="grid grid-cols-2 gap-3">
   <div>
     {@render label("Starts", "settings-start")}
     <input id="settings-start" type="datetime-local" bind:value={draft.ctf_start} class="field [color-scheme:dark]" />
@@ -22,7 +22,7 @@
     <input id="settings-end" type="datetime-local" bind:value={draft.ctf_end} class="field [color-scheme:dark]" />
   </div>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+<div class="grid grid-cols-2 gap-3 items-end">
   <div>
     {@render label("Max team size", "settings-team-size")}
     <input

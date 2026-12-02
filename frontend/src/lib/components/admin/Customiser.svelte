@@ -97,22 +97,6 @@
   }
 </script>
 
-{#snippet rulesFields()}
-  <textarea
-    id="settings-rules"
-    aria-label="Rules"
-    rows="12"
-    bind:value={draft.rules}
-    onfocus={() => (preview = "rules")}
-    class="field resize-y leading-relaxed"></textarea>
-  <p class="text-label text-dim">Kept in the backend's memory, so it resets when the backend restarts.</p>
-{/snippet}
-
-{#snippet appearanceFields()}
-  <ThemeOptions value={draft.theme} onchange={(theme) => (draft.theme = theme)} />
-  <p class="text-label text-dim">Kept in the backend's memory, so it resets when the backend restarts.</p>
-{/snippet}
-
 <div class="grid grid-cols-1 lg:grid-cols-[26rem_minmax(0,1fr)] gap-4 items-start">
   <form onsubmit={save} class="card overflow-hidden">
     {#each SECTIONS as section, index (section.id)}
@@ -139,10 +123,19 @@
         <div class="flex flex-col gap-4 px-4 pb-5 pt-1">
           {#if section.id === "general"}
             <GeneralFields bind:draft />
-          {:else if section.id === "rules"}
-            {@render rulesFields()}
           {:else}
-            {@render appearanceFields()}
+            {#if section.id === "rules"}
+              <textarea
+                id="settings-rules"
+                aria-label="Rules"
+                rows="12"
+                bind:value={draft.rules}
+                onfocus={() => (preview = "rules")}
+                class="field resize-y leading-relaxed"></textarea>
+            {:else}
+              <ThemeOptions value={draft.theme} onchange={(theme) => (draft.theme = theme)} />
+            {/if}
+            <p class="text-label text-dim">Kept in the backend's memory, so it resets when the backend restarts.</p>
           {/if}
         </div>
       </details>

@@ -110,7 +110,6 @@ export type Solve = {
 
 export type SubmitResult = {
   correct: boolean;
-  challenge_id: string | null;
   points: number;
 };
 
@@ -128,7 +127,6 @@ export type PublicSettings = {
   max_team_size: number;
   rules: string;
   theme: ThemeId;
-  updated_at: string;
 };
 
 export type ThemeId = "uiactf" | "betauia";
@@ -140,9 +138,7 @@ export type SolveEvent = {
   points: number;
   user_id: string;
   username: string;
-  team_id: string | null;
   team: string | null;
-  solved_at: string;
 };
 
 export type Instance = {

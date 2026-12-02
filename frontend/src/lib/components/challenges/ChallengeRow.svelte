@@ -34,10 +34,7 @@
     solved && "opacity-50",
   ]}
 >
-  <td
-    class={["td text-label text-center w-9", !solved && "text-faint"]}
-    style:color={solved ? "var(--diff-easy)" : undefined}
-  >
+  <td class={["td text-label text-center w-9", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
     {pad2(challenge.n)}
   </td>
   <td class="td text-body text-muted-text font-medium">{challenge.title}</td>

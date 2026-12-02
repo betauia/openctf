@@ -22,7 +22,7 @@ export type PaletteItem = {
 };
 
 export type PaletteResult = PaletteItem & Match & { index: number };
-export type PaletteSource = { name: string; items: PaletteItem[]; always?: boolean };
+type PaletteSource = { name: string; items: PaletteItem[]; always?: boolean };
 export type PaletteMenu = { title: string; items: PaletteItem[]; prompt?: PaletteItem["prompt"] };
 
 type SourceInput = {
@@ -34,7 +34,7 @@ type SourceInput = {
   isAdmin: boolean;
 };
 
-export const PAGES: PaletteItem[] = [
+const PAGES: PaletteItem[] = [
   { label: "Challenges", href: "/challenges" },
   { label: "Teams", href: "/teams" },
   { label: "Scoreboard", href: "/scoreboard" },
@@ -43,7 +43,7 @@ export const PAGES: PaletteItem[] = [
   { label: "Account", href: "/account" },
 ];
 
-export const ADMIN_PAGES: PaletteItem[] = [
+const ADMIN_PAGES: PaletteItem[] = [
   { label: "Config", href: "/admin/config" },
   { label: "Teams admin", href: "/admin/teams" },
   { label: "Challenges admin", href: "/admin/challenges" },
@@ -82,7 +82,7 @@ export function paletteSources({ menu, query, challenges, teams, solvedIds, isAd
   ];
 }
 
-export function filterSuggestion(query: string, challenges: Challenge[], solvedIds: Set<string>): PaletteItem[] {
+function filterSuggestion(query: string, challenges: Challenge[], solvedIds: Set<string>): PaletteItem[] {
   const categories = [...new Set(challenges.map((c) => c.category))];
   const authors = [...new Set(challenges.flatMap((c) => (c.author ? [c.author] : [])))];
   const filter = parseFilter(query, categories, authors);
@@ -91,7 +91,7 @@ export function filterSuggestion(query: string, challenges: Challenge[], solvedI
   return [{ label: `Show ${describeFilter(filter)}`, href: challengesHref(filter), count }];
 }
 
-export function challengeItem(challenge: Challenge, solved: boolean): PaletteItem {
+function challengeItem(challenge: Challenge, solved: boolean): PaletteItem {
   return {
     label: challenge.title,
     category: challenge.category,
@@ -102,7 +102,7 @@ export function challengeItem(challenge: Challenge, solved: boolean): PaletteIte
   };
 }
 
-export function teamItem(team: Team, isAdmin: boolean): PaletteItem {
+function teamItem(team: Team, isAdmin: boolean): PaletteItem {
   return {
     label: team.name,
     rank: team.rank,
@@ -113,12 +113,12 @@ export function teamItem(team: Team, isAdmin: boolean): PaletteItem {
   };
 }
 
-export function promptItems(prompt: NonNullable<PaletteItem["prompt"]>, query: string): PaletteItem[] {
+function promptItems(prompt: NonNullable<PaletteItem["prompt"]>, query: string): PaletteItem[] {
   const value = query.trim();
   return value ? [{ label: `${prompt.action} "${value}"`, run: () => prompt.run(value) }] : [];
 }
 
-export function challengeActions(challenge: Challenge): PaletteItem[] {
+function challengeActions(challenge: Challenge): PaletteItem[] {
   const difficulty = challenge.difficulty.toLowerCase();
   return [
     { label: "Open challenge", href: challengesHref({ open: challenge.id }) },
@@ -128,7 +128,7 @@ export function challengeActions(challenge: Challenge): PaletteItem[] {
   ];
 }
 
-export function adminTeamActions(team: Team): PaletteItem[] {
+function adminTeamActions(team: Team): PaletteItem[] {
   return [
     { label: "Scout team", href: `/teams/scout?team=${team.id}` },
     {

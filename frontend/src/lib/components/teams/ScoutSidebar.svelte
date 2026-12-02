@@ -25,7 +25,7 @@
 </script>
 
 <aside
-  class="w-full md:w-[21.25rem] shrink-0 flex flex-col bg-elevated border-b md:border-b-0 md:border-r border-text/6"
+  class="w-[21.25rem] shrink-0 flex flex-col bg-elevated border-r border-text/6"
 >
   <div class="px-5 pt-5 pb-3">
     <a
@@ -43,15 +43,14 @@
     <SearchInput bind:value={search} placeholder="Search teams..." />
   </div>
 
-  <div class="max-h-64 md:max-h-none md:flex-1 overflow-y-auto border-t border-text/5">
+  <div class="flex-1 overflow-y-auto border-t border-text/5">
     {#each shown as team (team.id)}
       {@const own = team.id === myTeam?.id}
       {@const diff = team.score - myScore}
       <button
         onclick={() => pick(team.id)}
         class={[
-          "w-full flex items-center gap-3 px-4 py-2.5 border-0 border-l-2 border-solid text-left",
-          "transition-colors ",
+          "w-full flex items-center gap-3 px-4 py-2.5 border-0 border-l-2 border-solid text-left transition-colors",
           team.id === highlighted
             ? "bg-accent/8 border-l-accent"
             : "bg-transparent border-l-transparent hover:bg-text/3",

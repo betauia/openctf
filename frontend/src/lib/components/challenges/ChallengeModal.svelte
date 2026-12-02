@@ -95,10 +95,7 @@
               class="inline-flex items-center gap-1 pt-1 px-0 pb-0 text-label
                 tracking-[0.04em] text-accent hover:underline"
             >
-              <ChevronDown
-                size="1rem"
-                class={descExpanded ? "transition-transform rotate-180" : "transition-transform"}
-              />
+              <ChevronDown size="1rem" class="transition-transform {descExpanded ? 'rotate-180' : ''}" />
               {descExpanded ? "Show less" : "Show more"}
             </button>
           {/if}

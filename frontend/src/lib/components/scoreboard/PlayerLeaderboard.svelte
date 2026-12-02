@@ -21,7 +21,7 @@
     <a
       href="/teams?member={player.id}"
       class={[
-        "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors ",
+        "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors",
         "hover:bg-text/3",
         me && "bg-accent/5",
       ]}

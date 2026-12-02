@@ -5,7 +5,6 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import ProgressBar from "#components/ui/ProgressBar.svelte";
   import type { MyTeam, PublicSettings, Team, User } from "#library/types.js";
-  import { formatDateTime } from "#library/utils.js";
   import { Pencil, Users } from "lucide-svelte";
 
   type Props = {
@@ -21,26 +20,10 @@
 
   const RULES_PREVIEW_LINES = 6;
 
-  let now = $state(Date.now());
-
   let topTeams = $derived(teams.filter((team) => !team.hidden).slice(0, 5));
   let rulesPreview = $derived(settings?.rules?.split("\n").slice(0, RULES_PREVIEW_LINES).join("\n") ?? "");
   let rulesCut = $derived((settings?.rules?.split("\n").length ?? 0) > RULES_PREVIEW_LINES);
   let solvedPercent = $derived(challengeCount ? Math.round((solvedCount / challengeCount) * 100) : 0);
-
-  let status = $derived.by(() => {
-    const start = settings?.ctf_start ? Date.parse(settings.ctf_start) : null;
-    const end = settings?.ctf_end ? Date.parse(settings.ctf_end) : null;
-    if (start !== null && now < start) return `Starts ${formatDateTime(start)}`;
-    if (end !== null && now < end) return `Live now · ends ${formatDateTime(end)}`;
-    if (end !== null) return `Finished ${formatDateTime(end)}`;
-    return "";
-  });
-
-  $effect(() => {
-    const timer = setInterval(() => (now = Date.now()), 1000);
-    return () => clearInterval(timer);
-  });
 </script>
 
 {#snippet editLink(href: string, label: string)}
@@ -66,9 +49,6 @@
           <h1 class="text-4xl font-bold text-text">{settings?.ctf_name ?? "OpenCTF"}</h1>
           {@render editLink("/admin/config", "Edit name and dates")}
         </div>
-        {#if status}
-          <p class="m-0 mt-2 text-body text-subtle">{status}</p>
-        {/if}
       </div>
       <div class="flex flex-wrap gap-2">
         {#if user}

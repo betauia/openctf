@@ -9,12 +9,12 @@
     teamScore: number;
     meId: string;
     captainId: string | null;
-    maxTeamSize?: number | null;
+    maxTeamSize: number | null;
     onselect: (member: Member) => void;
     onkick?: (member: Member) => void;
     oncaptain?: (member: Member) => void;
   };
-  let { members, teamScore, meId, captainId, maxTeamSize = null, onselect, onkick, oncaptain }: Props = $props();
+  let { members, teamScore, meId, captainId, maxTeamSize, onselect, onkick, oncaptain }: Props = $props();
 
   let openSlots = $derived(maxTeamSize ? Math.max(0, maxTeamSize - members.length) : 0);
 
@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="hidden sm:flex items-center gap-2.5 w-40">
+      <div class="flex items-center gap-2.5 w-40">
         <div class="flex-1 h-1 rounded-full bg-background overflow-hidden">
           <div class="h-full rounded-full bg-accent" style="width: {share}%"></div>
         </div>

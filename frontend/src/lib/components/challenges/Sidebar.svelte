@@ -28,20 +28,19 @@
 </script>
 
 <aside
-  class="shrink-0 bg-background border-b md:border-b-0 md:border-r border-text/7 flex md:flex-col md:w-40
-    overflow-x-auto md:overflow-x-hidden md:overflow-y-auto px-2 md:px-0 py-2 md:py-3 [scrollbar-width:none]"
+  class="shrink-0 bg-background border-r border-text/7 flex flex-col w-40 overflow-x-hidden overflow-y-auto py-3
+    [scrollbar-width:none]"
 >
   {#each entries as { cat, label, total, pct, Icon, color } (cat)}
     <button
       onclick={() => onselect(cat)}
       style:--item-color={color}
       class={[
-        "group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none",
-        "text-subtle text-left md:w-full transition-colors hover:bg-text/3",
+        "group flex flex-col shrink-0 py-2.5 px-3 text-subtle text-left w-full transition-colors hover:bg-text/3",
         activeCat === cat && "active",
       ]}
     >
-      <span class="flex items-center gap-2 md:gap-2.5 md:mb-2 whitespace-nowrap">
+      <span class="flex items-center gap-2.5 mb-2 whitespace-nowrap">
         <span
           class="w-7.5 h-7.5 bg-elevated rounded-md flex items-center justify-center shrink-0
             text-dim transition-colors
@@ -57,8 +56,8 @@
           {label} <em class="not-italic text-2xs text-faint ml-1">{total}</em>
         </span>
       </span>
-      <span class="hidden md:block h-0.5 bg-elevated ml-10 overflow-hidden">
-        <span class="block h-full bg-[var(--item-color)] transition-[width] duration-300 ease-out" style="width: {pct}%"
+      <span class="block h-0.5 bg-elevated ml-10 overflow-hidden">
+        <span class="block h-full bg-[var(--item-color)] transition-[width] duration-300 ease-out" style:width="{pct}%"
         ></span>
       </span>
     </button>

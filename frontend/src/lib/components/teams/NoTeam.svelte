@@ -81,7 +81,7 @@
     </div>
   </section>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="grid grid-cols-2 gap-4">
     {@render formCard("Create a team", "Start a new team and invite others.", Plus, "create", create)}
     {@render formCard("Join a team", "Paste an invite code from a teammate.", LogIn, "join", join)}
   </div>
