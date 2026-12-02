@@ -1,7 +1,7 @@
 <script lang="ts">
   import { invalidateAll } from "$app/navigation";
   import { page } from "$app/state";
-  import CommandPalette from "#components/CommandPalette.svelte";
+  import CommandPalette from "#components/palette/CommandPalette.svelte";
   import Nav from "#components/Nav.svelte";
   import SolveToasts from "#components/SolveToasts.svelte";
   import type { Toast } from "#components/SolveToasts.svelte";
