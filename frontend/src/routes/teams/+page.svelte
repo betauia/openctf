@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto, invalidateAll } from "$app/navigation";
+  import { afterNavigate, goto, invalidateAll } from "$app/navigation";
   import MemberDetail from "#components/teams/MemberDetail.svelte";
   import TeamTab from "#components/teams/TeamTab.svelte";
   import * as api from "#library/api.js";
@@ -9,6 +9,10 @@
   let { data }: PageProps = $props();
 
   let error = $state("");
+
+  afterNavigate(({ type }) => {
+    if (type !== "enter") error = "";
+  });
 
   async function act(action: () => Promise<unknown>) {
     error = "";
@@ -28,7 +32,7 @@
 <div class="flex flex-col h-page mt-nav bg-raised text-muted-text">
   {#if data.member.error}
     <div class="flex-1 overflow-y-auto flex flex-col">
-      <div class="empty text-wrong/70">{data.member.error}</div>
+      <div class="text-center py-20 text-body text-wrong/70">{data.member.error}</div>
       <button onclick={() => goto("/teams")} class="back-btn mx-auto"> Back </button>
     </div>
   {:else if data.member.value}

@@ -19,7 +19,7 @@
   let openSlots = $derived(maxTeamSize ? Math.max(0, maxTeamSize - members.length) : 0);
 
   function selectOnEnter(e: KeyboardEvent, member: Member) {
-    if (e.key === "Enter") onselect(member);
+    if (e.key === "Enter" && e.target === e.currentTarget) onselect(member);
   }
 
   function makeCaptain(e: MouseEvent, member: Member) {
@@ -36,7 +36,7 @@
 <section class="card overflow-hidden">
   <div class="flex items-center justify-between px-5 pt-4 pb-3">
     <div class="card-title">Members</div>
-    <div class="text-label text-text/30 tabular-nums">
+    <div class="text-label text-dim tabular-nums">
       {members.length}{maxTeamSize ? ` / ${maxTeamSize}` : ""}
     </div>
   </div>
@@ -49,8 +49,8 @@
       tabindex="0"
       onclick={() => onselect(member)}
       onkeydown={(e) => selectOnEnter(e, member)}
-      class="group flex items-center gap-4 px-5 py-3 border-t border-text/5 cursor-pointer
-        transition-colors duration-100 hover:bg-text/3"
+      class="group flex items-center gap-4 px-5 py-3 border-t border-text/5
+        transition-colors hover:bg-text/3"
     >
       <Avatar name={member.username} size="lg" />
 
@@ -60,20 +60,13 @@
             {member.username}
           </span>
           {#if member.id === captainId}
-            <span
-              title="Captain"
-              class="inline-flex items-center gap-1 text-3xs tracking-[0.1em] text-pts bg-pts/10
-                border border-pts/25 py-px px-1.5"
-            >
-              <Crown size="0.5625rem" />
-              captain
-            </span>
+            <Tag label="captain" tone="pts" Icon={Crown} />
           {/if}
           {#if isMe}
             <Tag label="you" />
           {/if}
         </div>
-        <div class="text-label text-text/30 mt-0.5">
+        <div class="text-label text-dim mt-0.5">
           {member.solves}
           {member.solves === 1 ? "solve" : "solves"}
         </div>
@@ -83,7 +76,7 @@
         <div class="flex-1 h-1 rounded-full bg-background overflow-hidden">
           <div class="h-full rounded-full bg-accent" style="width: {share}%"></div>
         </div>
-        <span class="text-2xs text-text/30 w-8 text-right tabular-nums">
+        <span class="text-2xs text-dim w-8 text-right tabular-nums">
           {share}%
         </span>
       </div>
@@ -100,9 +93,8 @@
                 onclick={(e) => makeCaptain(e, member)}
                 title="Make captain"
                 aria-label="Make {member.username} captain"
-                class="opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center justify-center w-7 h-7
-                  rounded bg-transparent border-none text-text/40 cursor-pointer transition-all duration-100
-                  hover:text-pts hover:bg-pts/10"
+                class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-pts
+                  hover:not-disabled:bg-pts/10"
               >
                 <Crown size="0.8125rem" />
               </button>
@@ -112,9 +104,8 @@
                 onclick={(e) => kick(e, member)}
                 title="Remove from team"
                 aria-label="Remove {member.username}"
-                class="opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center justify-center w-7 h-7
-                  rounded bg-transparent border-none text-text/40 cursor-pointer transition-all duration-100
-                  hover:text-wrong hover:bg-wrong/10"
+                class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-wrong
+                  hover:not-disabled:bg-wrong/10"
               >
                 <X size="0.875rem" />
               </button>
@@ -129,11 +120,11 @@
     <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
       <div
         class="w-9 h-9 rounded-md border border-dashed border-text/15 flex items-center justify-center
-          text-text/20 shrink-0"
+          text-faint shrink-0"
       >
         <UserPlus size="0.875rem" />
       </div>
-      <span class="text-xs text-text/25">Open slot</span>
+      <span class="text-body text-faint">Open slot</span>
     </div>
   {/each}
 </section>

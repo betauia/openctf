@@ -19,11 +19,11 @@
   let untouchedNames = $derived(untouched.map((c) => formatLabel(c.category)).join(", "));
 </script>
 
-<section class="@container card px-5 pt-4 pb-5">
+<section class="@container card flex flex-col min-h-0 px-5 pt-4 pb-5">
   <div class="flex items-center justify-between mb-3">
     <div class="card-title">By category</div>
     {#if comparing}
-      <div class="flex items-center gap-3 text-2xs text-text/40">
+      <div class="flex items-center gap-3 text-2xs text-dim">
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-1 rounded-full bg-accent"></span>them
         </span>
@@ -32,11 +32,11 @@
         </span>
       </div>
     {:else}
-      <span class="text-label text-text/30">{entries.length} solved</span>
+      <span class="text-label text-dim">{entries.length} solved</span>
     {/if}
   </div>
 
-  <div class="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6 gap-y-5">
+  <div class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6 gap-y-5">
     {#each active as { category, total, them, us } (category)}
       {@const Icon = CATEGORY_ICONS[category]}
       {@const solves = (solvesByCategory.get(category) ?? []).toSorted((a, b) => a.points - b.points)}
@@ -44,17 +44,19 @@
         <a
           href={challengesHref({ cat: category })}
           title="Open {formatLabel(category)} challenges"
-          class="group flex items-center gap-1.5 mb-1.5 text-label no-underline"
+          class="group flex items-center gap-1.5 mb-1.5 text-label"
         >
           <span class="flex" style:color="var(--cat-{category}, var(--muted-text))">
-            {#if Icon}<Icon size="0.75rem" />{/if}
+            {#if Icon}<Icon size="0.6875rem" />{/if}
           </span>
-          <span class="flex-1 truncate text-text/75 group-hover:text-text">{formatLabel(category)}</span>
-          <span class="text-2xs text-text/40 tabular-nums">
-            {them}{comparing ? ` vs ${us}` : ""} / {total}
+          <span class={["flex-1 truncate group-hover:text-text", them > 0 ? "text-soft" : "text-dim"]}>
+            {formatLabel(category)}
+          </span>
+          <span class="text-2xs text-dim tabular-nums">
+            {them}{comparing ? ` vs ${us}` : ""}/{total}
           </span>
         </a>
-        <div class="h-1 rounded-full bg-background overflow-hidden">
+        <div class="h-0.75 rounded-full bg-background overflow-hidden">
           <div
             class="h-full rounded-full"
             style:width="{(them / total) * 100}%"
@@ -72,7 +74,7 @@
               <a
                 href={challengesHref({ open: solve.challenge_id })}
                 title="Solved by {solve.username} {timeAgo(solve.solved_at)}"
-                class="pill max-w-full no-underline text-text/70 transition-colors duration-100 hover:text-text
+                class="pill max-w-full text-soft transition-colors hover:text-text
                   hover:border-text/20"
               >
                 <span class="truncate">{solve.challenge}</span>
@@ -83,14 +85,14 @@
         {/if}
       </div>
     {:else}
-      <div class="py-4 text-center text-xs text-text/25 @xl:col-span-2 @4xl:col-span-3">
+      <div class="py-4 text-center text-body text-faint @xl:col-span-2 @4xl:col-span-3">
         No solves in any category yet
       </div>
     {/each}
   </div>
 
   {#if untouched.length > 0}
-    <div class="mt-5 pt-3 border-t border-text/5 text-label text-text/30" title={untouchedNames}>
+    <div class="mt-5 pt-3 border-t border-text/5 text-label text-dim" title={untouchedNames}>
       {untouched.length} untouched {untouched.length === 1 ? "category" : "categories"}: {untouchedNames}
     </div>
   {/if}

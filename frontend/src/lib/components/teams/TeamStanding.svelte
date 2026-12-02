@@ -4,39 +4,47 @@
 
   let { teams, myTeamId }: { teams: Team[]; myTeamId: string } = $props();
 
-  let index = $derived(teams.findIndex((team) => team.id === myTeamId));
-  let nearby = $derived(index === -1 ? [] : teams.slice(Math.max(0, index - 2), index + 3));
-  let myScore = $derived(teams[index]?.score ?? 0);
+  let list = $state<HTMLElement>();
+
+  let myScore = $derived(teams.find((team) => team.id === myTeamId)?.score ?? 0);
+
+  $effect(() => {
+    const row = list?.querySelector<HTMLElement>("[aria-current]");
+    if (list && row) list.scrollTop = row.offsetTop - list.offsetTop - (list.clientHeight - row.clientHeight) / 2;
+  });
 </script>
 
-<section class="card overflow-hidden flex-1">
+<section class="card flex flex-col min-h-0 overflow-hidden">
   <div class="flex items-center justify-between px-5 pt-4 pb-3">
     <div class="card-title">Standing</div>
-    <span class="text-label text-text/30">of {teams.length} teams</span>
+    <span class="text-label text-dim">of {teams.length} teams</span>
   </div>
-  {#each nearby as team (team.id)}
-    {@const mine = team.id === myTeamId}
-    {@const gap = team.score - myScore}
-    <a
-      href={mine ? "/scoreboard" : `/teams/scout?team=${team.id}`}
-      class={[
-        "flex items-center gap-3 px-5 py-2.5 border-t border-text/5 no-underline transition-colors duration-100",
-        mine ? "bg-accent/8" : "hover:bg-text/3",
-      ]}
-    >
-      <span class="w-6 text-label font-bold text-text/35 tabular-nums">#{team.rank}</span>
-      <Avatar name={team.name} size="sm" />
-      <span class={["flex-1 min-w-0 truncate text-body", mine ? "text-accent font-medium" : "text-muted-text"]}>
-        {team.name}
-      </span>
-      {#if !mine}
-        <span class={["text-label tabular-nums", gap > 0 ? "text-wrong/80" : "text-correct/80"]}>
-          {gap > 0 ? `+${gap}` : gap}
+  <div bind:this={list} class="flex-1 min-h-0 overflow-y-auto">
+    {#each teams as team (team.id)}
+      {@const mine = team.id === myTeamId}
+      {@const gap = team.score - myScore}
+      <a
+        href={mine ? "/scoreboard" : `/teams/scout?team=${team.id}`}
+        aria-current={mine ? "true" : undefined}
+        class={[
+          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors",
+          mine ? "bg-accent/8" : "hover:bg-text/3",
+        ]}
+      >
+        <span class="w-6 text-label font-bold text-dim tabular-nums">#{team.rank}</span>
+        <Avatar name={team.name} size="lg" />
+        <span class={["flex-1 min-w-0 truncate text-body", mine ? "text-accent font-medium" : "text-muted-text"]}>
+          {team.name}
         </span>
-      {/if}
-      <span class="w-12 text-right text-body font-bold text-pts tabular-nums">{team.score}</span>
-    </a>
-  {:else}
-    <div class="px-5 py-6 border-t border-text/5 text-center text-xs text-text/30">Not ranked yet</div>
-  {/each}
+        {#if !mine}
+          <span class={["text-label tabular-nums", gap > 0 ? "text-wrong/80" : "text-correct/80"]}>
+            {gap > 0 ? `+${gap}` : gap}
+          </span>
+        {/if}
+        <span class="w-12 text-right text-body font-bold text-pts tabular-nums">{team.score}</span>
+      </a>
+    {:else}
+      <div class="px-5 py-6 border-t border-text/5 text-center text-xs text-dim">Not ranked yet</div>
+    {/each}
+  </div>
 </section>

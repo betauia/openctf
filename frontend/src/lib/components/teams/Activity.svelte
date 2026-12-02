@@ -13,14 +13,14 @@
   let playerIds = $derived(new Map(players.map((player) => [player.username, player.id])));
 </script>
 
-<div class="card flex flex-col">
+<div class="card flex flex-col min-h-0">
   <div class="flex items-center justify-between px-5 pt-4 pb-3">
     <div class="card-title">Recent Activity</div>
     {#if entries.length > 0}
-      <div class="text-label text-text/30">{entries.length} solves</div>
+      <div class="text-label text-dim">{entries.length} solves</div>
     {/if}
   </div>
-  <div class="max-h-80 overflow-y-auto">
+  <div class="flex-1 min-h-0 overflow-y-auto">
     {#if error}
       <div class="text-center py-10 text-xs text-wrong/70">{error}</div>
     {:else if entries.length === 0}
@@ -33,7 +33,7 @@
             this={playerId ? "a" : "span"}
             href={playerId ? `/teams?member=${playerId}` : undefined}
             title={playerId ? `View ${entry.username}` : undefined}
-            class="group flex items-center gap-2 shrink-0 no-underline"
+            class="group flex items-center gap-2 shrink-0"
           >
             <Avatar name={entry.username} size="sm" />
             <span class={["text-xs font-semibold text-muted-text", playerId && "group-hover:text-accent"]}>
@@ -41,11 +41,11 @@
             </span>
           </svelte:element>
           <div class="flex items-center flex-wrap gap-1.5 text-xs flex-1 min-w-0">
-            <span class="text-text/30">solved</span>
+            <span class="text-dim">solved</span>
             <a
               href={challengesHref({ open: entry.challenge_id })}
               title="Open {entry.challenge}"
-              class="text-label py-px px-1.75 no-underline cat-{entry.category} hover:underline underline-offset-2"
+              class="text-label py-px px-1.75 cat-{entry.category} hover:underline underline-offset-2"
             >
               {entry.challenge}
             </a>
@@ -53,7 +53,7 @@
           <span class="text-xs font-bold text-pts tabular-nums">
             +{entry.points}
           </span>
-          <span class="text-label text-text/25 w-16 text-right shrink-0">
+          <span class="text-label text-faint w-16 text-right shrink-0">
             {timeAgo(entry.solved_at)}
           </span>
         </div>

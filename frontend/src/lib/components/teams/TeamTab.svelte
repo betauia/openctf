@@ -74,19 +74,20 @@
           />
         </div>
 
-        <div class="flex flex-col gap-4">
-          {#if progress && progress.total > 0}
-            <TeamProgress {progress} />
-          {/if}
-          <TeamStanding {teams} myTeamId={myTeam.id} />
+        {#if progress && progress.total > 0}
+          <TeamProgress {progress} />
+        {/if}
+
+        <div class="grid min-w-0 h-96">
+          <Activity entries={activity} {players} error={activityError} />
         </div>
 
-        <div class="min-w-0 lg:col-span-2">
-          <Activity entries={activity} {players} error={activityError} />
+        <div class="grid min-w-0 h-96">
+          <TeamStanding {teams} myTeamId={myTeam.id} />
         </div>
       </div>
     </div>
   {:else}
-    <NoTeam {error} {teams} {oncreate} {onjoin} />
+    <NoTeam {error} {teams} {maxTeamSize} {oncreate} {onjoin} />
   {/if}
 </div>
