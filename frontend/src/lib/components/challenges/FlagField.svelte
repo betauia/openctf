@@ -100,7 +100,7 @@
       <SwapIcon icon={result?.ok ? Check : CornerDownLeft} size={iconSize} />
     </button>
   </form>
-  {#if result?.message}
+  {#if result}
     <div
       class={[
         "text-label",

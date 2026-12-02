@@ -3,7 +3,7 @@
   import Tag from "#components/ui/Tag.svelte";
   import type { Player } from "#library/types.js";
 
-  let { players, meId }: { players: Player[]; meId: string | null } = $props();
+  let { players, meId }: { players: Player[]; meId: string } = $props();
 </script>
 
 <section class="absolute inset-0 card flex flex-col overflow-hidden">

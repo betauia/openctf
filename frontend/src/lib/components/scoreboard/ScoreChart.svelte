@@ -18,14 +18,12 @@
     start,
     end,
     fill = false,
-    class: className = "mx-6 mt-4",
     children,
   }: {
     series: Series[];
     start: number | null;
     end: number;
     fill?: boolean;
-    class?: string;
     children?: Snippet;
   } = $props();
 
@@ -127,7 +125,7 @@
 
 <svelte:window onresize={() => (rem = readRem())} />
 
-<div class={["card p-6", fill && "h-full flex flex-col", className]}>
+<div class={["card p-6", fill && "h-full flex flex-col"]}>
   <div class="flex items-start gap-4">
     {@render children?.()}
     <div class="flex-1 min-w-0">

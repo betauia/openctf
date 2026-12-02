@@ -40,7 +40,7 @@
           {member.solves.length}
           {member.solves.length === 1 ? "solve" : "solves"}
         </span>
-        {#if member.team && member.team_id}
+        {#if member.team_id}
           <a
             href="/teams/scout?team={member.team_id}"
             title="Inspect {member.team}"

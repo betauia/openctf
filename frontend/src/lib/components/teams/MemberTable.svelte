@@ -80,31 +80,27 @@
         {member.score}
       </div>
 
-      {#if (onkick || oncaptain) && members.length > 1}
+      {#if onkick && oncaptain && members.length > 1}
         <div class="flex items-center gap-1 w-24 justify-end">
           {#if !isMe}
-            {#if oncaptain}
-              <button
-                onclick={(e) => makeCaptain(e, member)}
-                title="Make captain"
-                aria-label="Make {member.username} captain"
-                class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-pts
-                  hover:not-disabled:bg-pts/10"
-              >
-                <Crown size="0.8125rem" />
-              </button>
-            {/if}
-            {#if onkick}
-              <button
-                onclick={(e) => kick(e, member)}
-                title="Remove from team"
-                aria-label="Remove {member.username}"
-                class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-wrong
-                  hover:not-disabled:bg-wrong/10"
-              >
-                <X size="0.875rem" />
-              </button>
-            {/if}
+            <button
+              onclick={(e) => makeCaptain(e, member)}
+              title="Make captain"
+              aria-label="Make {member.username} captain"
+              class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-pts
+                hover:not-disabled:bg-pts/10"
+            >
+              <Crown size="0.8125rem" />
+            </button>
+            <button
+              onclick={(e) => kick(e, member)}
+              title="Remove from team"
+              aria-label="Remove {member.username}"
+              class="icon-btn transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 hover:not-disabled:text-wrong
+                hover:not-disabled:bg-wrong/10"
+            >
+              <X size="0.875rem" />
+            </button>
           {/if}
         </div>
       {/if}

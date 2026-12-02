@@ -1,7 +1,12 @@
 <script lang="ts">
   import { afterNavigate, goto, invalidateAll } from "$app/navigation";
+  import Activity from "#components/teams/Activity.svelte";
   import MemberDetail from "#components/teams/MemberDetail.svelte";
-  import TeamTab from "#components/teams/TeamTab.svelte";
+  import MemberTable from "#components/teams/MemberTable.svelte";
+  import NoTeam from "#components/teams/NoTeam.svelte";
+  import TeamHeader from "#components/teams/TeamHeader.svelte";
+  import TeamProgress from "#components/teams/TeamProgress.svelte";
+  import TeamStanding from "#components/teams/TeamStanding.svelte";
   import * as api from "#library/api.js";
   import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
@@ -10,9 +15,9 @@
 
   let error = $state("");
 
-  afterNavigate(({ type }) => {
-    if (type !== "enter") error = "";
-  });
+  let isCaptain = $derived(data.myTeam?.captain_id === data.user.id);
+
+  afterNavigate(() => (error = ""));
 
   async function act(action: () => Promise<unknown>) {
     error = "";
@@ -42,24 +47,60 @@
       </div>
     </div>
   {:else}
-    <TeamTab
-      myTeam={data.myTeam}
-      me={data.user}
-      activity={data.activity.value}
-      activityError={data.activity.error}
-      {error}
-      maxTeamSize={data.maxTeamSize}
-      progress={data.progress}
-      teams={data.teams}
-      players={data.players}
-      oncreate={(name) => act(() => api.createTeam(name))}
-      onjoin={(code) => act(() => api.joinTeam(code))}
-      onmember={(member) => goto(`/teams?member=${member.id}`)}
-      onkick={(member) => act(() => api.kickMember(member.id))}
-      oncaptain={(member) => act(() => api.transferCaptain(member.id))}
-      onrename={(name) => act(() => api.updateTeam({ name }))}
-      onregenerate={() => act(() => api.updateTeam({ regenerate_invite: true }))}
-      onleave={() => act(api.leaveTeam)}
-    />
+    <div class="flex-1 flex flex-col">
+      {#if data.myTeam}
+        <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+          <TeamHeader
+            team={data.myTeam}
+            {isCaptain}
+            maxTeamSize={data.maxTeamSize}
+            onrename={(name) => act(() => api.updateTeam({ name }))}
+            onregenerate={() => act(() => api.updateTeam({ regenerate_invite: true }))}
+            onleave={() => act(api.leaveTeam)}
+          />
+
+          {#if error}
+            <div class="text-xs text-wrong bg-wrong/8 border border-wrong/20 rounded-md py-2 px-3.5">
+              {error}
+            </div>
+          {/if}
+
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22.5rem] gap-4">
+            <div class="grid min-w-0">
+              <MemberTable
+                members={data.myTeam.members}
+                teamScore={data.myTeam.score}
+                meId={data.user.id}
+                captainId={data.myTeam.captain_id}
+                maxTeamSize={data.maxTeamSize}
+                onselect={(member) => goto(`/teams?member=${member.id}`)}
+                onkick={isCaptain ? (member) => act(() => api.kickMember(member.id)) : undefined}
+                oncaptain={isCaptain ? (member) => act(() => api.transferCaptain(member.id)) : undefined}
+              />
+            </div>
+
+            {#if data.progress && data.progress.total > 0}
+              <TeamProgress progress={data.progress} />
+            {/if}
+
+            <div class="grid min-w-0 h-96">
+              <Activity entries={data.activity.value} players={data.players} error={data.activity.error} />
+            </div>
+
+            <div class="grid min-w-0 h-96">
+              <TeamStanding teams={data.teams} myTeamId={data.myTeam.id} />
+            </div>
+          </div>
+        </div>
+      {:else}
+        <NoTeam
+          {error}
+          teams={data.teams}
+          maxTeamSize={data.maxTeamSize}
+          oncreate={(name) => act(() => api.createTeam(name))}
+          onjoin={(code) => act(() => api.joinTeam(code))}
+        />
+      {/if}
+    </div>
   {/if}
 </div>

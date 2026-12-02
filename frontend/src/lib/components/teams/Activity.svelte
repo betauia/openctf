@@ -26,18 +26,18 @@
       {#each entries as entry (entry.username + entry.challenge_id)}
         {@const playerId = playerIds.get(entry.username)}
         <div class="flex items-center gap-3 py-2.5 px-5 border-t border-text/5">
-          <svelte:element
-            this={playerId ? "a" : "span"}
-            href={playerId ? `/teams?member=${playerId}` : undefined}
-            title={playerId ? `View ${entry.username}` : undefined}
-            class="group flex items-center gap-2 shrink-0"
-          >
-            <Avatar name={entry.username} size="sm" />
-            <span class={["text-xs font-semibold text-muted-text", playerId && "group-hover:text-accent"]}>
-              {entry.username}
-            </span>
-          </svelte:element>
           <div class="flex items-center flex-wrap gap-1.5 text-xs flex-1 min-w-0">
+            <svelte:element
+              this={playerId ? "a" : "span"}
+              href={playerId ? `/teams?member=${playerId}` : undefined}
+              title={playerId ? `View ${entry.username}` : undefined}
+              class="group flex items-center gap-2 shrink-0"
+            >
+              <Avatar name={entry.username} size="sm" />
+              <span class={["text-xs font-semibold text-muted-text", playerId && "group-hover:text-accent"]}>
+                {entry.username}
+              </span>
+            </svelte:element>
             <span class="text-dim">solved</span>
             <a
               href={challengesHref({ open: entry.challenge_id })}

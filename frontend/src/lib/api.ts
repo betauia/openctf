@@ -49,8 +49,7 @@ function refreshSession() {
 async function authed(method: Method, path: string, body?: unknown, signal?: AbortSignal) {
   let response = await send(method, path, body, signal);
 
-  const canRefresh = path !== "/auth/refresh" && path !== "/auth/login";
-  if (response.status === 401 && canRefresh && (await refreshSession())) {
+  if (response.status === 401 && path !== "/auth/login" && (await refreshSession())) {
     response = await send(method, path, body, signal);
   }
 

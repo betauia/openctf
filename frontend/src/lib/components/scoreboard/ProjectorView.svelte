@@ -112,9 +112,7 @@
           mode === "move"
             ? { ...origin, x: origin.x + dx, y: origin.y + dy }
             : { ...origin, w: Math.max(min.w, origin.w + dx), h: Math.max(min.h, origin.h + dy) };
-        const current = layout[id];
-        const moved = !current || (["x", "y", "w", "h"] as const).some((key) => current[key] !== next[key]);
-        if (moved && fits(next, rectsExcept(layout, id))) layout[id] = next;
+        if (fits(next, rectsExcept(layout, id))) layout[id] = next;
       },
       { signal: controller.signal },
     );
@@ -156,7 +154,7 @@
   {:else if id === "podium"}
     <PlayerPodium {players} />
   {:else if series.length > 0}
-    <ScoreChart {series} {start} {end} fill class="" />
+    <ScoreChart {series} {start} {end} fill />
   {:else}
     <div class="card h-full p-5 flex items-center justify-center text-body text-dim">No solves yet</div>
   {/if}

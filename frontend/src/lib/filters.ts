@@ -50,7 +50,7 @@ export function challengesHref(filter: ChallengeFilter & { open?: string | null;
   if (remote) params.set("remote", "1");
   if (files) params.set("files", "1");
   if (open) params.set("open", open);
-  if (open && tab) params.set("tab", tab);
+  if (tab) params.set("tab", tab);
   const query = params.toString();
   return query ? `/challenges?${query}` : "/challenges";
 }

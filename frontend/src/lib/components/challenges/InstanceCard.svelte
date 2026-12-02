@@ -7,13 +7,12 @@
 
   let { challenge }: { challenge: Challenge } = $props();
 
-  let instanceId = $state<string | null>(null);
-  let connection = $state<{ host: string; port: string } | null>(null);
+  let instance = $state<{ id: string; host: string; port: string } | null>(null);
   let busy = $state(false);
   let error = $state("");
 
   let fixed = $derived(challenge.docker_image ? null : parseConnection(challenge.connection_info ?? ""));
-  let shown = $derived(connection ?? fixed);
+  let shown = $derived(instance ?? fixed);
 
   function parseConnection(info: string) {
     const parts = info.trim().split(/\s+/);
@@ -26,9 +25,8 @@
     error = "";
     busy = true;
     try {
-      const instance = await api.createInstance(challenge.id);
-      instanceId = instance.id;
-      connection = { host: instance.host_ip ?? "—", port: instance.host_port ?? "—" };
+      const created = await api.createInstance(challenge.id);
+      instance = { id: created.id, host: created.host_ip ?? "—", port: created.host_port ?? "—" };
     } catch (e) {
       error = errorMessage(e, "Could not start an instance.");
     }
@@ -38,9 +36,8 @@
   async function stopInstance() {
     error = "";
     try {
-      if (instanceId) await api.stopInstance(instanceId);
-      instanceId = null;
-      connection = null;
+      if (instance) await api.stopInstance(instance.id);
+      instance = null;
     } catch (e) {
       error = errorMessage(e, "Could not stop the instance.");
     }
@@ -58,7 +55,7 @@
 
 <div class="overflow-hidden card">
   {#if shown}
-    {#if instanceId}
+    {#if instance}
       <div class="flex items-center gap-2 py-2.5 px-3.5 border-b border-correct/20 bg-correct/12">
         <span class="w-2 h-2 shrink-0 rounded-full bg-correct"></span>
         <span class="text-2xs font-bold tracking-caps text-correct"> RUNNING </span>
@@ -69,10 +66,10 @@
       {@render endpoint(shown.port, "PORT")}
       <div class="shrink-0 flex items-center gap-1.5 pr-3.5">
         <CopyButton
-          text={instanceId ? `nc ${shown.host} ${shown.port}` : (challenge.connection_info ?? "")}
+          text={instance ? `nc ${shown.host} ${shown.port}` : (challenge.connection_info ?? "")}
           class="icon-btn"
         />
-        {#if instanceId}
+        {#if instance}
           <button
             onclick={stopInstance}
             title="Stop"

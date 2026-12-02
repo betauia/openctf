@@ -25,7 +25,6 @@
 
   async function save(event: SubmitEvent) {
     event.preventDefault();
-    if (saving || problem || !current || !next || next !== confirmation) return;
     saving = true;
     saved = false;
     error = "";

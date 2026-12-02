@@ -21,8 +21,9 @@
   const RULES_PREVIEW_LINES = 6;
 
   let topTeams = $derived(teams.filter((team) => !team.hidden).slice(0, 5));
-  let rulesPreview = $derived(settings?.rules?.split("\n").slice(0, RULES_PREVIEW_LINES).join("\n") ?? "");
-  let rulesCut = $derived((settings?.rules?.split("\n").length ?? 0) > RULES_PREVIEW_LINES);
+  let rulesLines = $derived(settings?.rules?.split("\n") ?? []);
+  let rulesPreview = $derived(rulesLines.slice(0, RULES_PREVIEW_LINES).join("\n"));
+  let rulesCut = $derived(rulesLines.length > RULES_PREVIEW_LINES);
   let solvedPercent = $derived(challengeCount ? Math.round((solvedCount / challengeCount) * 100) : 0);
 </script>
 
@@ -44,11 +45,9 @@
   <section class="card p-8 flex flex-wrap items-center justify-between gap-8">
     <div class="flex flex-col items-start gap-4 min-w-0">
       <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-10" />
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-4xl font-bold text-text">{settings?.ctf_name ?? "OpenCTF"}</h1>
-          {@render editLink("/admin/config", "Edit name and dates")}
-        </div>
+      <div class="flex items-center gap-2">
+        <h1 class="text-4xl font-bold text-text">{settings?.ctf_name ?? "OpenCTF"}</h1>
+        {@render editLink("/admin/config", "Edit name and dates")}
       </div>
       <div class="flex flex-wrap gap-2">
         {#if user}

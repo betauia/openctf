@@ -9,14 +9,12 @@
 <svelte:head><title>Admin | Config</title></svelte:head>
 
 <AdminPage title="Config">
-  {#if data.settings}
-    <Customiser
-      settings={data.settings}
-      user={data.user}
-      teams={data.teams}
-      myTeam={data.myTeam}
-      solvedCount={data.solvedCount}
-      challengeCount={data.challengeCount}
-    />
-  {/if}
+  <Customiser
+    settings={data.settings}
+    user={data.user}
+    teams={data.teams}
+    myTeam={data.myTeam}
+    solvedCount={data.solvedCount}
+    challengeCount={data.challengeCount}
+  />
 </AdminPage>
