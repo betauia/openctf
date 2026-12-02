@@ -107,9 +107,10 @@
         class="[&>tr:first-child>td:first-child]:rounded-tl-lg [&>tr:first-child>td:last-child]:rounded-tr-lg
           [&>tr:last-child>td:first-child]:rounded-bl-lg [&>tr:last-child>td:last-child]:rounded-br-lg"
       >
-        {#snippet row(challenge: Row, isSolved: boolean)}
+        {#snippet row(challenge: Row, isSolved: boolean, number: number)}
           <ChallengeRow
             {challenge}
+            {number}
             solved={isSolved}
             onselect={() => onselect(challenge)}
             {onfilter}
@@ -117,8 +118,8 @@
           />
         {/snippet}
 
-        {#each unsolvedRows as challenge (challenge.id)}
-          {@render row(challenge, false)}
+        {#each unsolvedRows as challenge, i (challenge.id)}
+          {@render row(challenge, false, i + 1)}
         {/each}
 
         {#if solvedRows.length > 0}
@@ -140,8 +141,8 @@
           </tr>
 
           {#if !collapsed}
-            {#each solvedRows as challenge (challenge.id)}
-              {@render row(challenge, true)}
+            {#each solvedRows as challenge, i (challenge.id)}
+              {@render row(challenge, true, unsolvedRows.length + i + 1)}
             {/each}
           {/if}
         {/if}

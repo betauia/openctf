@@ -5,13 +5,14 @@
   import { formatLabel, pad2 } from "#library/utils.js";
 
   type Props = {
-    challenge: Challenge & { n: number };
+    challenge: Challenge;
+    number: number;
     solved: boolean;
     onselect: () => void;
     onfilter: (filter: ChallengeFilter) => void;
     onsolves: () => void;
   };
-  let { challenge, solved, onselect, onfilter, onsolves }: Props = $props();
+  let { challenge, number, solved, onselect, onfilter, onsolves }: Props = $props();
 
   let difficulty = $derived(challenge.difficulty.toLowerCase());
 
@@ -35,7 +36,7 @@
   ]}
 >
   <td class={["td text-label text-center w-9", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
-    {pad2(challenge.n)}
+    {pad2(number)}
   </td>
   <td class="td text-body text-muted-text font-medium">{challenge.title}</td>
   <td class="td text-center">

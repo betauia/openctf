@@ -83,14 +83,17 @@
 }
 
 html {
-  scrollbar-gutter: stable;
+  margin: 0;
   font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
+  background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
 }
 
-html,
+html:has(nav) {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
-  background: var(--background-color);
 }
 
 html,
