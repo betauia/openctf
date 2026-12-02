@@ -24,19 +24,18 @@
   }
 </script>
 
-<aside
-  class="w-[21.25rem] shrink-0 flex flex-col bg-elevated border-r border-text/6"
->
+<aside class="w-[21.25rem] shrink-0 flex flex-col bg-elevated border-r border-text/6">
   <div class="px-5 pt-5 pb-3">
-    <a
-      href="/teams"
-      class="inline-flex items-center gap-1.5 text-label text-dim transition-colors
-         hover:text-text"
-    >
-      <ChevronLeft size="0.75rem" />
-      My team
-    </a>
-    <h1 class="m-0 mt-3 text-lg font-bold text-text">Scout teams</h1>
+    {#if myTeam}
+      <a
+        href="/teams"
+        class="inline-flex items-center gap-1.5 mb-3 text-label text-dim transition-colors hover:text-text"
+      >
+        <ChevronLeft size="0.75rem" />
+        My team
+      </a>
+    {/if}
+    <h1 class="m-0 text-lg font-bold text-text">Scout teams</h1>
   </div>
 
   <div class="px-4 pb-3">
@@ -65,14 +64,16 @@
             <span class="text-body truncate {own ? 'text-accent' : 'text-muted-text'}">{team.name}</span>
             {#if team.banned}<Tag label="banned" tone="wrong" />{/if}
           </span>
-          <span
-            class={[
-              "block text-label",
-              own ? "text-dim" : { "text-dim": diff === 0, "text-wrong/80": diff > 0, "text-correct/80": diff < 0 },
-            ]}
-          >
-            {own ? "your team" : standing(diff)}
-          </span>
+          {#if myTeam}
+            <span
+              class={[
+                "block text-label",
+                own ? "text-dim" : { "text-dim": diff === 0, "text-wrong/80": diff > 0, "text-correct/80": diff < 0 },
+              ]}
+            >
+              {own ? "your team" : standing(diff)}
+            </span>
+          {/if}
         </span>
         <span class="text-xs font-bold text-pts tabular-nums">
           {team.score}

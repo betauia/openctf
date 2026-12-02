@@ -3,7 +3,7 @@
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
 
-  let { teams, colors }: { teams: Team[]; colors: Map<string, string> } = $props();
+  let { teams }: { teams: Team[] } = $props();
 
   let topTeams = $derived(teams.slice(0, 7));
   let leaderScore = $derived(Math.max(1, topTeams[0]?.score ?? 0));
@@ -40,9 +40,8 @@
         </div>
         <div class="h-1 rounded-full bg-background overflow-hidden">
           <div
-            class="h-full rounded-full transition-[width] duration-500"
+            class="h-full rounded-full bg-accent transition-[width] duration-500"
             style:width="{(team.score / leaderScore) * 100}%"
-            style:background={colors.get(team.id) ?? "color-mix(in srgb, var(--text-color) 25%, transparent)"}
           ></div>
         </div>
       </div>

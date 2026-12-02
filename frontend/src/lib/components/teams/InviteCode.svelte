@@ -31,14 +31,8 @@
 <div class="w-80 max-w-full rounded-md bg-background/70 border border-text/8 p-3.5">
   <div class="flex items-center justify-between mb-2">
     <span class="text-2xs tracking-caps text-dim"> INVITE CODE </span>
-    {#if openSlots !== null}
-      <span class="text-2xs {openSlots === 0 ? 'text-wrong/80' : 'text-dim'}">
-        {#if openSlots === 0}
-          Team is full
-        {:else}
-          {openSlots} {openSlots === 1 ? "slot" : "slots"} left
-        {/if}
-      </span>
+    {#if openSlots === 0}
+      <span class="text-2xs text-wrong/80">Team is full</span>
     {/if}
   </div>
   <div class="flex items-center gap-2">

@@ -91,18 +91,19 @@
         <Telescope size="0.6875rem" />
         Scout teams
       </a>
-      <button
-        onclick={leave}
-        class="pill text-wrong bg-wrong/10 border-wrong/25 transition-colors hover:bg-wrong/15
-          hover:border-wrong/50"
-      >
-        <LogOut size="0.6875rem" />
-        Leave team
-      </button>
     </div>
   </div>
 
-  {#if team.invite_code}
-    <InviteCode code={team.invite_code} {openSlots} {isCaptain} {onregenerate} />
-  {/if}
+  <div class="flex flex-col items-end gap-3">
+    {#if team.invite_code}
+      <InviteCode code={team.invite_code} {openSlots} {isCaptain} {onregenerate} />
+    {/if}
+    <button
+      onclick={leave}
+      class="inline-flex items-center gap-1.5 text-label text-dim transition-colors hover:text-wrong"
+    >
+      <LogOut size="0.6875rem" />
+      Leave team
+    </button>
+  </div>
 </section>

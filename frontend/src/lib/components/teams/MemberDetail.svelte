@@ -5,7 +5,7 @@
   import EmptyState from "#components/ui/EmptyState.svelte";
   import { challengesHref } from "#library/filters.js";
   import type { MemberDetail } from "#library/types.js";
-  import { formatLabel, timeAgo } from "#library/utils.js";
+  import { formatLabel, exactTime, timeAgo } from "#library/utils.js";
   import { ChevronLeft, ChevronRight, Users } from "lucide-svelte";
 
   let { member }: { member: MemberDetail } = $props();
@@ -84,7 +84,7 @@
           <span class="text-body font-bold text-pts tabular-nums">
             +{solve.points}
           </span>
-          <span class="w-16 text-right text-label text-dim shrink-0">
+          <span title={exactTime(solve.solved_at)} class="w-16 text-right text-label text-dim shrink-0">
             {timeAgo(solve.solved_at)}
           </span>
           <ChevronRight size="0.8125rem" class="text-faint shrink-0 transition-colors group-hover:text-accent" />

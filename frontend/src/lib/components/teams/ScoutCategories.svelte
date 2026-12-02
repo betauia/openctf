@@ -36,11 +36,14 @@
     {/if}
   </div>
 
-  <div class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6 gap-y-5">
+  <div
+    class="flex-1 min-h-0 overflow-y-auto snap-y pr-3 grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6
+      gap-y-5"
+  >
     {#each active as { category, total, them, us } (category)}
       {@const Icon = CATEGORY_ICONS[category]}
       {@const solves = (solvesByCategory.get(category) ?? []).toSorted((a, b) => a.points - b.points)}
-      <div class="min-w-0">
+      <div class="min-w-0 snap-start">
         <a
           href={challengesHref({ cat: category })}
           title="Open {formatLabel(category)} challenges"

@@ -39,10 +39,7 @@
   let layout = $state(loadLayout());
   let leftWidth = $state(0);
   let rightWidth = $state(0);
-  let rightHeight = $state(0);
-  let chartHeight = $derived(Math.min(layout.chartHeight, rightHeight * 0.6));
 
-  let teamColors = $derived(new Map(series.map((team) => [team.id, team.color])));
 
   $effect(() => {
     const controller = new AbortController();
@@ -89,10 +86,8 @@
     style:grid-template-columns="minmax(0, {layout.leftShare}fr) auto minmax(0, {1 - layout.leftShare}fr)"
   >
     <div bind:clientWidth={leftWidth} class="min-h-0 flex flex-col gap-4">
-      <div class="min-h-0 grid">
-        <TvLeaderboard {teams} colors={teamColors} />
-      </div>
-      <div class="flex-1 min-h-[40%]">
+      <TvLeaderboard {teams} />
+      <div class="flex-1 min-h-0">
         <RecentSolves solves={recentSolves} />
       </div>
     </div>
@@ -102,11 +97,11 @@
       onresize={resizeColumns}
       onreset={() => (layout.leftShare = DEFAULT_LAYOUT.leftShare)}
     />
-    <div bind:clientWidth={rightWidth} bind:clientHeight={rightHeight} class="min-h-0 flex flex-col">
+    <div bind:clientWidth={rightWidth} class="min-h-0 flex flex-col">
       {#if series.length > 0}
-        <ScoreChart {series} {start} {end} fixedHeight={chartHeight} class="" />
+        <ScoreChart {series} {start} {end} fixedHeight={layout.chartHeight} class="" />
       {:else}
-        <div class="card p-5 flex items-center justify-center text-body text-dim" style:height="{chartHeight}px">
+        <div class="card p-5 flex items-center justify-center text-body text-dim" style:height="{layout.chartHeight}px">
           No solves yet
         </div>
       {/if}

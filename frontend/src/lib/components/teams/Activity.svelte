@@ -3,7 +3,7 @@
   import EmptyState from "#components/ui/EmptyState.svelte";
   import { challengesHref } from "#library/filters.js";
   import type { ActivityEntry, Player } from "#library/types.js";
-  import { timeAgo } from "#library/utils.js";
+  import { exactTime, timeAgo } from "#library/utils.js";
 
   let { entries, players, error }: { entries: ActivityEntry[]; players: Player[]; error: string | null } = $props();
 
@@ -50,7 +50,7 @@
           <span class="text-xs font-bold text-pts tabular-nums">
             +{entry.points}
           </span>
-          <span class="text-label text-faint w-16 text-right shrink-0">
+          <span title={exactTime(entry.solved_at)} class="text-label text-faint w-16 text-right shrink-0">
             {timeAgo(entry.solved_at)}
           </span>
         </div>

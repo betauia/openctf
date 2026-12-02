@@ -65,8 +65,12 @@
           <a
             href="/account"
             title="Account"
-            class="flex items-center gap-2 h-full pl-1 pr-3 rounded-l-md text-muted-text transition-colors
-              hover:text-text hover:bg-text/4"
+            class={[
+              "flex items-center gap-2 h-full pl-1 pr-3 rounded-l-md transition-colors",
+              page.url.pathname.startsWith("/account")
+                ? "text-text bg-accent/15"
+                : "text-muted-text hover:text-text hover:bg-text/4",
+            ]}
           >
             <Avatar name={user.username} size="xs" />
             <span class="text-xs">{user.username}</span>

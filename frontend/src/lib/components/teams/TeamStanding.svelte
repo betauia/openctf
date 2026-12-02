@@ -17,9 +17,9 @@
 <section class="card flex flex-col min-h-0 overflow-hidden">
   <div class="flex items-center justify-between px-5 pt-4 pb-3">
     <div class="card-title">Standing</div>
-    <span class="text-label text-dim">of {teams.length} teams</span>
+    <span class="text-label text-dim">{teams.length} teams · points vs you</span>
   </div>
-  <div bind:this={list} class="flex-1 min-h-0 overflow-y-auto">
+  <div bind:this={list} class="flex-1 min-h-0 overflow-y-auto snap-y">
     {#each teams as team (team.id)}
       {@const mine = team.id === myTeamId}
       {@const gap = team.score - myScore}
@@ -27,7 +27,7 @@
         href={mine ? "/scoreboard" : `/teams/scout?team=${team.id}`}
         aria-current={mine ? "true" : undefined}
         class={[
-          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors",
+          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors snap-start",
           mine ? "bg-accent/8" : "hover:bg-text/3",
         ]}
       >

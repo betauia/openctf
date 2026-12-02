@@ -1,7 +1,7 @@
 <script lang="ts">
   import Avatar from "#components/ui/Avatar.svelte";
   import type { Solve } from "#library/types.js";
-  import { timeAgo } from "#library/utils.js";
+  import { exactTime, timeAgo } from "#library/utils.js";
   import { Users } from "lucide-svelte";
 
   let { solves, error }: { solves: Solve[] | null; error: string } = $props();
@@ -44,7 +44,7 @@
               </a>
             {/if}
           </div>
-          <span class="text-label text-dim shrink-0">
+          <span title={exactTime(solve.solved_at)} class="text-label text-dim shrink-0">
             {timeAgo(solve.solved_at)}
           </span>
         </div>

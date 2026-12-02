@@ -65,8 +65,10 @@
   <form
     onsubmit={submit}
     data-form-type="other"
-    class="flex items-center gap-2 rounded-md bg-background border border-text/10 transition-colors
-      focus-within:border-accent/60 {large ? 'h-[2.5rem] pl-3.5 pr-1.5' : 'h-[2.125rem] pl-3 pr-1'}"
+    class="flex items-center gap-2 rounded-md bg-background border transition-colors
+      {result && !result.ok ? 'border-wrong/60' : 'border-text/10 focus-within:border-accent/60'} {large
+      ? 'h-[2.5rem] pl-3.5 pr-1.5'
+      : 'h-[2.125rem] pl-3 pr-1'}"
   >
     <Flag size={iconSize} class="shrink-0 text-dim" />
     <input

@@ -41,17 +41,17 @@
 }
 
 @theme static {
-  --cat-web: #2979ff;
+  --cat-web: #7c4dff;
   --cat-pwn: #ef5350;
-  --cat-crypto: #ab47bc;
+  --cat-crypto: #e040fb;
   --cat-rev: #ffa726;
-  --cat-hardware: #ff7043;
+  --cat-hardware: #a1887f;
   --cat-misc: #66bb6a;
-  --cat-afk: #78909c;
+  --cat-afk: #b0bec5;
   --cat-beginner: #26c6da;
-  --cat-coding: #42a5f5;
+  --cat-coding: #9ccc65;
   --cat-forensics: #26a69a;
-  --cat-osint: #ec407a;
+  --cat-osint: #f48fb1;
   --cat-stego: #ce93d8;
 
   --diff-easy: #66bb6a;
@@ -71,6 +71,15 @@
 @utility diff-* {
   color: --value(--diff-*);
   background: color-mix(in srgb, --value(--diff-*) 12%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text-color) 15%, transparent) transparent;
+}
+
+*:hover {
+  scrollbar-color: color-mix(in oklab, var(--text-color) 30%, transparent) transparent;
 }
 
 html {
@@ -128,7 +137,8 @@ textarea {
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md bg-accent-dark text-body font-semibold
-      text-white transition hover:not-disabled:brightness-115 disabled:opacity-60;
+      text-white transition hover:not-disabled:brightness-115 disabled:bg-text/8
+      disabled:text-dim;
   }
 
   .btn-secondary {

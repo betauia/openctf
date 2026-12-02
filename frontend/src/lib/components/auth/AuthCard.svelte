@@ -28,7 +28,7 @@
     <form {onsubmit}>
       {@render children()}
 
-      <div class="text-label text-wrong min-h-0 mb-1.5">{error}</div>
+      <div class="text-label text-wrong min-h-4 mb-1.5">{error}</div>
 
       <button type="submit" disabled={busy} class="btn-primary w-full">
         {busy ? "..." : submitLabel}

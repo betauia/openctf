@@ -30,7 +30,7 @@
   onclick={onselect}
   class={[
     "cursor-pointer [&>td]:bg-elevated [&>td]:transition-colors",
-    "hover:[&>td]:bg-[color-mix(in_srgb,var(--elevated-color)_85%,white)]",
+    "hover:[&>td]:bg-text/3",
     solved && "opacity-50",
   ]}
 >

@@ -34,12 +34,7 @@
 </script>
 
 <section class="card overflow-hidden">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
-    <div class="card-title">Members</div>
-    <div class="text-label text-dim tabular-nums">
-      {members.length}{maxTeamSize ? ` / ${maxTeamSize}` : ""}
-    </div>
-  </div>
+  <div class="px-5 pt-4 pb-3 card-title">Members</div>
 
   {#each members as member (member.id)}
     {@const share = teamScore ? Math.round((member.score / teamScore) * 100) : 0}
@@ -116,7 +111,7 @@
     </div>
   {/each}
 
-  {#each { length: openSlots } as _, i (i)}
+  {#if openSlots > 0}
     <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
       <div
         class="w-9 h-9 rounded-md border border-dashed border-text/15 flex items-center justify-center
@@ -124,7 +119,7 @@
       >
         <UserPlus size="0.875rem" />
       </div>
-      <span class="text-body text-faint">Open slot</span>
+      <span class="text-body text-subtle">{openSlots} open {openSlots === 1 ? "slot" : "slots"}</span>
     </div>
-  {/each}
+  {/if}
 </section>

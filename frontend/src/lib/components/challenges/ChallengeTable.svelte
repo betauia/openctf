@@ -80,7 +80,7 @@
     <div class="text-center py-20 text-body text-faint">No challenges available</div>
   {:else}
     <table class="w-full min-w-[40rem] border-separate border-spacing-x-0 border-spacing-y-0.5">
-      <thead>
+      <thead class="sticky top-0 z-10 [&_th]:bg-raised">
         <tr class="border-b border-border-subtle">
           {#each COLUMNS as { key, label }, i (key)}
             {@const active = sort.key === key && !(key === "n" && !sort.desc)}

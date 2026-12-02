@@ -55,9 +55,11 @@
         {#if data.series.length > 0}
           <ScoreChart series={data.series} start={data.start} end={data.end} />
         {/if}
-        <div class="px-6 pt-4 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <div class="px-6 pt-4 pb-6 grid grid-cols-2 gap-4">
           <LeaderboardTab teams={data.teams} myTeam={data.myTeam} />
-          <PlayerLeaderboard players={data.players} meId={data.user.id} />
+          <div class="relative min-h-80">
+            <PlayerLeaderboard players={data.players} meId={data.user.id} />
+          </div>
         </div>
       {/if}
     </div>
