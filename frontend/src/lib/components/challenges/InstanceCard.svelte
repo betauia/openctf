@@ -12,6 +12,9 @@
   let busy = $state(false);
   let error = $state("");
 
+  let fixed = $derived(challenge.docker_image ? null : parseConnection(challenge.connection_info ?? ""));
+  let shown = $derived(connection ?? fixed);
+
   function parseConnection(info: string) {
     const parts = info.trim().split(/\s+/);
     const port = parts.findLast((part) => /^\d+$/.test(part)) ?? "—";
@@ -21,10 +24,6 @@
 
   async function startInstance() {
     error = "";
-    if (!challenge.docker_image) {
-      connection = parseConnection(challenge.connection_info ?? "");
-      return;
-    }
     busy = true;
     try {
       const instance = await api.createInstance(challenge.id);
@@ -58,35 +57,39 @@
 {/snippet}
 
 <div class="overflow-hidden card">
-  {#if connection}
-    <div class="flex items-center gap-2 py-2.5 px-3.5 border-b border-correct/20 bg-correct/12">
-      <span class="w-2 h-2 shrink-0 rounded-full bg-correct"></span>
-      <span class="text-2xs font-bold tracking-caps text-correct"> RUNNING </span>
-    </div>
-    <div class="flex items-center pr-3.5 border-b border-border-subtle">
-      {@render endpoint(connection.host, "HOST")}
-      {@render endpoint(connection.port, "PORT")}
+  {#if shown}
+    {#if instanceId}
+      <div class="flex items-center gap-2 py-2.5 px-3.5 border-b border-correct/20 bg-correct/12">
+        <span class="w-2 h-2 shrink-0 rounded-full bg-correct"></span>
+        <span class="text-2xs font-bold tracking-caps text-correct"> RUNNING </span>
+      </div>
+    {/if}
+    <div class="flex items-center pr-3.5">
+      {@render endpoint(shown.host, "HOST")}
+      {@render endpoint(shown.port, "PORT")}
       <div class="shrink-0 flex items-center gap-1.5 pr-3.5">
         <CopyButton
-          text={instanceId ? `nc ${connection.host} ${connection.port}` : (challenge.connection_info ?? "")}
+          text={instanceId ? `nc ${shown.host} ${shown.port}` : (challenge.connection_info ?? "")}
           class="icon-btn"
         />
-        <button
-          onclick={stopInstance}
-          title="Stop"
-          aria-label="Stop instance"
-          class="icon-btn border border-wrong/25 bg-wrong/10 text-wrong hover:not-disabled:text-wrong
-            hover:not-disabled:bg-wrong/20"
-        >
-          <Square size="0.875rem" />
-        </button>
+        {#if instanceId}
+          <button
+            onclick={stopInstance}
+            title="Stop"
+            aria-label="Stop instance"
+            class="icon-btn border border-wrong/25 bg-wrong/10 text-wrong hover:not-disabled:text-wrong
+              hover:not-disabled:bg-wrong/20"
+          >
+            <Square size="0.875rem" />
+          </button>
+        {/if}
       </div>
     </div>
   {:else}
     <div class="flex items-center justify-between py-3 px-3.5">
       <div>
         <div class="text-body font-bold text-text">Create Instance</div>
-        <div class="mt-0.5 text-label text-dim">Creates for all team members</div>
+        <div class="mt-0.5 text-label text-dim">Starts a fresh instance for this challenge</div>
       </div>
       <button
         onclick={startInstance}

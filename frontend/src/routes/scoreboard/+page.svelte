@@ -35,7 +35,7 @@
     {ended}
   />
 {:else}
-  <div class="flex flex-col h-page mt-nav bg-raised overflow-y-auto">
+  <div class="min-h-page mt-nav bg-raised">
     <div class="w-full max-w-[75rem] mx-auto">
       <header class="flex items-center justify-between gap-4 px-6 pt-6">
         <div class="flex items-center gap-2.5">

@@ -29,7 +29,7 @@
     {#if !selected}
       <div class="h-full flex items-center justify-center text-body text-dim">Pick a team on the left to scout it.</div>
     {:else}
-      <div class="max-w-[60rem] mx-auto p-6 flex flex-col gap-4">
+      <div class="max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">

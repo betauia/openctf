@@ -7,42 +7,33 @@
     error: string;
     teams: Team[];
     maxTeamSize: number | null;
-    oncreate: (name: string) => void;
-    onjoin: (inviteCode: string) => void;
+    oncreate: (name: string) => Promise<unknown>;
+    onjoin: (inviteCode: string) => Promise<unknown>;
   };
   let { error, teams, maxTeamSize, oncreate, onjoin }: Props = $props();
 
   let newName = $state("");
   let inviteCode = $state("");
   let lastForm = $state<"create" | "join">("create");
+  let busy = $state(false);
 
-  function create(e: SubmitEvent) {
+  async function submit(e: SubmitEvent, form: "create" | "join") {
     e.preventDefault();
-    lastForm = "create";
-    oncreate(newName);
-  }
-
-  function join(e: SubmitEvent) {
-    e.preventDefault();
-    lastForm = "join";
-    onjoin(inviteCode);
+    lastForm = form;
+    busy = true;
+    await (form === "create" ? oncreate(newName) : onjoin(inviteCode));
+    busy = false;
   }
 </script>
 
-{#snippet formCard(
-  title: string,
-  description: string,
-  Icon: typeof Plus,
-  form: "create" | "join",
-  onsubmit: (e: SubmitEvent) => void,
-)}
+{#snippet formCard(title: string, description: string, Icon: typeof Plus, form: "create" | "join")}
   <section class="card px-5 pt-4 pb-5">
     <div class="flex items-center gap-2 card-title">
       <Icon size="0.875rem" class="text-accent" />
       {title}
     </div>
     <p class="mt-1 mb-4 text-label text-dim">{description}</p>
-    <form {onsubmit} class="flex gap-2">
+    <form onsubmit={(e) => submit(e, form)} class="flex gap-2">
       {#if form === "create"}
         <input type="text" placeholder="Team name" autocomplete="off" bind:value={newName} class="field h-9 py-0" />
       {:else}
@@ -54,7 +45,9 @@
           class="field h-9 py-0 font-mono"
         />
       {/if}
-      <button type="submit" class="btn-primary shrink-0">{form === "create" ? "Create" : "Join"}</button>
+      <button type="submit" disabled={busy} class="btn-primary shrink-0">
+        {busy && lastForm === form ? "Working..." : form === "create" ? "Create" : "Join"}
+      </button>
     </form>
     {#if error && lastForm === form}
       <p class="mt-2 text-label text-wrong">{error}</p>
@@ -82,8 +75,8 @@
   </section>
 
   <div class="grid grid-cols-2 gap-4">
-    {@render formCard("Create a team", "Start a new team and invite others.", Plus, "create", create)}
-    {@render formCard("Join a team", "Paste an invite code from a teammate.", LogIn, "join", join)}
+    {@render formCard("Create a team", "Start a new team and invite others.", Plus, "create")}
+    {@render formCard("Join a team", "Paste an invite code from a teammate.", LogIn, "join")}
   </div>
 
   <LeaderboardTab {teams} myTeam={null} limit={5} />

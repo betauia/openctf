@@ -4,7 +4,6 @@
   import type { ChallengeFilter } from "#library/filters.js";
   import type { AdminChallenge } from "#library/types.js";
   import { formatDateTime, formatLabel } from "#library/utils.js";
-  import { Pencil } from "lucide-svelte";
 
   type Props = {
     challenge: AdminChallenge;
@@ -24,17 +23,9 @@
 
 <tr class={["[&>td]:bg-elevated", !challenge.is_visible && "opacity-60"]}>
   <td class="td">
-    <div class="flex items-center gap-1">
-      <button
-        onclick={() => onopen("overview")}
-        class="text-left text-body text-muted-text font-medium hover:text-text"
-      >
-        {challenge.title}
-      </button>
-      <button type="button" disabled aria-label="Edit {challenge.title}" class="icon-btn disabled:cursor-not-allowed">
-        <Pencil size="0.75rem" />
-      </button>
-    </div>
+    <button onclick={() => onopen("overview")} class="text-left text-body text-muted-text font-medium hover:text-text">
+      {challenge.title}
+    </button>
     {#if challenge.author}
       <div class="text-2xs text-dim">{challenge.author}</div>
     {/if}

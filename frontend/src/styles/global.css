@@ -28,7 +28,7 @@
   --text-sm--line-height: initial;
 
   --color-faint: color-mix(in oklab, var(--text-color) 25%, transparent);
-  --color-dim: color-mix(in oklab, var(--text-color) 35%, transparent);
+  --color-dim: color-mix(in oklab, var(--text-color) 48%, transparent);
   --color-subtle: color-mix(in oklab, var(--text-color) 50%, transparent);
   --color-soft: color-mix(in oklab, var(--text-color) 70%, transparent);
   --color-strong: color-mix(in oklab, var(--text-color) 85%, transparent);
@@ -74,6 +74,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
 }
 
@@ -126,8 +127,8 @@ textarea {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md bg-accent text-body font-semibold
-      text-white transition-colors hover:not-disabled:bg-accent-dark disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md bg-accent-dark text-body font-semibold
+      text-white transition hover:not-disabled:brightness-115 disabled:opacity-60;
   }
 
   .btn-secondary {

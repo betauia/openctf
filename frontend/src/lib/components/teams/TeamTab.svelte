@@ -17,8 +17,8 @@
     progress: Progress | null;
     teams: Team[];
     players: Player[];
-    oncreate: (name: string) => void;
-    onjoin: (inviteCode: string) => void;
+    oncreate: (name: string) => Promise<unknown>;
+    onjoin: (inviteCode: string) => Promise<unknown>;
     onmember: (member: Member) => void;
     onkick: (member: Member) => void;
     oncaptain: (member: Member) => void;
@@ -49,7 +49,7 @@
   let isCaptain = $derived(myTeam?.captain_id === me.id);
 </script>
 
-<div class="flex-1 overflow-y-auto flex flex-col">
+<div class="flex-1 flex flex-col">
   {#if myTeam}
     <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
       <TeamHeader team={myTeam} {isCaptain} {maxTeamSize} {onrename} {onregenerate} {onleave} />

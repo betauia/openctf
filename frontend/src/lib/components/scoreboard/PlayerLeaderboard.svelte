@@ -5,7 +5,15 @@
 
   let { players, meId }: { players: Player[]; meId: string | null } = $props();
 
-  let topPlayers = $derived(players.slice(0, 10));
+  const TOP = 10;
+
+  let expanded = $state(false);
+  let shown = $derived.by(() => {
+    if (expanded) return players;
+    const top = players.slice(0, TOP);
+    const me = players.slice(TOP).find((player) => player.id === meId);
+    return me ? [...top, me] : top;
+  });
 </script>
 
 <section class="card overflow-hidden">
@@ -16,7 +24,7 @@
       {players.length === 1 ? "player" : "players"}
     </div>
   </div>
-  {#each topPlayers as player (player.id)}
+  {#each shown as player (player.id)}
     {@const me = player.id === meId}
     <a
       href="/teams?member={player.id}"
@@ -50,4 +58,13 @@
   {:else}
     <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-dim">No players yet</div>
   {/each}
+  {#if players.length > TOP}
+    <button
+      onclick={() => (expanded = !expanded)}
+      class="w-full py-2.5 border-t border-text/5 text-label text-subtle transition-colors hover:bg-text/3
+        hover:text-text"
+    >
+      {expanded ? "Show top 10" : `Show all ${players.length}`}
+    </button>
+  {/if}
 </section>

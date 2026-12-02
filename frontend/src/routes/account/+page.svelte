@@ -56,7 +56,7 @@
       </div>
     </section>
 
-    <section class="card px-5 pt-4 pb-5 max-w-[28rem]">
+    <section class="card p-6">
       <div class="flex items-center gap-2 card-title">
         <KeyRound size="0.875rem" class="text-accent" />
         Change password
@@ -65,27 +65,29 @@
         At least {MIN_LENGTH} characters. Other devices are signed out when it changes.
       </p>
       <form onsubmit={save}>
-        <AuthField
-          id="current-password"
-          label="Current password"
-          type="password"
-          autocomplete="current-password"
-          bind:value={current}
-        />
-        <AuthField
-          id="new-password"
-          label="New password"
-          type="password"
-          autocomplete="new-password"
-          bind:value={next}
-        />
-        <AuthField
-          id="confirm-password"
-          label="Confirm new password"
-          type="password"
-          autocomplete="new-password"
-          bind:value={confirmation}
-        />
+        <div class="grid grid-cols-3 gap-4">
+          <AuthField
+            id="current-password"
+            label="Current password"
+            type="password"
+            autocomplete="current-password"
+            bind:value={current}
+          />
+          <AuthField
+            id="new-password"
+            label="New password"
+            type="password"
+            autocomplete="new-password"
+            bind:value={next}
+          />
+          <AuthField
+            id="confirm-password"
+            label="Confirm new password"
+            type="password"
+            autocomplete="new-password"
+            bind:value={confirmation}
+          />
+        </div>
         <div class="flex items-center justify-end gap-3">
           {#if error || problem}
             <span class="mr-auto text-label text-wrong">{error || problem}</span>

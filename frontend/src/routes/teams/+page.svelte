@@ -29,14 +29,14 @@
 
 <svelte:head><title>Teams | OpenCTF</title></svelte:head>
 
-<div class="flex flex-col h-page mt-nav bg-raised text-muted-text">
+<div class="flex flex-col min-h-page mt-nav bg-raised text-muted-text">
   {#if data.member.error}
-    <div class="flex-1 overflow-y-auto flex flex-col">
+    <div class="flex-1 flex flex-col">
       <div class="text-center py-20 text-body text-wrong/70">{data.member.error}</div>
       <button onclick={() => goto("/teams")} class="back-btn mx-auto"> Back </button>
     </div>
   {:else if data.member.value}
-    <div class="flex-1 overflow-y-auto">
+    <div class="flex-1">
       <div class="max-w-[75rem] mx-auto flex flex-col">
         <MemberDetail member={data.member.value} />
       </div>

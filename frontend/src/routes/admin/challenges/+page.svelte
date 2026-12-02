@@ -10,7 +10,6 @@
   import { matchesFilter } from "#library/filters.js";
   import type { ChallengeFilter } from "#library/filters.js";
   import type { AdminChallenge } from "#library/types.js";
-  import { Download, Upload } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -66,13 +65,6 @@
 
 <svelte:head><title>Admin | Challenges</title></svelte:head>
 
-{#snippet comingSoon(label: string, Icon: typeof Upload)}
-  <button type="button" disabled class="btn-secondary gap-1 h-6 px-2 text-label disabled:cursor-not-allowed">
-    <Icon size="0.6875rem" />
-    {label}
-  </button>
-{/snippet}
-
 <AdminPage title="Challenges">
   <div class="flex flex-wrap items-center gap-2 text-xs">
     <span class="pill text-soft">{data.challenges.length} total</span>
@@ -80,10 +72,6 @@
     <span class="pill text-subtle">{data.challenges.length - visibleCount} hidden</span>
     <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">{totalPoints} pts</span>
     <span class="pill text-soft">{totalSolves} solves</span>
-    <div class="flex gap-1.5 ml-auto translate-y-0.5">
-      {@render comingSoon("Import", Upload)}
-      {@render comingSoon("Export", Download)}
-    </div>
   </div>
 
   <section class="card p-4 flex flex-col gap-4">
