@@ -23,7 +23,7 @@
   <title>Container | {data.instance?.name ?? "unknown"}</title>
 </svelte:head>
 
-<AdminPage width="md">
+<AdminPage>
   <section class="card overflow-hidden">
     {#if data.instance}
       <div class="px-5 pt-4 pb-3">

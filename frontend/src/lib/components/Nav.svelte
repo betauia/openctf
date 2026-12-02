@@ -18,9 +18,15 @@
 
   let isAdmin = $derived(user?.role === "admin");
 
+  let logoutFailed = $state(false);
+
   async function logout() {
-    await api.logout();
-    await goto("/", { refreshAll: true });
+    try {
+      await api.logout();
+      await goto("/", { refreshAll: true });
+    } catch {
+      logoutFailed = true;
+    }
   }
 </script>
 
@@ -28,9 +34,9 @@
   <a
     href={link.href}
     class={[
-      "flex items-center shrink-0 px-3 py-1 rounded-full no-underline text-label tracking-[0.1em]",
-      "transition-colors duration-100",
-      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/15" : "text-text/35 hover:text-text/60",
+      "flex items-center shrink-0 px-3 py-1 rounded-full text-label tracking-caps",
+      "transition-colors",
+      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/15" : "text-dim hover:text-soft",
     ]}
   >
     {link.name}
@@ -64,21 +70,23 @@
           </div>
           <button
             onclick={logout}
-            title="Logout"
-            aria-label="Logout"
-            class="flex items-center justify-center h-full px-2.5 border-l border-text/8 bg-transparent
-              text-text/35 cursor-pointer rounded-r-md transition-colors duration-100
-              hover:text-accent hover:bg-accent/10"
+            title={logoutFailed ? "Logout failed, try again" : "Logout"}
+            aria-label={logoutFailed ? "Logout failed, try again" : "Logout"}
+            class={[
+              "flex items-center justify-center h-full px-2.5 border-l border-text/8",
+              "rounded-r-md transition-colors hover:text-accent hover:bg-accent/10",
+              logoutFailed ? "text-wrong" : "text-dim",
+            ]}
           >
             <LogOut size="0.8125rem" />
           </button>
         </div>
       {:else}
-        <a href="/login" class="group flex items-center h-8 border border-text/8 rounded-md bg-text/3 no-underline">
+        <a href="/login" class="group flex items-center h-8 border border-text/8 rounded-md bg-text/3">
           <span class="px-3 text-xs text-muted-text">Login</span>
           <span
-            class="flex items-center justify-center h-full px-2.5 border-l border-text/8 text-text/35 rounded-r-md
-              transition-colors duration-100 group-hover:text-accent group-hover:bg-accent/10"
+            class="flex items-center justify-center h-full px-2.5 border-l border-text/8 text-dim rounded-r-md
+              transition-colors group-hover:text-accent group-hover:bg-accent/10"
           >
             <LogIn size="0.8125rem" />
           </span>

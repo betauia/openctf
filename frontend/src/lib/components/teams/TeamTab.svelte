@@ -4,7 +4,8 @@
   import NoTeam from "#components/teams/NoTeam.svelte";
   import TeamHeader from "#components/teams/TeamHeader.svelte";
   import TeamProgress from "#components/teams/TeamProgress.svelte";
-  import type { ActivityEntry, Member, MyTeam, Progress, User } from "#library/types.js";
+  import TeamStanding from "#components/teams/TeamStanding.svelte";
+  import type { ActivityEntry, Member, MyTeam, Player, Progress, Team, User } from "#library/types.js";
 
   type Props = {
     myTeam: MyTeam | null;
@@ -14,6 +15,8 @@
     error: string;
     maxTeamSize: number | null;
     progress: Progress | null;
+    teams: Team[];
+    players: Player[];
     oncreate: (name: string) => void;
     onjoin: (inviteCode: string) => void;
     onmember: (member: Member) => void;
@@ -31,6 +34,8 @@
     error,
     maxTeamSize,
     progress,
+    teams,
+    players,
     oncreate,
     onjoin,
     onmember,
@@ -69,18 +74,19 @@
           />
         </div>
 
-        {#if progress && progress.total > 0}
-          <div class="grid">
+        <div class="flex flex-col gap-4">
+          {#if progress && progress.total > 0}
             <TeamProgress {progress} />
-          </div>
-        {/if}
+          {/if}
+          <TeamStanding {teams} myTeamId={myTeam.id} />
+        </div>
 
-        <div class="min-w-0 lg:col-start-1">
-          <Activity entries={activity} error={activityError} />
+        <div class="min-w-0 lg:col-span-2">
+          <Activity entries={activity} {players} error={activityError} />
         </div>
       </div>
     </div>
   {:else}
-    <NoTeam {error} {oncreate} {onjoin} />
+    <NoTeam {error} {teams} {oncreate} {onjoin} />
   {/if}
 </div>

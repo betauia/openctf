@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="betauia"] {
   --background-color: #0e1218; /** Main page background **/
   --raised-color: #141922; /** Raised elements background **/
   --elevated-color: #1c222c; /** Further raised elements **/

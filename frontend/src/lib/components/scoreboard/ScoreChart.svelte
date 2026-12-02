@@ -10,7 +10,13 @@
 <script lang="ts">
   import { pad2 } from "#library/utils.js";
 
-  let { series, start, end }: { series: Series[]; start: number | null; end: number } = $props();
+  let {
+    series,
+    start,
+    end,
+    fixedHeight,
+    class: className = "mx-6 mt-6",
+  }: { series: Series[]; start: number | null; end: number; fixedHeight?: number; class?: string } = $props();
 
   let rem = $state(readRem());
   let containerWidth = $state(900);
@@ -23,12 +29,12 @@
   let yMax = $derived(Math.ceil(Math.max(0, ...points.map((p) => p[1])) * 1.1));
 
   let width = $derived(Math.max(280, containerWidth));
-  let height = $derived((width < 37.5 * rem ? 15 : 20) * rem);
+  let height = $derived(fixedHeight ?? (width < 37.5 * rem ? 15 : 20) * rem);
   let pad = $derived({
-    top: 1.25 * rem,
-    right: rem,
-    bottom: 2 * rem,
-    left: 2.75 * rem,
+    top: 2 * rem,
+    right: 1.5 * rem,
+    bottom: 2.5 * rem,
+    left: 3.25 * rem,
   });
   let plotWidth = $derived(width - pad.left - pad.right);
   let plotHeight = $derived(height - pad.top - pad.bottom);
@@ -38,7 +44,7 @@
     if (yMax === 0) return [0];
     const raw = yMax / 5;
     const magnitude = 10 ** Math.floor(Math.log10(raw));
-    const step = Math.ceil(raw / magnitude) * magnitude;
+    const step = Math.max(1, Math.ceil(raw / magnitude) * magnitude);
     return Array.from({ length: Math.floor(yMax / step) + 1 }, (_, i) => i * step);
   });
 
@@ -103,10 +109,9 @@
 
 <svelte:window onresize={() => (rem = readRem())} />
 
-<div class="mx-6 mt-6 card p-5">
-  <div class="flex items-center justify-between mb-4">
-    <div class="card-title">Score over Time</div>
-    <div class="flex flex-wrap gap-x-4 gap-y-1">
+<div class={["card p-6", className]}>
+  <div class="flex items-center justify-end mb-6">
+    <div class="flex flex-wrap justify-end gap-x-4 gap-y-1">
       {#each series as team (team.id)}
         <button
           class={[

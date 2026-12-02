@@ -9,7 +9,7 @@ export function formatLabel(label: string | null | undefined): string {
 
 export function timeAgo(iso: string | null): string {
   if (!iso) return "—";
-  const utc = iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z";
+  const utc = /(Z|[+-]\d\d:?\d\d)$/i.test(iso) ? iso : iso + "Z";
   const minutes = Math.floor((Date.now() - new Date(utc).getTime()) / 60000);
   if (minutes < 1) return "just now";
   if (minutes < 60) return `${minutes}m ago`;
@@ -20,7 +20,7 @@ export function timeAgo(iso: string | null): string {
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 
-export const initial = (name: string) => name[0]?.toUpperCase() ?? "?";
+export const initial = (name: string) => [...name][0]?.toUpperCase() ?? "?";
 
 export function errorMessage(cause: unknown, fallback: string): string {
   return cause instanceof Error ? cause.message : fallback;

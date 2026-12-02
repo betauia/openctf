@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "./themes/uiactf.css";
 @import "./themes/betauia.css";
+@import "./themes/uiactf.css";
 @import "./themes/special.css";
 
 @theme inline {
@@ -27,6 +27,15 @@
   --text-body: 0.8125rem;
   --text-xs--line-height: initial;
   --text-sm--line-height: initial;
+
+  --color-faint: color-mix(in oklab, var(--text-color) 25%, transparent);
+  --color-dim: color-mix(in oklab, var(--text-color) 35%, transparent);
+  --color-subtle: color-mix(in oklab, var(--text-color) 50%, transparent);
+  --color-soft: color-mix(in oklab, var(--text-color) 70%, transparent);
+  --color-strong: color-mix(in oklab, var(--text-color) 85%, transparent);
+
+  --tracking-caps: 0.1em;
+  --default-transition-duration: 100ms;
 
   --spacing-nav: 3rem;
   --spacing-page: calc(100vh - var(--spacing-nav));
@@ -65,12 +74,8 @@
   background: color-mix(in srgb, --value(--diff-*) 12%, transparent);
 }
 
-:root {
-  --ui-scale: 1;
-}
-
 html {
-  font-size: calc(clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px) * var(--ui-scale));
+  font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
 }
 
 html,
@@ -88,14 +93,10 @@ textarea {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-@keyframes icon-pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
@@ -105,7 +106,7 @@ textarea {
   }
 
   .card-title {
-    @apply text-body font-medium text-text/80;
+    @apply text-body font-medium text-strong;
   }
 
   .pill {
@@ -113,34 +114,36 @@ textarea {
   }
 
   .th {
-    @apply py-2 px-3 text-label tracking-[0.12em] text-text/55;
+    @apply py-2 px-3 text-label tracking-caps text-subtle;
   }
 
   .td {
     @apply py-2.5 px-3;
   }
 
-  .empty {
-    @apply text-center py-20 text-body text-text/18;
-  }
-
   .field {
-    @apply w-full box-border py-2.5 px-3 rounded-md bg-background border border-text/10 outline-none
-      text-sm leading-5 text-muted-text transition-colors duration-100 focus:border-accent/60;
+    @apply w-full py-2.5 px-3 rounded-md bg-background border border-text/10 outline-none text-sm leading-5
+      text-muted-text transition-colors focus:border-accent/60;
   }
 
   .btn-primary {
-    @apply w-full p-2.75 rounded-md bg-accent border-none text-body font-semibold text-white cursor-pointer
-      transition-colors hover:enabled:bg-accent-dark disabled:cursor-default disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md bg-accent text-body font-semibold
+      text-white transition-colors hover:not-disabled:bg-accent-dark disabled:opacity-60;
   }
 
-  .back-btn {
-    @apply flex items-center gap-1.25 p-0 mr-1.5 bg-transparent border-none text-label tracking-[0.06em]
-      text-text/30 cursor-pointer transition-colors duration-100 hover:text-muted-text;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md border border-text/10 bg-elevated
+      text-body text-soft transition-colors hover:not-disabled:text-text hover:not-disabled:border-text/20
+      disabled:opacity-50;
   }
 
   .icon-btn {
-    @apply inline-flex items-center py-1.25 px-2.25 rounded border border-text/8 bg-text/5 text-body
-      text-text/45 cursor-pointer transition-colors duration-150 hover:bg-text/10 hover:text-text/80;
+    @apply inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-md text-dim transition-colors
+      hover:not-disabled:text-text hover:not-disabled:bg-text/6;
+  }
+
+  .back-btn {
+    @apply flex items-center gap-1.25 mr-1.5 text-label tracking-caps text-dim transition-colors
+      hover:text-muted-text;
   }
 }

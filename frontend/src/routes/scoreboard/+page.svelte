@@ -2,24 +2,111 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import LeaderboardTab from "#components/teams/LeaderboardTab.svelte";
+  import PlayerLeaderboard from "#components/scoreboard/PlayerLeaderboard.svelte";
+  import PlayerPodium from "#components/scoreboard/PlayerPodium.svelte";
+  import RecentSolves from "#components/scoreboard/RecentSolves.svelte";
   import ScoreChart from "#components/scoreboard/ScoreChart.svelte";
+  import TvLeaderboard from "#components/scoreboard/TvLeaderboard.svelte";
   import ThemeLogo from "#components/ThemeLogo.svelte";
   import TimeCard from "#components/TimeCard.svelte";
+  import ResizeHandle from "#components/ui/ResizeHandle.svelte";
+  import * as api from "#library/api.js";
+  import type { SolveEvent } from "#library/types.js";
   import { Monitor, Trophy } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
 
+  const RECENT_SOLVES = 12;
+  const LAYOUT_KEY = "openctf-tv-layout";
+  const SOLVES_KEY = "openctf-tv-solves";
+  const DEFAULT_LAYOUT = { leftShare: 0.6, chartHeight: 320 };
+  const LEFT_SHARE_RANGE = [0.35, 0.75] as const;
+  const CHART_HEIGHT_RANGE = [180, 700] as const;
+
   let now = $state(Date.now());
+  let recentSolves = $state(loadSolves());
+  let layout = $state(loadLayout());
+  let columns = $state<HTMLElement>();
   let tv = $derived(page.url.searchParams.has("tv"));
-  let endTime = $derived(data.settings?.ctf_end ? Date.parse(data.settings.ctf_end) : null);
+  let endTime = $derived(data.settings?.ctf_end ? Date.parse(data.settings.ctf_end) || null : null);
   let ended = $derived(endTime !== null && now >= endTime);
+  let teamColors = $derived(new Map(data.series.map((series) => [series.id, series.color])));
 
   $effect(() => {
     if (endTime === null || ended) return;
     const timer = setTimeout(() => (now = Date.now()), Math.min(endTime - now, 2 ** 31 - 1));
     return () => clearTimeout(timer);
   });
+
+  $effect(() => {
+    if (!tv) return;
+    const controller = new AbortController();
+    api.listen((event, payload) => {
+      if (event === "solve" && isSolve(payload)) recentSolves = latestUnique([payload, ...recentSolves]);
+    }, controller.signal);
+    return () => controller.abort();
+  });
+
+  $effect(() => store(LAYOUT_KEY, layout));
+  $effect(() => store(SOLVES_KEY, recentSolves));
+
+  function loadStored(key: string): unknown {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "null");
+    } catch {
+      return null;
+    }
+  }
+
+  function store(key: string, value: unknown) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
+
+  function isSolve(value: unknown): value is SolveEvent {
+    const solve = value as Partial<SolveEvent> | null;
+    return [solve?.user_id, solve?.challenge_id, solve?.username, solve?.category].every(
+      (field) => typeof field === "string",
+    );
+  }
+
+  function latestUnique(solves: SolveEvent[]) {
+    return solves
+      .filter(
+        (solve, index) =>
+          solves.findIndex((other) => other.user_id === solve.user_id && other.challenge_id === solve.challenge_id) ===
+          index,
+      )
+      .slice(0, RECENT_SOLVES);
+  }
+
+  function loadSolves() {
+    const stored = loadStored(SOLVES_KEY);
+    return Array.isArray(stored) ? latestUnique(stored.filter(isSolve)) : [];
+  }
+
+  function loadLayout() {
+    const stored = loadStored(LAYOUT_KEY) as Partial<typeof DEFAULT_LAYOUT> | null;
+    return {
+      leftShare: clamp(stored?.leftShare, LEFT_SHARE_RANGE, DEFAULT_LAYOUT.leftShare),
+      chartHeight: clamp(stored?.chartHeight, CHART_HEIGHT_RANGE, DEFAULT_LAYOUT.chartHeight),
+    };
+  }
+
+  function clamp(value: unknown, [min, max]: readonly [number, number], fallback: number) {
+    return typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+  }
+
+  function resizeColumns(delta: number) {
+    const width = columns?.clientWidth || 1;
+    layout.leftShare = clamp(layout.leftShare + delta / width, LEFT_SHARE_RANGE, layout.leftShare);
+  }
+
+  function resizeChart(delta: number) {
+    layout.chartHeight = clamp(layout.chartHeight + delta, CHART_HEIGHT_RANGE, layout.chartHeight);
+  }
 
   function exitProjectorView(e: KeyboardEvent) {
     if (tv && e.key === "Escape") goto("/scoreboard");
@@ -51,16 +138,49 @@
         <TimeCard settings={data.settings} />
       </div>
     </header>
-    <div class="flex-1 min-h-0 grid grid-cols-[3fr_2fr]">
-      <div class="min-w-0">
-        {#if data.series.length > 0}
-          <ScoreChart series={data.series} start={data.start} end={data.end} />
-        {:else}
-          <div class="h-full flex items-center justify-center text-xl text-text/25">No solves yet</div>
-        {/if}
+    <div
+      bind:this={columns}
+      class="flex-1 min-h-0 grid p-6"
+      style:grid-template-columns="minmax(0, {layout.leftShare}fr) auto minmax(0, {1 - layout.leftShare}fr)"
+    >
+      <div class="min-h-0 flex flex-col gap-4">
+        <TvLeaderboard teams={data.teams} colors={teamColors} />
+        <div class="flex-1 min-h-0">
+          <RecentSolves solves={recentSolves} />
+        </div>
       </div>
-      <div class="min-h-0 overflow-hidden">
-        <LeaderboardTab teams={data.teams} myTeam={null} />
+      <ResizeHandle
+        axis="x"
+        label="Resize columns"
+        onresize={resizeColumns}
+        onreset={() => (layout.leftShare = DEFAULT_LAYOUT.leftShare)}
+      />
+      <div class="min-h-0 flex flex-col">
+        {#if data.series.length > 0}
+          <ScoreChart
+            series={data.series}
+            start={data.start}
+            end={data.end}
+            fixedHeight={layout.chartHeight}
+            class=""
+          />
+        {:else}
+          <div
+            class="card p-5 flex items-center justify-center text-body text-text/30"
+            style:height="{layout.chartHeight}px"
+          >
+            No solves yet
+          </div>
+        {/if}
+        <ResizeHandle
+          axis="y"
+          label="Resize chart"
+          onresize={resizeChart}
+          onreset={() => (layout.chartHeight = DEFAULT_LAYOUT.chartHeight)}
+        />
+        <div class="flex-1 min-h-0">
+          <PlayerPodium players={data.players} />
+        </div>
       </div>
     </div>
   </div>
@@ -89,7 +209,10 @@
         {#if data.series.length > 0}
           <ScoreChart series={data.series} start={data.start} end={data.end} />
         {/if}
-        <LeaderboardTab teams={data.teams} myTeam={data.myTeam} />
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <LeaderboardTab teams={data.teams} myTeam={data.myTeam} />
+          <PlayerLeaderboard players={data.players} meId={data.user.id} />
+        </div>
       {/if}
     </div>
   </div>

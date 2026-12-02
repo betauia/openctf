@@ -130,7 +130,7 @@
   function moveSelection(event: KeyboardEvent) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      selected = Math.min(selected + 1, results.length - 1);
+      selected = Math.max(0, Math.min(selected + 1, results.length - 1));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       selected = Math.max(selected - 1, 0);

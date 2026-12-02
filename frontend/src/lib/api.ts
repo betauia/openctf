@@ -157,7 +157,10 @@ export async function listen(onEvent: (event: string, data: unknown) => void, si
         buffer = blocks.pop()!;
         for (const block of blocks) {
           const { event, data } = parseEvent(block);
-          if (data) onEvent(event, JSON.parse(data));
+          if (!data) continue;
+          try {
+            onEvent(event, JSON.parse(data));
+          } catch {}
         }
       }
     } catch {

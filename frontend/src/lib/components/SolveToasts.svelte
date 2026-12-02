@@ -15,8 +15,10 @@
     <a
       href={challengesHref({ open: toast.challenge_id })}
       transition:fly={{ x: 24, duration: 200 }}
-      class="pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-2.5 px-3 no-underline
-        {mine ? 'border-accent/50' : 'border-text/10'}"
+      class={[
+        "pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-2.5 px-3",
+        mine ? "border-accent/50" : "border-text/10",
+      ]}
     >
       <Avatar name={toast.username} size="md" />
       <div class="flex-1 min-w-0">
@@ -28,7 +30,7 @@
           <span class="cat-{toast.category} px-1">{toast.challenge}</span>
         </div>
         {#if toast.team}
-          <div class="text-label text-text/40 truncate">{toast.team}</div>
+          <div class="text-label text-dim truncate">{toast.team}</div>
         {/if}
       </div>
       <span class="text-xs font-bold text-pts tabular-nums shrink-0">

@@ -19,7 +19,7 @@
 
 <div class="bg-raised text-text pt-nav min-h-screen flex items-center justify-center">
   <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
-    <h1 class={["text-2xl font-bold text-text/92 m-0", notice ? "mb-2" : "mb-5"]}>{title}</h1>
+    <h1 class={["text-2xl font-bold text-strong m-0", notice ? "mb-2" : "mb-5"]}>{title}</h1>
 
     {#if notice}
       <p class="text-xs leading-[1.6] text-wrong/80 mt-0 mb-4">{notice}</p>
@@ -30,13 +30,13 @@
 
       <div class="text-label text-wrong min-h-0 mb-1.5">{error}</div>
 
-      <button type="submit" disabled={busy} class="btn-primary">
+      <button type="submit" disabled={busy} class="btn-primary w-full">
         {busy ? "..." : submitLabel}
       </button>
     </form>
 
-    <p class="text-xs text-text/35 mt-5 mx-0 mb-0 text-center">
-      {switchText} <a href={switchHref} class="text-accent no-underline">{switchLabel}</a>
+    <p class="text-xs text-dim mt-5 mx-0 mb-0 text-center">
+      {switchText} <a href={switchHref} class="text-accent">{switchLabel}</a>
     </p>
   </div>
 </div>

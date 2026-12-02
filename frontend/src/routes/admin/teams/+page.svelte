@@ -8,6 +8,7 @@
   import * as api from "#library/api.js";
   import type { AdminTeam } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
+  import { SvelteSet } from "svelte/reactivity";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -21,23 +22,24 @@
 
   let query = $state("");
   let matches = $state(FILTERS[0].value);
-  let busyId = $state<string | null>(null);
+  let busyIds = new SvelteSet<string>();
   let error = $state("");
 
   let shownTeams = $derived(
     data.teams.filter((team) => matches(team) && team.name.toLowerCase().includes(query.trim().toLowerCase())),
   );
 
-  async function act(team: AdminTeam, call: Promise<unknown>, fallback: string) {
-    busyId = team.id;
+  async function act(team: AdminTeam, request: () => Promise<unknown>, fallback: string) {
+    if (busyIds.has(team.id)) return;
+    busyIds.add(team.id);
     error = "";
     try {
-      await call;
+      await request();
       await invalidate("admin:teams");
     } catch (e) {
       error = errorMessage(e, fallback);
     }
-    busyId = null;
+    busyIds.delete(team.id);
   }
 </script>
 
@@ -60,9 +62,9 @@
     {#each shownTeams as team (team.id)}
       <TeamRow
         {team}
-        busy={busyId === team.id}
-        onupdate={(body) => act(team, api.updateAdminTeam(team.id, body), "Could not update the team")}
-        ondelete={() => act(team, api.deleteAdminTeam(team.id), "Could not delete the team")}
+        busy={busyIds.has(team.id)}
+        onupdate={(body) => act(team, () => api.updateAdminTeam(team.id, body), "Could not update the team")}
+        ondelete={() => act(team, () => api.deleteAdminTeam(team.id), "Could not delete the team")}
       />
     {:else}
       <EmptyState divided>

@@ -68,4 +68,6 @@
 
 {@render children()}
 
-<SolveToasts {toasts} {userId} />
+{#if !tv}
+  <SolveToasts {toasts} {userId} />
+{/if}

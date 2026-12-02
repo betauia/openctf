@@ -75,19 +75,22 @@ Failed tests keep a screenshot and trace in `test-results/`.
 
 ## Admin
 
-Admins get an **Admin** link in the nav. Every admin page has breadcrumbs and the section
-links at the top. Other users get a 404.
+The home page (`/`) is built from the event settings: name, logo, countdown, a
+register or sign-in button, the top teams and a rules preview.
 
-| Page                | What you can do                                                         |
-| ------------------- | ----------------------------------------------------------------------- |
-| `/admin/config`     | Event name, start and end, registration, team size, rules, theme        |
-| `/admin/teams`      | See every team (including hidden and banned), rename, hide, ban, delete |
-| `/admin/challenges` | See every challenge, including hidden ones (read only for now)          |
-| `/admin/status`     | Container instances (waiting on the backend)                            |
+Admins get an **Admin** link in the nav. Every admin page has the section tabs at the top;
+detail pages (like one container) also show a breadcrumb back to their section. Other users get a 404.
+
+| Page                | What you can do                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `/admin/config`     | Event settings, rules and theme on one page, with a live preview of the home and rules pages |
+| `/admin/teams`      | See every team (including hidden and banned), rename, hide, ban, delete                      |
+| `/admin/challenges` | See every challenge, including hidden ones (read only for now)                               |
+| `/admin/status`     | Container instances (waiting on the backend)                                                 |
 
 To add an admin page, create it under `src/routes/admin/`, then add one line to
 `SECTIONS` in `src/routes/admin/+layout.svelte` and one to `ADMIN_PAGES` in
-`src/lib/components/CommandPalette.svelte`.
+`src/lib/palette.ts`.
 
 ## Not in the backend yet
 
@@ -104,13 +107,16 @@ To add an admin page, create it under `src/routes/admin/`, then add one line to
 src/
   routes/                 one folder per page
     +layout.svelte        nav, Ctrl+K search, live updates, solve toasts
-    admin/                admin pages, with their shared breadcrumb bar
+    admin/                admin pages, with their shared tab bar
     api/[...path]/        proxy to the backend
   lib/
     api.ts                one function per backend endpoint
     types.ts              the shapes the backend returns
     filters.ts            challenge filters and the links that share them
     search.ts             Ctrl+K matching and "unsolved crypto under 200" filter words
+    palette.ts            Ctrl+K pages, groups and submenu actions
+    settings.ts           the Config page's draft, checks and date conversion
+    projector.ts          the projector view's saved layout and recent solves
     utils.ts              formatting helpers
     components/           page pieces, grouped by page
       ui/                 small shared pieces: Avatar, CategoryBadge, SearchInput, ...
@@ -143,8 +149,11 @@ Prettier handles formatting. These are the rules it can't check.
 **Styling**
 
 - Tailwind classes go inline on the element. No `<style>` blocks, no new `@apply`, no
-  class strings in `<script>`. The shared classes in `global.css` (`card`, `pill`,
-  `field`, `btn-primary`, ...) are fine to use.
+  class strings in `<script>`. Use the shared classes in `global.css` instead of rebuilding
+  them: `card`, `card-title`, `pill`, `field`, `btn-primary`, `btn-secondary`, `icon-btn`.
+  Small labels use `Tag`, with a tone.
+- Greys come from five steps: `text-faint`, `text-dim`, `text-subtle`, `text-soft`,
+  `text-strong`. Spaced capitals use `tracking-caps`. Transitions default to 100ms.
 - Wrap long class lists at the same indent as the element's other attributes.
 - Conditional classes use the array form:
   `class={["base", active && "text-accent", { "opacity-50": solved }]}`.

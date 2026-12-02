@@ -10,6 +10,6 @@
 </script>
 
 <div class="flex flex-col gap-1.5 mb-4">
-  <label for={id} class="text-label text-text/45 tracking-[0.08em]">{label}</label>
+  <label for={id} class="text-label text-subtle tracking-caps">{label}</label>
   <input {id} {type} {autocomplete} required bind:value class="field" />
 </div>

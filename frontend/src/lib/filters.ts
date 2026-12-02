@@ -20,7 +20,7 @@ function readNumber(params: QueryParams, key: string) {
   const value = params.get(key);
   if (!value) return null;
   const number = Number(value);
-  return isNaN(number) ? null : number;
+  return Number.isFinite(number) ? number : null;
 }
 
 export function readFilter(params: QueryParams): ChallengeFilter {
@@ -66,6 +66,6 @@ export function matchesFilter(challenge: Challenge, filter: ChallengeFilter, isS
   if (max != null && challenge.points > max) return false;
   if (fresh && challenge.solves !== 0) return false;
   if (remote && !challenge.connection_info && !challenge.docker_image) return false;
-  if (files && challenge.files.length === 0) return false;
+  if (files && !challenge.files?.length) return false;
   return true;
 }

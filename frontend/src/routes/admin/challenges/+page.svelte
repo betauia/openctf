@@ -11,6 +11,7 @@
   import type { ChallengeFilter } from "#library/filters.js";
   import type { AdminChallenge } from "#library/types.js";
   import { formatDateTime, formatLabel } from "#library/utils.js";
+  import { Download, Pencil, Upload } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -72,13 +73,29 @@
 
 <svelte:head><title>Admin | Challenges</title></svelte:head>
 
-<AdminPage title="Challenges" description="Challenges are added through the import, there is no editor yet.">
-  <div class="flex flex-wrap gap-2 text-xs">
+{#snippet comingSoon(label: string, Icon: typeof Upload)}
+  <button
+    type="button"
+    disabled
+    class="inline-flex items-center gap-1 h-6 px-2 rounded-md border border-text/10 bg-elevated text-label
+      text-text/60 disabled:opacity-50 disabled:cursor-not-allowed"
+  >
+    <Icon size="0.6875rem" />
+    {label}
+  </button>
+{/snippet}
+
+<AdminPage title="Challenges">
+  <div class="flex flex-wrap items-center gap-2 text-xs">
     <span class="pill text-text/70">{data.challenges.length} total</span>
     <span class="pill text-correct">{visibleCount} visible</span>
     <span class="pill text-text/50">{data.challenges.length - visibleCount} hidden</span>
     <span class="pill font-bold text-pts bg-pts/8 border-pts/20 tabular-nums">{totalPoints} pts</span>
     <span class="pill text-text/70">{totalSolves} solves</span>
+    <div class="flex gap-1.5 ml-auto translate-y-0.5">
+      {@render comingSoon("Import", Upload)}
+      {@render comingSoon("Export", Download)}
+    </div>
   </div>
 
   <section class="card p-4 flex flex-col gap-4">
@@ -126,13 +143,24 @@
               {@const challengeDifficulty = challenge.difficulty.toLowerCase()}
               <tr class={["[&>td]:bg-elevated", !challenge.is_visible && "opacity-60"]}>
                 <td class="td">
-                  <button
-                    onclick={() => showChallenge(challenge.id, "overview")}
-                    class="p-0 bg-transparent border-none text-left text-body text-muted-text font-medium
+                  <div class="flex items-center gap-1">
+                    <button
+                      onclick={() => showChallenge(challenge.id, "overview")}
+                      class="p-0 bg-transparent border-none text-left text-body text-muted-text font-medium
                         cursor-pointer hover:text-text"
-                  >
-                    {challenge.title}
-                  </button>
+                    >
+                      {challenge.title}
+                    </button>
+                    <button
+                      type="button"
+                      disabled
+                      aria-label="Edit {challenge.title}"
+                      class="flex items-center justify-center w-6 h-6 rounded bg-transparent border-none text-text/30
+                        disabled:cursor-not-allowed"
+                    >
+                      <Pencil size="0.75rem" />
+                    </button>
+                  </div>
                   {#if challenge.author}
                     <div class="text-2xs text-text/40">{challenge.author}</div>
                   {/if}

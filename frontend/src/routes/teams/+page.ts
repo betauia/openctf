@@ -8,10 +8,12 @@ export const load: PageLoad = async (event) => {
   const memberId = event.url.searchParams.get("member");
   const myTeam = await optional(api.myTeam());
 
-  const [progress, activity, member] = await Promise.all([
+  const [progress, activity, member, teams, players] = await Promise.all([
     myTeam ? tolerated(api.teamProgress(myTeam.id), null) : { value: null, error: null },
     myTeam ? tolerated(api.teamActivity(myTeam.id), []) : { value: [], error: null },
     memberId ? tolerated(api.memberDetail(memberId), null) : { value: null, error: null },
+    tolerated(api.listTeams(), []),
+    tolerated(api.listPlayers(), []),
   ]);
 
   return {
@@ -21,5 +23,7 @@ export const load: PageLoad = async (event) => {
     progress: progress.value,
     activity,
     member,
+    teams: teams.value,
+    players: players.value,
   };
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { ChevronRight } from "lucide-svelte";
+  import { ShieldCheck } from "lucide-svelte";
 
   let { children } = $props();
 
@@ -32,19 +32,24 @@
   <div
     class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2.5 bg-background/60 border-b border-text/6"
   >
-    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 min-w-0 text-label">
+    <nav aria-label="Breadcrumb" class="flex items-center min-w-0 text-label">
       {#each crumbs as crumb, index (crumb.href)}
-        {#if index > 0}<ChevronRight size="0.75rem" class="shrink-0 text-text/25" />{/if}
-        {#if index === crumbs.length - 1}
-          <span aria-current="page" class="truncate text-text/80">{crumb.label}</span>
-        {:else}
-          <a
-            href={crumb.href}
-            class="shrink-0 no-underline text-text/40 transition-colors duration-100 hover:text-text"
-          >
-            {crumb.label}
-          </a>
-        {/if}
+        {@const current = index === crumbs.length - 1}
+        <svelte:element
+          this={current ? "span" : "a"}
+          href={current ? undefined : crumb.href}
+          aria-current={current ? "page" : undefined}
+          class={[
+            "flex items-center gap-1.5 h-7 pr-5 min-w-0 no-underline transition-colors duration-100",
+            index === 0
+              ? "pl-3 [clip-path:polygon(0_0,100%_0,calc(100%_-_0.5rem)_100%,0_100%)]"
+              : "pl-5 -ml-1 [clip-path:polygon(0.5rem_0,100%_0,calc(100%_-_0.5rem)_100%,0_100%)]",
+            current ? "bg-accent/20 font-medium text-text" : "bg-text/3 text-text/50 hover:bg-text/8 hover:text-text",
+          ]}
+        >
+          {#if index === 0}<ShieldCheck size="0.75rem" class="shrink-0" />{/if}
+          <span class="truncate">{crumb.label}</span>
+        </svelte:element>
       {/each}
     </nav>
 

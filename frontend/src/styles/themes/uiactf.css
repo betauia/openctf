@@ -1,4 +1,4 @@
-:root[data-theme="uiactf"] {
+[data-theme="uiactf"] {
   --background-color: #1a1a1a; /** Main page background **/
   --raised-color: #262626; /** Raised elements background **/
   --elevated-color: #2e2e2e; /** Further raised elements **/

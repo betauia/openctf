@@ -87,7 +87,7 @@ export type Challenge = {
   connection_info?: string | null;
   docker_image?: string | null;
   docker_port: number;
-  files: string[];
+  files: string[] | null;
   is_visible: boolean;
 };
 

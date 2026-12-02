@@ -46,6 +46,8 @@
       {error}
       maxTeamSize={data.maxTeamSize}
       progress={data.progress}
+      teams={data.teams}
+      players={data.players}
       oncreate={(name) => act(() => api.createTeam(name))}
       onjoin={(code) => act(() => api.joinTeam(code))}
       onmember={(member) => goto(`/teams?member=${member.id}`)}

@@ -61,8 +61,8 @@
       clock.state === "running" && "text-correct",
       clock.state === "closing" && "text-warning",
       clock.state === "urgent" && "text-wrong",
-      clock.state === "unset" && "text-text/45",
-      clock.state === "ended" && "text-text/30",
+      clock.state === "unset" && "text-subtle",
+      clock.state === "ended" && "text-dim",
     ]}
   >
     <Clock size="0.75rem" />

@@ -16,10 +16,11 @@
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
+    if (busy) return;
     busy = true;
     error = "";
     try {
-      await api.login({ username, password });
+      await api.login({ username: username.trim(), password });
       await goto(afterLogin(page.url), { refreshAll: true });
     } catch (e) {
       error = errorMessage(e, "Login failed");

@@ -21,7 +21,7 @@
 
 <svelte:head><title>Admin | Status</title></svelte:head>
 
-<AdminPage width="xl">
+<AdminPage>
   <section class="card overflow-hidden">
     <div class="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
       <div>

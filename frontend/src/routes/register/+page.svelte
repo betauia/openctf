@@ -15,10 +15,11 @@
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
+    if (busy) return;
     busy = true;
     error = "";
     try {
-      await api.register({ username, email, password });
+      await api.register({ username: username.trim(), email, password });
       await goto(afterLogin(page.url), { refreshAll: true });
     } catch (e) {
       error = errorMessage(e, "Registration failed");

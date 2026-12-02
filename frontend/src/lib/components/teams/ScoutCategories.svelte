@@ -1,19 +1,26 @@
 <script lang="ts">
   import { CATEGORY_ICONS } from "#library/categories.js";
   import { challengesHref } from "#library/filters.js";
-  import type { Comparison } from "#library/types.js";
-  import { formatLabel } from "#library/utils.js";
-  import { ArrowRight } from "lucide-svelte";
+  import type { ActivityEntry, Comparison } from "#library/types.js";
+  import { formatLabel, timeAgo } from "#library/utils.js";
 
-  let { categories, comparing }: { categories: Comparison["categories"]; comparing: boolean } = $props();
+  type Props = {
+    categories: Comparison["categories"];
+    entries: ActivityEntry[];
+    comparing: boolean;
+  };
+  let { categories, entries, comparing }: Props = $props();
 
-  let active = $derived(categories.filter((c) => c.them > 0 || c.us > 0));
+  let solvesByCategory = $derived(Map.groupBy(entries, (entry) => entry.category));
+  let active = $derived(
+    categories.filter((c) => c.them > 0 || c.us > 0).toSorted((a, b) => b.them - a.them || b.us - a.us),
+  );
   let untouched = $derived(categories.filter((c) => !c.them && !c.us));
   let untouchedNames = $derived(untouched.map((c) => formatLabel(c.category)).join(", "));
 </script>
 
-<section class="card px-5 pt-4 pb-5">
-  <div class="flex items-center justify-between mb-1">
+<section class="@container card px-5 pt-4 pb-5">
+  <div class="flex items-center justify-between mb-3">
     <div class="card-title">By category</div>
     {#if comparing}
       <div class="flex items-center gap-3 text-2xs text-text/40">
@@ -24,44 +31,66 @@
           <span class="w-2.5 h-1 rounded-full bg-text/40"></span>you
         </span>
       </div>
+    {:else}
+      <span class="text-label text-text/30">{entries.length} solved</span>
     {/if}
   </div>
-  <div class="flex flex-col gap-0.5 mt-2 -mx-2">
+
+  <div class="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6 gap-y-5">
     {#each active as { category, total, them, us } (category)}
       {@const Icon = CATEGORY_ICONS[category]}
-      <a
-        href={challengesHref({ cat: category })}
-        title="Open {formatLabel(category)} challenges"
-        class="group block no-underline rounded-md px-2 py-1.5 border border-transparent
-          transition-colors duration-100 hover:bg-text/4 hover:border-text/10"
-      >
-        <div class="flex items-center gap-1.5 text-label mb-1">
-          <span style="color: var(--cat-{category}, var(--muted-text))" class="flex">
-            {#if Icon}<Icon size="0.6875rem" />{/if}
+      {@const solves = (solvesByCategory.get(category) ?? []).toSorted((a, b) => a.points - b.points)}
+      <div class="min-w-0">
+        <a
+          href={challengesHref({ cat: category })}
+          title="Open {formatLabel(category)} challenges"
+          class="group flex items-center gap-1.5 mb-1.5 text-label no-underline"
+        >
+          <span class="flex" style:color="var(--cat-{category}, var(--muted-text))">
+            {#if Icon}<Icon size="0.75rem" />{/if}
           </span>
-          <span class="flex-1 group-hover:text-text {them > 0 ? 'text-text/75' : 'text-text/40'}">
-            {formatLabel(category)}
-          </span>
+          <span class="flex-1 truncate text-text/75 group-hover:text-text">{formatLabel(category)}</span>
           <span class="text-2xs text-text/40 tabular-nums">
             {them}{comparing ? ` vs ${us}` : ""} / {total}
           </span>
-          <ArrowRight size="0.6875rem" class="text-text/0 group-hover:text-text/60 transition-colors duration-100" />
-        </div>
+        </a>
         <div class="h-1 rounded-full bg-background overflow-hidden">
-          <div class="h-full rounded-full bg-accent" style="width: {(them / total) * 100}%"></div>
+          <div
+            class="h-full rounded-full"
+            style:width="{(them / total) * 100}%"
+            style:background={comparing ? "var(--accent-color)" : `var(--cat-${category}, var(--accent-color))`}
+          ></div>
         </div>
         {#if comparing}
           <div class="h-0.5 rounded-full bg-background overflow-hidden mt-0.5">
-            <div class="h-full rounded-full bg-text/40" style="width: {(us / total) * 100}%"></div>
+            <div class="h-full rounded-full bg-text/40" style:width="{(us / total) * 100}%"></div>
           </div>
         {/if}
-      </a>
+        {#if solves.length > 0}
+          <div class="flex flex-wrap gap-1.5 mt-2.5">
+            {#each solves as solve (solve.challenge_id)}
+              <a
+                href={challengesHref({ open: solve.challenge_id })}
+                title="Solved by {solve.username} {timeAgo(solve.solved_at)}"
+                class="pill max-w-full no-underline text-text/70 transition-colors duration-100 hover:text-text
+                  hover:border-text/20"
+              >
+                <span class="truncate">{solve.challenge}</span>
+                <span class="shrink-0 font-bold text-pts tabular-nums">{solve.points}</span>
+              </a>
+            {/each}
+          </div>
+        {/if}
+      </div>
     {:else}
-      <div class="text-xs text-text/25 py-4 text-center">No solves in any category yet</div>
+      <div class="py-4 text-center text-xs text-text/25 @xl:col-span-2 @4xl:col-span-3">
+        No solves in any category yet
+      </div>
     {/each}
   </div>
+
   {#if untouched.length > 0}
-    <div class="mt-4 pt-3 border-t border-text/5 text-label text-text/30" title={untouchedNames}>
+    <div class="mt-5 pt-3 border-t border-text/5 text-label text-text/30" title={untouchedNames}>
       {untouched.length} untouched {untouched.length === 1 ? "category" : "categories"}: {untouchedNames}
     </div>
   {/if}

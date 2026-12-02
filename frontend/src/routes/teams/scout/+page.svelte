@@ -83,7 +83,9 @@
         {:then loaded}
           {@const categories = loaded?.comparison?.categories ?? []}
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-            <ScoutCategories {categories} {comparing} />
+            <div class={["min-w-0", !comparing && "lg:col-span-2"]}>
+              <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
+            </div>
 
             {#if comparing}
               <section class="card overflow-hidden">
@@ -121,7 +123,7 @@
             {/if}
           </div>
 
-          <Activity entries={loaded?.entries ?? []} error={loaded?.error ?? null} />
+          <Activity entries={loaded?.entries ?? []} players={data.players} error={loaded?.error ?? null} />
         {/await}
       </div>
     {/if}
