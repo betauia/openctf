@@ -8,6 +8,8 @@
 </script>
 
 <script lang="ts">
+  import ChartLegend from "#components/scoreboard/ChartLegend.svelte";
+  import ChartTooltip from "#components/scoreboard/ChartTooltip.svelte";
   import { pad2 } from "#library/utils.js";
 
   let {
@@ -15,7 +17,7 @@
     start,
     end,
     fixedHeight,
-    class: className = "mx-6 mt-6",
+    class: className = "mx-6 mt-4",
   }: { series: Series[]; start: number | null; end: number; fixedHeight?: number; class?: string } = $props();
 
   let rem = $state(readRem());
@@ -59,6 +61,7 @@
     const time = xMin + ((mouseX - pad.left) / plotWidth) * (xMax - xMin);
     return series
       .map((team) => ({
+        id: team.id,
         name: team.name,
         color: team.color,
         score: team.points.findLast((p) => p[0] <= time)?.[1] ?? 0,
@@ -110,25 +113,7 @@
 <svelte:window onresize={() => (rem = readRem())} />
 
 <div class={["card p-6", className]}>
-  <div class="flex items-center justify-end mb-6">
-    <div class="flex flex-wrap justify-end gap-x-4 gap-y-1">
-      {#each series as team (team.id)}
-        <button
-          class={[
-            "flex items-center gap-1.5 text-label bg-transparent border-none cursor-pointer p-0",
-            "transition-opacity duration-150",
-            { "opacity-25": dim(team.id) },
-          ]}
-          style:color={team.color}
-          onmouseenter={() => (hovered = team.id)}
-          onmouseleave={() => (hovered = null)}
-        >
-          <span class="w-3 h-[0.125rem] inline-block rounded-full bg-current"></span>
-          {team.name}
-        </button>
-      {/each}
-    </div>
-  </div>
+  <ChartLegend {series} bind:hovered />
 
   <div class="w-full relative" bind:clientWidth={containerWidth}>
     <svg
@@ -143,21 +128,20 @@
     >
       {#each yTicks as tick}
         <line x1={pad.left} y1={scaleY(tick)} x2={width - pad.right} y2={scaleY(tick)} class="stroke-text/5" />
-        <text x={pad.left - 0.625 * rem} y={scaleY(tick) + 0.25 * rem} text-anchor="end" class="fill-text/30 text-2xs">
+        <text x={pad.left - 0.625 * rem} y={scaleY(tick) + 0.25 * rem} text-anchor="end" class="fill-dim text-2xs">
           {tick}
         </text>
       {/each}
 
       {#each xTicks as tick, index}
-        <line x1={scaleX(tick)} y1={pad.top} x2={scaleX(tick)} y2={bottom} class="stroke-text/3" />
-        <text x={scaleX(tick)} y={height - 0.5 * rem} text-anchor={tickAnchor(index)} class="fill-text/30 text-3xs">
+        <text x={scaleX(tick)} y={height - 0.5 * rem} text-anchor={tickAnchor(index)} class="fill-dim text-2xs">
           {formatTime(tick)}
         </text>
       {/each}
 
       {#each series as team (team.id)}
         {@const line = stepPath(team.points)}
-        <g style:color={team.color} opacity={dim(team.id) ? 0.15 : 1} class="transition-opacity duration-150">
+        <g style:color={team.color} opacity={dim(team.id) ? 0.15 : 1} class="transition-opacity">
           <linearGradient id="grad-{team.id}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="currentColor" stop-opacity="0.15" />
             <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
@@ -165,40 +149,31 @@
           <path
             d="{line}V{bottom}Z"
             fill="url(#grad-{team.id})"
-            opacity={dim(team.id) ? 0 : 1}
-            class="transition-opacity duration-150"
+            opacity={hovered === team.id ? 1 : 0}
+            class="transition-opacity"
           />
-          <path d={line} fill="none" stroke="currentColor" stroke-width={0.125 * rem} />
-          {#each team.points as [time, score]}
-            <circle cx={scaleX(time)} cy={scaleY(score)} r={0.1875 * rem} fill="currentColor" />
-          {/each}
+          <path d={line} fill="none" stroke="currentColor" stroke-width={0.125 * rem} stroke-linejoin="round" />
         </g>
       {/each}
 
       {#if mouseX !== null}
-        <line x1={mouseX} y1={pad.top} x2={mouseX} y2={bottom} class="stroke-text/20" stroke-dasharray="3,3" />
+        <line x1={mouseX} y1={pad.top} x2={mouseX} y2={bottom} class="stroke-text/20" />
+        {#each tooltip as entry (entry.id)}
+          <circle
+            cx={mouseX}
+            cy={scaleY(entry.score)}
+            r={0.25 * rem}
+            fill={entry.color}
+            stroke-width={0.125 * rem}
+            opacity={dim(entry.id) ? 0.15 : 1}
+            class="stroke-elevated pointer-events-none"
+          />
+        {/each}
       {/if}
     </svg>
 
     {#if mouseX !== null && tooltip.length > 0}
-      {@const left = (mouseX / width) * 100}
-      {@const flip = left > 70}
-      <div
-        class="absolute top-2 pointer-events-none bg-background border border-text/10
-          rounded-md px-3 py-2 text-label min-w-28 z-10"
-        style:left="{flip ? left - 1 : left + 1}%"
-        style:transform="translateX({flip ? '-100%' : '0'})"
-      >
-        {#each tooltip as entry}
-          <div class="flex items-center justify-between gap-4 py-0.5">
-            <div class="flex items-center gap-1.5" style:color={entry.color}>
-              <span class="w-2 h-2 rounded-full inline-block bg-current"></span>
-              <span>{entry.name}</span>
-            </div>
-            <span class="text-text font-bold">{entry.score}</span>
-          </div>
-        {/each}
-      </div>
+      <ChartTooltip entries={tooltip} left={(mouseX / width) * 100} />
     {/if}
   </div>
 </div>

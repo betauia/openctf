@@ -11,8 +11,8 @@
 
 <section class="card flex flex-col overflow-hidden">
   <div class="flex items-center justify-between px-6 pt-5 pb-3">
-    <div class="text-lg font-medium text-text/80">Leaderboard</div>
-    <span class="text-body text-text/35">
+    <div class="text-lg font-medium text-strong">Leaderboard</div>
+    <span class="text-body text-dim">
       {teams.length}
       {teams.length === 1 ? "team" : "teams"}
     </span>
@@ -23,9 +23,9 @@
         class={[
           "w-8 text-center text-xl font-bold tabular-nums",
           team.rank === 1 && "text-pts",
-          team.rank === 2 && "text-text/75",
+          team.rank === 2 && "text-soft",
           team.rank === 3 && "text-warning",
-          team.rank > 3 && "text-text/30",
+          team.rank > 3 && "text-dim",
         ]}
       >
         {team.rank}
@@ -33,7 +33,7 @@
       <Avatar name={team.name} size="md" />
       <div class="flex-1 min-w-0 flex flex-col gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="truncate text-lg font-medium text-text/90">{team.name}</span>
+          <span class="truncate text-lg font-medium text-strong">{team.name}</span>
           {#if team.banned}
             <Tag label="banned" tone="wrong" />
           {/if}
@@ -49,6 +49,6 @@
       <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
     </div>
   {:else}
-    <div class="py-10 text-center text-xl text-text/25">No teams yet</div>
+    <div class="py-10 text-center text-xl text-faint">No teams yet</div>
   {/each}
 </section>

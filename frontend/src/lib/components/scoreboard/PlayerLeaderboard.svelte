@@ -11,7 +11,7 @@
 <section class="card overflow-hidden">
   <div class="flex items-center justify-between px-5 pt-4 pb-3">
     <div class="card-title">Players</div>
-    <div class="text-label text-text/30">
+    <div class="text-label text-dim">
       {players.length}
       {players.length === 1 ? "player" : "players"}
     </div>
@@ -21,7 +21,7 @@
     <a
       href="/teams?member={player.id}"
       class={[
-        "flex items-center gap-4 px-5 py-3 border-t border-text/5 no-underline transition-colors duration-100",
+        "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors ",
         "hover:bg-text/3",
         me && "bg-accent/5",
       ]}
@@ -30,8 +30,8 @@
         class={[
           "w-7 text-center text-xs font-bold tabular-nums",
           player.rank === 1 && "text-pts",
-          player.rank !== 1 && player.rank <= 3 && "text-text/60",
-          player.rank > 3 && "text-text/25",
+          player.rank !== 1 && player.rank <= 3 && "text-soft",
+          player.rank > 3 && "text-faint",
         ]}
       >
         {player.rank}
@@ -48,6 +48,6 @@
       <span class="w-16 text-right text-body font-bold text-pts tabular-nums">{player.score}</span>
     </a>
   {:else}
-    <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-text/30">No players yet</div>
+    <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-dim">No players yet</div>
   {/each}
 </section>
