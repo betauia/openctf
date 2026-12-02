@@ -54,7 +54,7 @@
   <section class="card overflow-hidden">
     <div class="flex items-center justify-between px-5 pt-4 pb-3">
       <div class="card-title">All teams</div>
-      <div class="text-label text-text/30 tabular-nums">
+      <div class="text-label text-dim tabular-nums">
         {shownTeams.length} / {data.teams.length}
       </div>
     </div>

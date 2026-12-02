@@ -10,12 +10,12 @@
 </script>
 
 <div class="flex justify-center">
-  <div class="w-full max-w-[75rem] pt-6 pb-10 px-6 flex flex-col gap-6">
+  <div class="w-full max-w-[75rem] pt-6 pb-10 px-6 flex flex-col gap-4">
     {#if title}
       <h1 class="sr-only">{title}</h1>
     {/if}
     {#if description}
-      <p class="m-0 text-xs text-text/45">{description}</p>
+      <p class="text-xs text-subtle">{description}</p>
     {/if}
 
     {@render children()}
