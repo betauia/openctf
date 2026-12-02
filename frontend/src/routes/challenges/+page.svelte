@@ -1,7 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { untrack } from "svelte";
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
   import ChallengeTable from "#components/challenges/ChallengeTable.svelte";
   import FilterMenu from "#components/challenges/FilterMenu.svelte";
@@ -17,13 +16,11 @@
   let { data }: PageProps = $props();
 
   let search = $state("");
-  let openTab = $state<"overview" | "solves">(
-    untrack(() => (page.url.searchParams.get("tab") === "solves" ? "solves" : "overview")),
-  );
   let url = $derived(page.shallow?.url ?? page.url);
   let filter = $derived(readFilter(url.searchParams));
   let activeCat = $derived(filter.cat ?? "all");
   let openId = $derived(url.searchParams.get("open"));
+  let openTab = $derived<"overview" | "solves">(url.searchParams.get("tab") === "solves" ? "solves" : "overview");
   let solved = $derived(new Set(data.solvedIds));
   let solvedCount = $derived(data.challenges.filter((c) => solved.has(c.id)).length);
   let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
@@ -36,14 +33,8 @@
       ),
   );
 
-  function navigate(next: ChallengeFilter, open: string | null = openId) {
-    if (!open) openTab = "overview";
-    goto(challengesHref({ ...next, open }), { shallow: true, replace: true });
-  }
-
-  function showChallenge(id: string, tab: "overview" | "solves") {
-    openTab = tab;
-    navigate(filter, id);
+  function navigate(next: ChallengeFilter, open: string | null = openId, tab?: "solves") {
+    goto(challengesHref({ ...next, open, tab }), { shallow: true, replace: true });
   }
 </script>
 
@@ -73,9 +64,9 @@
     <ChallengeTable
       rows={matching}
       {solved}
-      onselect={(c) => showChallenge(c.id, "overview")}
+      onselect={(c) => navigate(filter, c.id)}
       onfilter={(next) => navigate(next, null)}
-      onsolves={(c) => showChallenge(c.id, "solves")}
+      onsolves={(c) => navigate(filter, c.id, "solves")}
     />
   </main>
 </div>

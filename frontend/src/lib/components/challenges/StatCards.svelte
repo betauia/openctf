@@ -2,7 +2,7 @@
   import TimeCard from "#components/TimeCard.svelte";
   import ProgressBar from "#components/ui/ProgressBar.svelte";
   import type { MyTeam, Player, PublicSettings, Team, User as UserType } from "#library/types.js";
-  import { ArrowDown, ArrowRight, ArrowUp, Target, User, Users } from "lucide-svelte";
+  import { ArrowDown, ChevronRight, ArrowUp, Target, User, Users } from "lucide-svelte";
 
   type Props = {
     user: UserType;
@@ -31,10 +31,10 @@
   {#if gap !== null}
     <span
       class={[
-        "pill gap-1 shrink-0 py-px px-2 font-medium tabular-nums",
+        "pill shrink-0 font-medium tabular-nums",
         gap > 0 && "text-correct bg-correct/10 border-correct/25",
         gap < 0 && "text-wrong bg-wrong/10 border-wrong/25",
-        gap === 0 && "text-muted-text/70 bg-text/5 border-text/10",
+        gap === 0 && "text-subtle",
       ]}
     >
       {#if gap > 0}
@@ -54,7 +54,7 @@
   <TimeCard {settings} />
 
   <div class="min-w-0 card px-4 py-3">
-    <div class="flex items-center gap-1.5 text-label text-text/45">
+    <div class="flex items-center gap-1.5 text-label text-subtle">
       <Target size="0.75rem" />
       Progress
     </div>
@@ -62,8 +62,8 @@
       <span class="text-xl font-bold text-text tabular-nums">
         {solvedCount}
       </span>
-      <span class="text-xs text-text/35">/ {total} solved</span>
-      <span class="ml-auto text-label text-text/35 tabular-nums">
+      <span class="text-xs text-dim">/ {total} solved</span>
+      <span class="ml-auto text-label text-dim tabular-nums">
         {progressPct}%
       </span>
     </div>
@@ -71,7 +71,7 @@
   </div>
 
   <div class="min-w-0 card px-4 py-3">
-    <div class="flex items-center gap-1.5 text-label text-text/45">
+    <div class="flex items-center gap-1.5 text-label text-subtle">
       <User size="0.75rem" />
       You
       <span class="ml-auto flex items-center">
@@ -89,17 +89,17 @@
   {#if myTeam}
     <a
       href="/teams"
-      class="group min-w-0 card px-4 py-3 no-underline
-        transition-colors duration-100 hover:border-text/15"
+      class="group min-w-0 card px-4 py-3
+        transition-colors hover:border-text/15"
     >
-      <div class="flex items-center gap-1.5 text-label text-text/45">
+      <div class="flex items-center gap-1.5 text-label text-subtle">
         <Users size="0.75rem" />
         Team
         <span class="ml-auto flex items-center">
           {#if teamGap !== null}
             {@render gapPill(teamGap)}
           {:else}
-            <ArrowRight size="0.75rem" class="text-text/20 transition-colors duration-100 group-hover:text-accent" />
+            <ChevronRight size="0.75rem" class="text-faint transition-colors group-hover:text-accent" />
           {/if}
         </span>
       </div>
@@ -113,17 +113,17 @@
   {:else}
     <a
       href="/teams"
-      class="group min-w-0 rounded-lg border border-dashed border-text/12 px-4 py-3 no-underline
-        transition-colors duration-100 hover:border-text/25"
+      class="group min-w-0 rounded-lg border border-dashed border-text/12 px-4 py-3
+        transition-colors hover:border-text/25"
     >
-      <div class="flex items-center gap-1.5 text-label text-text/45">
+      <div class="flex items-center gap-1.5 text-label text-subtle">
         <Users size="0.75rem" />
         Team
       </div>
-      <div class="mt-1 text-sm font-medium text-text/70 group-hover:text-text">No team yet</div>
+      <div class="mt-1 text-sm font-medium text-soft group-hover:text-text">No team yet</div>
       <div class="mt-0.5 inline-flex items-center gap-1 text-label text-accent">
         Create or join a team
-        <ArrowRight size="0.6875rem" />
+        <ChevronRight size="0.6875rem" />
       </div>
     </a>
   {/if}

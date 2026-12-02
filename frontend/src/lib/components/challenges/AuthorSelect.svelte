@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { scale } from "svelte/transition";
   import { Check, ChevronDown } from "lucide-svelte";
 
   let {
@@ -48,13 +49,13 @@
   }
 
   function closeOnOutsideClick(event: MouseEvent) {
-    if (open && !box?.contains(event.target as Node)) open = false;
+    if (open && box && !event.composedPath().includes(box)) open = false;
   }
 </script>
 
 <svelte:window onclick={closeOnOutsideClick} />
 
-<div id="filter-author-label" class="mb-2 text-label text-text/40">Author</div>
+<div id="filter-author-label" class="mb-2 text-label text-dim">Author</div>
 <div bind:this={box} class="relative">
   <button
     onclick={toggleMenu}
@@ -63,14 +64,14 @@
     aria-expanded={open}
     aria-labelledby="filter-author-label"
     class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-2.5 rounded-md bg-background border
-      text-xs text-left cursor-pointer transition-colors duration-100
+      text-xs text-left transition-colors
       {open ? 'border-accent/60' : 'border-text/10 hover:border-text/20'}
-      {selected ? 'text-text' : 'text-text/55'}"
+      {selected ? 'text-text' : 'text-subtle'}"
   >
     <span class="truncate">{selected ?? "Any author"}</span>
     <ChevronDown
       size="0.75rem"
-      class="shrink-0 text-text/35 transition-transform duration-150 {open ? 'rotate-180' : ''}"
+      class="shrink-0 text-dim transition-transform duration-150 {open ? 'rotate-180' : ''}"
     />
   </button>
   {#if open}
@@ -89,10 +90,12 @@
           onkeydown={() => {}}
           onpointermove={() => (highlighted = i)}
           class="flex items-center justify-between gap-2 px-2 py-1.5 rounded text-xs cursor-pointer
-            {i === highlighted ? 'bg-accent/15 text-text' : 'text-text/60'}"
+            {i === highlighted ? 'bg-accent/15 text-text' : 'text-soft'}"
         >
           <span class="truncate">{author ?? "Any author"}</span>
-          {#if chosen}<Check size="0.75rem" class="shrink-0 text-accent" />{/if}
+          {#if chosen}<span class="inline-flex shrink-0 text-accent" in:scale={{ start: 0.5, duration: 150 }}>
+              <Check size="0.75rem" />
+            </span>{/if}
         </li>
       {/each}
     </ul>

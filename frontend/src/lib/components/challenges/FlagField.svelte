@@ -17,6 +17,7 @@
 
 <script lang="ts">
   import { confetti } from "#library/confetti.js";
+  import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { CornerDownLeft, Check, Flag } from "lucide-svelte";
 
   let {
@@ -34,6 +35,7 @@
   let value = $state("");
   let result = $state<FlagResult | null>(null);
   let button: HTMLButtonElement;
+  let submitting = false;
 
   let flag = $derived(value.trim());
   let iconSize = $derived(large ? "0.875rem" : "0.8125rem");
@@ -46,10 +48,12 @@
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
-    if (!flag) return;
+    if (!flag || submitting) return;
     result = null;
     const origin = button.getBoundingClientRect();
+    submitting = true;
     result = await onsubmit(flag);
+    submitting = false;
     if (result.ok) {
       value = "";
       confetti(origin);
@@ -61,10 +65,10 @@
   <form
     onsubmit={submit}
     data-form-type="other"
-    class="flex items-center gap-2 m-0 rounded-md bg-background border border-text/10 transition-colors duration-100
+    class="flex items-center gap-2 rounded-md bg-background border border-text/10 transition-colors
       focus-within:border-accent/60 {large ? 'h-[2.5rem] pl-3.5 pr-1.5' : 'h-[2.125rem] pl-3 pr-1'}"
   >
-    <Flag size={iconSize} class="shrink-0 text-text/30" />
+    <Flag size={iconSize} class="shrink-0 text-dim" />
     <input
       type="text"
       {placeholder}
@@ -73,7 +77,7 @@
       data-lpignore="true"
       bind:value
       oninput={() => (result = null)}
-      class="flex-1 min-w-0 bg-transparent border-none outline-none p-0 font-mono text-muted-text
+      class="flex-1 min-w-0 outline-none font-mono text-muted-text
         {large ? 'text-body' : 'text-xs'}"
     />
     <button
@@ -82,20 +86,16 @@
       aria-label="Submit flag"
       disabled={!flag}
       class={[
-        "flex items-center justify-center shrink-0 rounded border-none cursor-pointer transition-colors",
+        "flex items-center justify-center shrink-0 rounded transition-colors",
         "duration-150 disabled:cursor-default",
         result?.ok && "bg-correct-dark text-white",
         result && !result.ok && "bg-wrong-dark text-white",
         !result && flag && "bg-accent text-white hover:bg-accent-dark",
-        !result && !flag && "bg-text/6 text-text/30",
+        !result && !flag && "bg-text/6 text-dim",
         large ? "w-[1.875rem] h-[1.875rem]" : "w-[1.625rem] h-[1.625rem]",
       ]}
     >
-      {#if result?.ok}
-        <Check size={iconSize} />
-      {:else}
-        <CornerDownLeft size={iconSize} />
-      {/if}
+      <SwapIcon icon={result?.ok ? Check : CornerDownLeft} size={iconSize} />
     </button>
   </form>
   {#if result?.message}

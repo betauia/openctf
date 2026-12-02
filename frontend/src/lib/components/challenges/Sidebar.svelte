@@ -36,25 +36,25 @@
       onclick={() => onselect(cat)}
       style:--item-color={color}
       class={[
-        "group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none border-none",
-        "bg-transparent text-text/45 cursor-pointer text-left md:w-full transition-colors duration-100 hover:bg-text/3",
+        "group flex flex-col shrink-0 py-1.5 md:py-2.5 px-2 md:px-3 rounded-md md:rounded-none",
+        "text-subtle text-left md:w-full transition-colors hover:bg-text/3",
         activeCat === cat && "active",
       ]}
     >
       <span class="flex items-center gap-2 md:gap-2.5 md:mb-2 whitespace-nowrap">
         <span
           class="w-7.5 h-7.5 bg-elevated rounded-md flex items-center justify-center shrink-0
-            text-text/40 transition-colors duration-100
+            text-dim transition-colors
             group-[.active]:bg-[color-mix(in_srgb,var(--item-color)_18%,var(--elevated-color))]
             group-[.active]:text-[var(--item-color)]"
         >
           {#if Icon}<Icon size="0.8125rem" />{/if}
         </span>
         <span
-          class="text-body tracking-[0.03em] text-text/55 transition-colors duration-100
-            group-hover:text-text/80 group-[.active]:text-text/90"
+          class="text-body tracking-[0.03em] text-subtle transition-colors
+            group-hover:text-strong group-[.active]:text-strong"
         >
-          {label} <em class="not-italic text-2xs text-text/20 ml-1">{total}</em>
+          {label} <em class="not-italic text-2xs text-faint ml-1">{total}</em>
         </span>
       </span>
       <span class="hidden md:block h-0.5 bg-elevated ml-10 overflow-hidden">
