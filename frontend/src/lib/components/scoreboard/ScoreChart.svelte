@@ -16,12 +16,13 @@
     series,
     start,
     end,
-    fixedHeight,
+    fill = false,
     class: className = "mx-6 mt-4",
-  }: { series: Series[]; start: number | null; end: number; fixedHeight?: number; class?: string } = $props();
+  }: { series: Series[]; start: number | null; end: number; fill?: boolean; class?: string } = $props();
 
   let rem = $state(readRem());
   let containerWidth = $state(900);
+  let containerHeight = $state(0);
   let hovered = $state<string | null>(null);
   let mouseX = $state<number | null>(null);
 
@@ -31,7 +32,7 @@
   let yMax = $derived(Math.ceil(Math.max(0, ...points.map((p) => p[1])) * 1.1));
 
   let width = $derived(Math.max(280, containerWidth));
-  let height = $derived(fixedHeight ?? (width < 37.5 * rem ? 15 : 20) * rem);
+  let height = $derived(fill ? Math.max(containerHeight, 8 * rem) : (width < 37.5 * rem ? 15 : 20) * rem);
   let pad = $derived({
     top: 2 * rem,
     right: 1.5 * rem,
@@ -112,10 +113,14 @@
 
 <svelte:window onresize={() => (rem = readRem())} />
 
-<div class={["card p-6", className]}>
+<div class={["card p-6", fill && "h-full flex flex-col", className]}>
   <ChartLegend {series} bind:hovered />
 
-  <div class="w-full relative" bind:clientWidth={containerWidth}>
+  <div
+    class={["w-full relative", fill && "flex-1 min-h-0"]}
+    bind:clientWidth={containerWidth}
+    bind:clientHeight={containerHeight}
+  >
     <svg
       role="img"
       aria-label="Team scores over time"

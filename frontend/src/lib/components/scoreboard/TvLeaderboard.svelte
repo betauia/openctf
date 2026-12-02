@@ -9,7 +9,7 @@
   let leaderScore = $derived(Math.max(1, topTeams[0]?.score ?? 0));
 </script>
 
-<section class="card flex flex-col overflow-hidden">
+<section class="card h-full flex flex-col overflow-hidden">
   <div class="flex items-center justify-between px-6 pt-5 pb-3">
     <div class="text-lg font-medium text-strong">Leaderboard</div>
     <span class="text-body text-dim">
