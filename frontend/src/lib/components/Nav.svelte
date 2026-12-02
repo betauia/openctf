@@ -62,12 +62,15 @@
     <div class="flex items-center gap-3 pl-2 pr-3 sm:pr-5 shrink-0">
       {#if user}
         <div class="flex items-center h-8 border border-text/8 rounded-md bg-text/3">
-          <div class="flex items-center gap-2 pl-1 pr-1 sm:pr-3">
+          <a
+            href="/account"
+            title="Account"
+            class="flex items-center gap-2 h-full pl-1 pr-1 sm:pr-3 rounded-l-md text-muted-text transition-colors
+              hover:text-text hover:bg-text/4"
+          >
             <Avatar name={user.username} size="xs" />
-            <span class="hidden sm:inline text-xs text-muted-text">
-              {user.username}
-            </span>
-          </div>
+            <span class="hidden sm:inline text-xs">{user.username}</span>
+          </a>
           <button
             onclick={logout}
             title={logoutFailed ? "Logout failed, try again" : "Logout"}

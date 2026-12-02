@@ -75,6 +75,8 @@ Failed tests keep a screenshot and trace in `test-results/`.
 
 ## Admin
 
+Players change their password on `/account` (click your name in the nav).
+
 The home page (`/`) is built from the event settings: name, logo, countdown, a
 register or sign-in button, the top teams and a rules preview.
 

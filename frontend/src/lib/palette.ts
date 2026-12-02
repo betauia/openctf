@@ -40,6 +40,7 @@ export const PAGES: PaletteItem[] = [
   { label: "Scoreboard", href: "/scoreboard" },
   { label: "Projector view", href: "/scoreboard?tv" },
   { label: "Rules", href: "/rules" },
+  { label: "Account", href: "/account" },
 ];
 
 export const ADMIN_PAGES: PaletteItem[] = [

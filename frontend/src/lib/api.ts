@@ -84,6 +84,8 @@ export const register = (body: { username: string; email: string; password: stri
   post<{ id: string; username: string }>("/auth/register", body);
 export const logout = () => post<Ok>("/auth/logout");
 export const me = () => get<User>("/auth/me");
+export const changePassword = (current_password: string, new_password: string) =>
+  put<Ok>("/auth/password", { current_password, new_password });
 export const mySolves = () => get<string[]>("/auth/solves");
 
 export const listTeams = () => get<Team[]>("/teams?limit=100");
@@ -104,6 +106,7 @@ export const scoreboard = () => get<ScoreSeries[]>("/scoreboard");
 export const listPlayers = () => get<Player[]>("/scoreboard/players?limit=1000");
 
 export const settings = () => get<PublicSettings>("/settings");
+export const adminSettings = () => get<PublicSettings>("/admin/settings");
 export const updateSettings = (body: Partial<Omit<PublicSettings, "updated_at">>) =>
   put<PublicSettings>("/admin/settings", body);
 
