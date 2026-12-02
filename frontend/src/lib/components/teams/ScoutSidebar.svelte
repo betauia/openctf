@@ -25,20 +25,18 @@
 </script>
 
 <aside class="w-[21.25rem] shrink-0 flex flex-col bg-elevated border-r border-text/6">
-  <div class="px-5 pt-5 pb-3">
-    {#if myTeam}
-      <a
-        href="/teams"
-        class="inline-flex items-center gap-1.5 mb-3 text-label text-dim transition-colors hover:text-text"
-      >
-        <ChevronLeft size="0.75rem" />
-        My team
-      </a>
-    {/if}
-    <h1 class="m-0 text-lg font-bold text-text">Scout teams</h1>
-  </div>
+  <h1 class="sr-only">Scout teams</h1>
+  {#if myTeam}
+    <a
+      href="/teams"
+      class="self-start inline-flex items-center gap-1.5 px-5 pt-5 text-label text-dim transition-colors hover:text-text"
+    >
+      <ChevronLeft size="0.75rem" />
+      My team
+    </a>
+  {/if}
 
-  <div class="px-4 pb-3">
+  <div class="px-4 pt-4 pb-3">
     <SearchInput bind:value={search} placeholder="Search teams..." />
   </div>
 

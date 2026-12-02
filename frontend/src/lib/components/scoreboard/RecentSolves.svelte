@@ -13,7 +13,9 @@
     <div in:fly={{ y: -12, duration: 250 }} class="flex items-center gap-3 px-6 py-2.5 border-t border-text/5">
       <Avatar name={solve.username} size="md" />
       <div class="flex-1 min-w-0 flex items-center gap-2 text-body text-muted-text">
-        <span class="truncate font-medium text-text">{solve.username}</span>
+        <a href="/teams?member={solve.user_id}" class="truncate font-medium text-text hover:text-accent">
+          {solve.username}
+        </a>
         <span class="text-dim">solved</span>
         <CategoryBadge category={solve.category} />
         <span class="truncate">{solve.challenge}</span>

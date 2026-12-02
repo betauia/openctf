@@ -22,7 +22,12 @@
       {#each podium as { player, place } (player.id)}
         <div class="flex flex-col items-center gap-2 min-w-0">
           <Avatar name={player.username} size={place === 1 ? "xl" : "lg"} />
-          <span class="max-w-full truncate text-body font-medium text-strong">{player.username}</span>
+          <a
+            href="/teams?member={player.id}"
+            class="max-w-full truncate text-body font-medium text-strong hover:text-accent"
+          >
+            {player.username}
+          </a>
           <span class="text-body font-bold text-pts tabular-nums">{player.score}</span>
           <div
             class={[

@@ -12,22 +12,26 @@
 <div class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 w-[20rem] max-w-[calc(100vw-2rem)] pointer-events-none">
   {#each toasts as toast (toast.key)}
     {@const mine = toast.user_id === userId}
-    <a
-      href={challengesHref({ open: toast.challenge_id })}
+    <div
       transition:fly={{ x: 24, duration: 200 }}
       class={[
-        "pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-2.5 px-3",
+        "relative pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-2.5 px-3",
         mine ? "border-accent/50" : "border-text/10",
       ]}
     >
       <Avatar name={toast.username} size="md" />
       <div class="flex-1 min-w-0">
         <div class="text-xs text-muted-text truncate">
-          <span class="font-semibold text-text">
+          <a href="/teams?member={toast.user_id}" class="relative z-10 font-semibold text-text hover:text-accent">
             {mine ? "You" : toast.username}
-          </span>
+          </a>
           solved
-          <span class="cat-{toast.category} px-1">{toast.challenge}</span>
+          <a
+            href={challengesHref({ open: toast.challenge_id })}
+            class="cat-{toast.category} px-1 after:absolute after:inset-0"
+          >
+            {toast.challenge}
+          </a>
         </div>
         {#if toast.team}
           <div class="text-label text-dim truncate">{toast.team}</div>
@@ -36,6 +40,6 @@
       <span class="text-xs font-bold text-pts tabular-nums shrink-0">
         +{toast.points}
       </span>
-    </a>
+    </div>
   {/each}
 </div>

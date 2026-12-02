@@ -24,6 +24,17 @@
 
 <svelte:head><title>Scoreboard | OpenCTF</title></svelte:head>
 
+{#snippet controls()}
+  <div class="flex items-center gap-2 shrink-0">
+    <a href="/scoreboard?tv" title="Projector view" aria-label="Projector view" class="icon-btn">
+      <Monitor size="1rem" />
+    </a>
+    {#if ended}
+      <FinalPill />
+    {/if}
+  </div>
+{/snippet}
+
 {#if tv}
   <ProjectorView
     settings={data.settings}
@@ -36,26 +47,19 @@
   />
 {:else}
   <div class="min-h-page mt-nav bg-raised">
-    <div class="w-full max-w-[75rem] mx-auto">
-      <header class="flex items-center justify-between gap-4 px-6 pt-6">
-        <div class="flex items-center gap-2.5">
-          <h1 class="text-xl font-bold text-text">Scoreboard</h1>
-          {#if ended}
-            <FinalPill />
-          {/if}
-        </div>
-        <a href="/scoreboard?tv" class="btn-secondary h-8 px-3 text-xs">
-          <Monitor size="0.8125rem" />
-          Projector view
-        </a>
-      </header>
+    <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+      <h1 class="sr-only">Scoreboard</h1>
       {#if data.teams.length === 0}
         <div class="flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>
       {:else}
         {#if data.series.length > 0}
-          <ScoreChart series={data.series} start={data.start} end={data.end} />
+          <ScoreChart series={data.series} start={data.start} end={data.end} class="">
+            {@render controls()}
+          </ScoreChart>
+        {:else}
+          {@render controls()}
         {/if}
-        <div class="px-6 pt-4 pb-6 grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-4">
           <LeaderboardTab teams={data.teams} myTeam={data.myTeam} rows={10} />
           <div class="relative min-h-80">
             <PlayerLeaderboard players={data.players} meId={data.user.id} />

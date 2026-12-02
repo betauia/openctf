@@ -11,6 +11,7 @@
   import ChartLegend from "#components/scoreboard/ChartLegend.svelte";
   import ChartTooltip from "#components/scoreboard/ChartTooltip.svelte";
   import { pad2 } from "#library/utils.js";
+  import type { Snippet } from "svelte";
 
   let {
     series,
@@ -18,7 +19,17 @@
     end,
     fill = false,
     class: className = "mx-6 mt-4",
-  }: { series: Series[]; start: number | null; end: number; fill?: boolean; class?: string } = $props();
+    children,
+  }: {
+    series: Series[];
+    start: number | null;
+    end: number;
+    fill?: boolean;
+    class?: string;
+    children?: Snippet;
+  } = $props();
+
+  const TICK_STEPS = [1, 5, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 10080];
 
   let rem = $state(readRem());
   let containerWidth = $state(900);
@@ -53,8 +64,12 @@
 
   let xTicks = $derived.by(() => {
     if (xMax === xMin) return [xMin];
-    const count = Math.max(2, Math.min(8, Math.floor(plotWidth / (7.5 * rem))));
-    return Array.from({ length: count + 1 }, (_, i) => xMin + ((xMax - xMin) * i) / count);
+    const fit = Math.max(2, Math.floor(plotWidth / (5 * rem)));
+    const step = (TICK_STEPS.find((minutes) => (xMax - xMin) / (minutes * 60_000) <= fit) ?? 10080) * 60_000;
+    const offset = new Date(xMin).getTimezoneOffset() * 60_000;
+    const ticks = [];
+    for (let tick = Math.ceil((xMin - offset) / step) * step + offset; tick <= xMax; tick += step) ticks.push(tick);
+    return ticks;
   });
 
   let tooltip = $derived.by(() => {
@@ -88,16 +103,15 @@
     return `M${scaleX(xMin)},${bottom}${steps}H${scaleX(xMax)}`;
   }
 
-  function formatTime(time: number) {
+  function isMidnight(time: number) {
     const date = new Date(time);
-    const clock = [date.getHours(), date.getMinutes(), ...(xMax - xMin < 600_000 ? [date.getSeconds()] : [])];
-    return `${date.getMonth() + 1}/${date.getDate()} ${clock.map(pad2).join(":")}`;
+    return date.getHours() === 0 && date.getMinutes() === 0;
   }
 
-  function tickAnchor(index: number) {
-    if (index === 0) return "start";
-    if (index === xTicks.length - 1) return "end";
-    return "middle";
+  function formatTick(time: number) {
+    const date = new Date(time);
+    if (isMidnight(time)) return date.toLocaleDateString([], { day: "numeric", month: "short" });
+    return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
   }
 
   function dim(id: string) {
@@ -114,7 +128,12 @@
 <svelte:window onresize={() => (rem = readRem())} />
 
 <div class={["card p-6", fill && "h-full flex flex-col", className]}>
-  <ChartLegend {series} bind:hovered />
+  <div class="flex items-start gap-4">
+    {@render children?.()}
+    <div class="flex-1 min-w-0">
+      <ChartLegend {series} bind:hovered />
+    </div>
+  </div>
 
   <div
     class={["w-full relative", fill && "flex-1 min-h-0"]}
@@ -138,9 +157,14 @@
         </text>
       {/each}
 
-      {#each xTicks as tick, index}
-        <text x={scaleX(tick)} y={height - 0.5 * rem} text-anchor={tickAnchor(index)} class="fill-dim text-2xs">
-          {formatTime(tick)}
+      {#each xTicks as tick}
+        <text
+          x={scaleX(tick)}
+          y={height - 0.5 * rem}
+          text-anchor="middle"
+          class={["text-2xs", isMidnight(tick) ? "fill-soft font-bold" : "fill-dim"]}
+        >
+          {formatTick(tick)}
         </text>
       {/each}
 
