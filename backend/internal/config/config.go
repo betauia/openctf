@@ -15,6 +15,8 @@ type Config struct {
 	AdminPassword string // default password for the admin user
 	FilesDir      string // directory challenge files are stored in
 	PolicyFile    string // PBAC policy JSON, relative to the working directory
+	PlayerName    string
+	PlayerPass    string
 }
 
 // Load reads the configuration from the environment, applying defaults for optional
@@ -28,6 +30,8 @@ func Load() (Config, error) {
 		AdminPassword: os.Getenv("ADMIN_PASSWORD"),
 		PolicyFile:    env("POLICY_FILE", "internal/policies/default.json"),
 		FilesDir:      env("FILES_DIR", "./data/files"),
+		PlayerName:    os.Getenv("OCTF_USER"),
+		PlayerPass:    os.Getenv("OCTF_PASS"),
 	}
 	if cfg.DatabaseURL == "" {
 		return cfg, errors.New("DATABASE_URL must be set")
