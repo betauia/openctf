@@ -55,6 +55,60 @@ func (q *Queries) ListChallengeSolves(ctx context.Context, challengeID uuid.UUID
 	return items, nil
 }
 
+const listRecentSolves = `-- name: ListRecentSolves :many
+SELECT s.challenge_id, c.title AS challenge, c.category, c.points, s.user_id, u.username, t.id AS team_id, t.name AS team, s.solved_at
+FROM solves s
+JOIN users u ON u.id = s.user_id AND NOT u.banned
+JOIN challenges c ON c.id = s.challenge_id AND c.is_visible
+LEFT JOIN teams t ON t.id = s.team_id
+WHERE t.id IS NULL OR NOT t.hidden
+ORDER BY s.solved_at DESC
+LIMIT $1
+`
+
+type ListRecentSolvesRow struct {
+	ChallengeID uuid.UUID
+	Challenge   string
+	Category    string
+	Points      int32
+	UserID      uuid.UUID
+	Username    string
+	TeamID      *uuid.UUID
+	Team        *string
+	SolvedAt    time.Time
+}
+
+// The latest solves of visible challenges, newest first. Banned users and members of hidden teams are left out.
+func (q *Queries) ListRecentSolves(ctx context.Context, lim int32) ([]ListRecentSolvesRow, error) {
+	rows, err := q.db.Query(ctx, listRecentSolves, lim)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRecentSolvesRow
+	for rows.Next() {
+		var i ListRecentSolvesRow
+		if err := rows.Scan(
+			&i.ChallengeID,
+			&i.Challenge,
+			&i.Category,
+			&i.Points,
+			&i.UserID,
+			&i.Username,
+			&i.TeamID,
+			&i.Team,
+			&i.SolvedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listSolvedChallengeIDs = `-- name: ListSolvedChallengeIDs :many
 SELECT DISTINCT s.challenge_id FROM solves s
 JOIN users u ON u.id = $1
