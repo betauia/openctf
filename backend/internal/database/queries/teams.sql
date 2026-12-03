@@ -8,11 +8,17 @@ WHERE t.id = @id AND (@include_hidden::bool OR NOT t.hidden);
 
 -- name: ListTeams :many
 -- A page of teams sorted by score, then name. Hidden teams are left out unless include_hidden is set.
+-- name_query is a case-insensitive name substring; status is one of visible, hidden, banned. Both may be NULL.
 SELECT t.id, t.name, t.captain_id, t.invite_code, t.banned, t.hidden,
        (SELECT COUNT(*) FROM users u WHERE u.team_id = t.id)::int AS member_count,
        (SELECT COALESCE(SUM(c.points), 0) FROM solves s JOIN challenges c ON c.id = s.challenge_id WHERE s.team_id = t.id)::int AS score
 FROM teams t
-WHERE @include_hidden::bool OR NOT t.hidden
+WHERE (@include_hidden::bool OR NOT t.hidden)
+  AND (sqlc.narg('name_query')::text IS NULL OR strpos(lower(t.name), lower(sqlc.narg('name_query'))) > 0)
+  AND (sqlc.narg('status')::text IS NULL
+       OR (sqlc.narg('status') = 'visible' AND NOT t.hidden AND NOT t.banned)
+       OR (sqlc.narg('status') = 'hidden' AND t.hidden)
+       OR (sqlc.narg('status') = 'banned' AND t.banned))
 ORDER BY score DESC, t.name ASC
 LIMIT @lim OFFSET @off;
 
@@ -120,3 +126,21 @@ LIMIT $1;
 -- name: GetVisibleTeamName :one
 -- A team's ID and name, unless the team is hidden.
 SELECT id, name FROM teams WHERE id = $1 AND NOT hidden;
+
+-- name: TeamPointsGap :one
+-- The team's score minus the score of the visible team directly above it, or directly below it
+-- when it is first. Teams are ranked as in ListTeams. No row when the team is hidden or alone.
+WITH ranked AS (
+    SELECT s.id, s.score, ROW_NUMBER() OVER (ORDER BY s.score DESC, s.name ASC) AS rn
+    FROM (
+        SELECT t.id, t.name,
+               (SELECT COALESCE(SUM(c.points), 0) FROM solves sv JOIN challenges c ON c.id = sv.challenge_id
+                WHERE sv.team_id = t.id)::int AS score
+        FROM teams t
+        WHERE NOT t.hidden
+    ) s
+), me AS (
+    SELECT rn, score FROM ranked WHERE id = @team_id::uuid
+)
+SELECT (me.score - o.score)::int AS gap
+FROM me JOIN ranked o ON o.rn = CASE WHEN me.rn = 1 THEN 2 ELSE me.rn - 1 END;

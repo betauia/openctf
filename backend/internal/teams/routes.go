@@ -56,7 +56,7 @@ func (h *Handler) getTeams(w http.ResponseWriter, r *http.Request, u *auth.User)
 		return
 	}
 
-	teams, err := listTeams(r.Context(), h.pool, limit, offset, false)
+	teams, err := listTeams(r.Context(), h.pool, limit, offset, false, teamFilter{})
 	if err != nil {
 		httpx.InternalError(w, r, err)
 		return
@@ -254,7 +254,7 @@ func (h *Handler) compare(w http.ResponseWriter, r *http.Request, u auth.User) {
 }
 
 func (h *Handler) scoreboard(w http.ResponseWriter, r *http.Request, u auth.User) {
-	teams, err := listTeams(r.Context(), h.pool, 10, 0, false)
+	teams, err := listTeams(r.Context(), h.pool, 10, 0, false, teamFilter{})
 	if err != nil {
 		httpx.InternalError(w, r, err)
 		return
@@ -353,10 +353,24 @@ func (h *Handler) mine(w http.ResponseWriter, r *http.Request, u auth.User) {
 		httpx.InternalError(w, r, err)
 		return
 	}
+	env, err := h.a.Env(ctx)
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	gap, err := teamPointsGap(ctx, h.pool, t.ID)
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	maxSize, _ := env["max_team_size"].(int)
 	httpx.JSON(w, http.StatusOK, struct {
 		team
-		Members []member `json:"members"`
-	}{t, members})
+		Members   []member `json:"members"`
+		IsCaptain bool     `json:"is_captain"`
+		OpenSlots *int     `json:"open_slots"`
+		PointsGap *int     `json:"points_gap"`
+	}{t, members, t.CaptainID != nil && *t.CaptainID == u.ID, openSlots(maxSize, t.MemberCount), gap})
 }
 
 func (h *Handler) join(w http.ResponseWriter, r *http.Request, u auth.User) {
@@ -637,7 +651,7 @@ func (h *Handler) adminGetTeams(w http.ResponseWriter, r *http.Request, u *auth.
 	if !ok {
 		return
 	}
-	teams, err := listTeams(r.Context(), h.pool, limit, offset, true)
+	teams, err := listTeams(r.Context(), h.pool, limit, offset, true, parseTeamFilter(r.URL.Query()))
 	if err != nil {
 		httpx.InternalError(w, r, err)
 		return

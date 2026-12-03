@@ -2,6 +2,7 @@ package teams
 
 import (
 	"context"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -133,10 +134,36 @@ func getProfile(ctx context.Context, q database.Querier, userID uuid.UUID) (prof
 	return p, nil
 }
 
+// teamFilter narrows listTeams. Empty fields match everything.
+type teamFilter struct {
+	Name   string
+	Status string
+}
+
+// parseTeamFilter reads the q and status query parameters. "all" and empty values mean no filter.
+func parseTeamFilter(v url.Values) teamFilter {
+	f := teamFilter{Name: strings.TrimSpace(v.Get("q")), Status: v.Get("status")}
+	if f.Status == "all" {
+		f.Status = ""
+	}
+	return f
+}
+
+func (f teamFilter) nullable() (name, status *string) {
+	if f.Name != "" {
+		name = &f.Name
+	}
+	if f.Status != "" {
+		status = &f.Status
+	}
+	return name, status
+}
+
 // listTeams returns a page of teams sorted by score, then name. Hidden teams are left out unless includeHidden is set.
-func listTeams(ctx context.Context, q database.Querier, limit, offset int, includeHidden bool) ([]team, error) {
+func listTeams(ctx context.Context, q database.Querier, limit, offset int, includeHidden bool, f teamFilter) ([]team, error) {
+	name, status := f.nullable()
 	rows, err := dbgen.New(q).ListTeams(ctx, dbgen.ListTeamsParams{
-		IncludeHidden: includeHidden, Lim: int32(limit), Off: int32(offset),
+		IncludeHidden: includeHidden, Lim: int32(limit), Off: int32(offset), NameQuery: name, Status: status,
 	})
 	if err != nil {
 		return nil, err
@@ -354,4 +381,26 @@ func listPlayers(ctx context.Context, q database.Querier, limit int) ([]player, 
 		out[i] = player{ID: r.ID, Username: r.Username, Score: int(r.Score)}
 	}
 	return out, nil
+}
+
+// teamPointsGap is the team's score minus its ranked neighbour's, or nil when it has none.
+func teamPointsGap(ctx context.Context, q database.Querier, teamID uuid.UUID) (*int, error) {
+	gap, err := dbgen.New(q).TeamPointsGap(ctx, teamID)
+	if database.IsNotFound(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	g := int(gap)
+	return &g, nil
+}
+
+// openSlots is how many more members a team can take, or nil when team size is unlimited.
+func openSlots(maxTeamSize, memberCount int) *int {
+	if maxTeamSize <= 0 {
+		return nil
+	}
+	n := max(0, maxTeamSize-memberCount)
+	return &n
 }
