@@ -7,9 +7,10 @@ export const load: PageLoad = async (event) => {
   const { user, settings } = await requireUser(event);
 
   const rowsQuery = challengeQuery(readFilter(event.url.searchParams));
+  const all = required(api.listChallenges());
   const [challenges, rows, solvedIds, myTeam] = await Promise.all([
-    required(api.listChallenges()),
-    required(api.listChallenges(rowsQuery)),
+    all,
+    rowsQuery ? required(api.listChallenges(rowsQuery)) : all,
     required(api.mySolves()),
     optional(api.myTeam()),
   ]);
