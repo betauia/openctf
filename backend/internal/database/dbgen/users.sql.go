@@ -200,6 +200,27 @@ func (q *Queries) UserExists(ctx context.Context, arg UserExistsParams) (bool, e
 	return exists, err
 }
 
+const userPointsGap = `-- name: UserPointsGap :one
+WITH ranked AS (
+    SELECT u.id, u.score, ROW_NUMBER() OVER (ORDER BY u.score DESC, u.username) AS rn
+    FROM users u
+    WHERE NOT u.banned AND NOT COALESCE((SELECT t.hidden FROM teams t WHERE t.id = u.team_id), false)
+), me AS (
+    SELECT rn, score FROM ranked WHERE id = $1::uuid
+)
+SELECT (me.score - o.score)::int AS gap
+FROM me JOIN ranked o ON o.rn = CASE WHEN me.rn = 1 THEN 2 ELSE me.rn - 1 END
+`
+
+// The player's score minus the score of the player directly above them, or directly below when
+// first. Players are ranked as in ListPlayers. No row when the player is unranked or alone.
+func (q *Queries) UserPointsGap(ctx context.Context, userID uuid.UUID) (int32, error) {
+	row := q.db.QueryRow(ctx, userPointsGap, userID)
+	var gap int32
+	err := row.Scan(&gap)
+	return gap, err
+}
+
 const userRank = `-- name: UserRank :one
 SELECT (COUNT(*) + 1)::int AS rank FROM users WHERE score > $1
 `

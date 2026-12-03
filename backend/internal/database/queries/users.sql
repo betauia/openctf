@@ -40,3 +40,16 @@ FROM teams WHERE id = @team_id;
 
 -- name: AddUserScore :exec
 UPDATE users SET score = score + @points WHERE id = @id;
+
+-- name: UserPointsGap :one
+-- The player's score minus the score of the player directly above them, or directly below when
+-- first. Players are ranked as in ListPlayers. No row when the player is unranked or alone.
+WITH ranked AS (
+    SELECT u.id, u.score, ROW_NUMBER() OVER (ORDER BY u.score DESC, u.username) AS rn
+    FROM users u
+    WHERE NOT u.banned AND NOT COALESCE((SELECT t.hidden FROM teams t WHERE t.id = u.team_id), false)
+), me AS (
+    SELECT rn, score FROM ranked WHERE id = @user_id::uuid
+)
+SELECT (me.score - o.score)::int AS gap
+FROM me JOIN ranked o ON o.rn = CASE WHEN me.rn = 1 THEN 2 ELSE me.rn - 1 END;

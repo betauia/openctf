@@ -290,13 +290,19 @@ func (a *Auth) me(w http.ResponseWriter, r *http.Request, u *User) {
 		httpx.InternalError(w, r, err)
 		return
 	}
+	gap, err := userPointsGap(r.Context(), a.pool, u.ID)
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
 	httpx.JSON(w, http.StatusOK, struct {
-		ID       uuid.UUID `json:"id"`
-		Username string    `json:"username"`
-		Score    int32     `json:"score"`
-		Role     string    `json:"role"`
-		Rank     int32     `json:"rank"`
-	}{u.ID, u.Username, u.Score, u.Role, rank})
+		ID        uuid.UUID `json:"id"`
+		Username  string    `json:"username"`
+		Score     int32     `json:"score"`
+		Role      string    `json:"role"`
+		Rank      int32     `json:"rank"`
+		PointsGap *int32    `json:"points_gap"`
+	}{u.ID, u.Username, u.Score, u.Role, rank, gap})
 }
 
 // changePassword replaces the user's password after checking the current one. Every other

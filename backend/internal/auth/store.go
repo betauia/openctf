@@ -74,3 +74,15 @@ func updatePasswordHash(ctx context.Context, q database.Querier, userID uuid.UUI
 func revokeUserRefreshTokens(ctx context.Context, q database.Querier, userID uuid.UUID) error {
 	return dbgen.New(q).RevokeUserRefreshTokens(ctx, userID)
 }
+
+// userPointsGap is the player's score minus their ranked neighbour's, or nil when they have none.
+func userPointsGap(ctx context.Context, q database.Querier, userID uuid.UUID) (*int32, error) {
+	gap, err := dbgen.New(q).UserPointsGap(ctx, userID)
+	if database.IsNotFound(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &gap, nil
+}
