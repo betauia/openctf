@@ -81,7 +81,7 @@ export const logout = () => post<Ok>("/auth/logout");
 export const me = () => get<User>("/auth/me");
 export const changePassword = (current_password: string, new_password: string) =>
   put<Ok>("/auth/password", { current_password, new_password });
-export const stats = () => get<Stats>("/stats");
+export const stats = () => get<Stats>("/challenges/stats");
 export const mySolves = () => get<string[]>("/auth/solves");
 
 export const listTeams = () => get<Team[]>("/teams?limit=100");
