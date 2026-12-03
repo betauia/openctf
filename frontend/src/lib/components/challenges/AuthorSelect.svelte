@@ -1,5 +1,6 @@
 <script lang="ts">
   import { scale } from "svelte/transition";
+  import { outsideClick } from "#library/ui/dismiss.js";
   import { Check, ChevronDown } from "lucide-svelte";
 
   let {
@@ -47,16 +48,10 @@
       pick(options[highlighted]);
     }
   }
-
-  function closeOnOutsideClick(event: MouseEvent) {
-    if (open && box && !event.composedPath().includes(box)) open = false;
-  }
 </script>
 
-<svelte:window onclick={closeOnOutsideClick} />
-
 <div id="filter-author-label" class="mb-2 text-label text-dim">Author</div>
-<div bind:this={box} class="relative">
+<div bind:this={box} use:outsideClick={() => (open = false)} class="relative">
   <button
     onclick={toggleMenu}
     onkeydown={handleKey}

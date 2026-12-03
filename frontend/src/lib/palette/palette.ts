@@ -1,8 +1,9 @@
 import * as api from "#library/api/api.js";
-import { challengesHref, matchesFilter } from "#library/challenges/filters.js";
+import { challengeQuery, challengesHref } from "#library/challenges/filters.js";
 import { describeFilter, fuzzyMatch, parseFilter } from "#library/challenges/search.js";
 import type { Match } from "#library/challenges/search.js";
 import type { Challenge, Team } from "#library/types.js";
+import { SvelteMap } from "svelte/reactivity";
 import { formatLabel } from "#library/utils.js";
 
 export type PaletteItem = {
@@ -74,7 +75,7 @@ export function paletteSources({ menu, query, challenges, teams, solvedIds, isAd
   if (menu?.prompt) return [{ name: menu.title, items: promptItems(menu.prompt, query), always: true }];
   if (menu) return [{ name: menu.title, items: menu.items }];
   return [
-    { name: "Filter", items: filterSuggestion(query, challenges, solvedIds), always: true },
+    { name: "Filter", items: filterSuggestion(query, challenges), always: true },
     { name: "Pages", items: PAGES },
     { name: "Challenges", items: challenges.map((c) => challengeItem(c, solvedIds.has(c.id))) },
     { name: "Teams", items: teams.map((team) => teamItem(team, isAdmin)) },
@@ -82,12 +83,31 @@ export function paletteSources({ menu, query, challenges, teams, solvedIds, isAd
   ];
 }
 
-function filterSuggestion(query: string, challenges: Challenge[], solvedIds: Set<string>): PaletteItem[] {
+const counts = new SvelteMap<string, number>();
+const requested = new Set<string>();
+let countTimer: ReturnType<typeof setTimeout>;
+
+function countFor(query: string) {
+  const known = counts.get(query);
+  if (known === undefined && !requested.has(query)) {
+    clearTimeout(countTimer);
+    countTimer = setTimeout(() => {
+      requested.add(query);
+      api
+        .listChallenges(query)
+        .then((list) => counts.set(query, list.length))
+        .catch(() => requested.delete(query));
+    }, 200);
+  }
+  return known;
+}
+
+function filterSuggestion(query: string, challenges: Challenge[]): PaletteItem[] {
   const categories = [...new Set(challenges.map((c) => c.category))];
   const authors = [...new Set(challenges.flatMap((c) => (c.author ? [c.author] : [])))];
   const filter = parseFilter(query, categories, authors);
   if (!filter) return [];
-  const count = challenges.filter((c) => matchesFilter(c, filter, solvedIds.has(c.id))).length;
+  const count = countFor(challengeQuery(filter));
   return [{ label: `Show ${describeFilter(filter)}`, href: challengesHref(filter), count }];
 }
 

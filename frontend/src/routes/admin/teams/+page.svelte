@@ -14,20 +14,49 @@
   let { data }: PageProps = $props();
 
   const FILTERS = [
-    { label: "All", value: () => true },
-    { label: "Visible", value: (team: AdminTeam) => !team.hidden && !team.banned },
-    { label: "Hidden", value: (team: AdminTeam) => team.hidden },
-    { label: "Banned", value: (team: AdminTeam) => team.banned },
+    { label: "All", value: "all" },
+    { label: "Visible", value: "visible" },
+    { label: "Hidden", value: "hidden" },
+    { label: "Banned", value: "banned" },
   ];
 
   let query = $state("");
-  let matches = $state(FILTERS[0].value);
+  let status = $state("all");
   let busyIds = new SvelteSet<string>();
   let error = $state("");
 
-  let shownTeams = $derived(
-    data.teams.filter((team) => matches(team) && team.name.toLowerCase().includes(query.trim().toLowerCase())),
-  );
+  let rows = $state<AdminTeam[] | null>(null);
+  let shownTeams = $derived(rows ?? data.teams);
+  let requestId = 0;
+  let lastSearch = "";
+
+  $effect(() => {
+    const search = query.trim();
+    const teams = data.teams;
+    const id = ++requestId;
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    if (status !== "all") params.set("status", status);
+    const qs = params.toString();
+    if (!qs) {
+      rows = null;
+      lastSearch = search;
+      return;
+    }
+    const delay = search !== lastSearch ? 250 : 0;
+    lastSearch = search;
+    const timer = setTimeout(async () => {
+      try {
+        const result = await api.adminTeams(`&${qs}`);
+        if (id !== requestId) return;
+        rows = result;
+        error = "";
+      } catch (e) {
+        if (id === requestId) error = errorMessage(e, "Could not load teams");
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  });
 
   async function act(team: AdminTeam, request: () => Promise<unknown>, fallback: string) {
     if (busyIds.has(team.id)) return;
@@ -48,7 +77,7 @@
 <AdminPage title="Teams">
   <div class="flex flex-wrap items-center gap-3">
     <SearchInput bind:value={query} placeholder="Search teams" class="flex-1 min-w-56" />
-    <SegmentedControl options={FILTERS} value={matches} onchange={(value) => (matches = value)} />
+    <SegmentedControl options={FILTERS} value={status} onchange={(value) => (status = value)} />
   </div>
 
   <section class="card overflow-hidden">

@@ -41,6 +41,7 @@
     teams={data.teams}
     players={data.players}
     series={data.series}
+    solves={data.solves}
     start={data.start}
     end={data.end}
     {ended}

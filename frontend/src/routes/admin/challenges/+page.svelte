@@ -7,9 +7,11 @@
   import EmptyState from "#components/ui/EmptyState.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
-  import { matchesFilter } from "#library/challenges/filters.js";
+  import * as api from "#library/api/api.js";
+  import { challengeQuery } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { AdminChallenge } from "#library/types.js";
+  import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -30,19 +32,38 @@
   let totalPoints = $derived(data.challenges.reduce((sum, c) => sum + c.points, 0));
   let totalSolves = $derived(data.challenges.reduce((sum, c) => sum + c.solves, 0));
   let solved = $derived(new Set(data.solvedIds));
-  let shown = $derived(data.challenges.filter(matches));
+  let rows = $state<AdminChallenge[] | null>(null);
+  let error = $state("");
+  let shown = $derived((rows ?? data.challenges).filter((c) => visibility === null || c.is_visible === visibility));
   let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
 
-  function matches(challenge: AdminChallenge) {
-    if (visibility !== null && challenge.is_visible !== visibility) return false;
-    if (!matchesFilter(challenge, filter, solved.has(challenge.id))) return false;
-    const needle = query.trim().toLowerCase();
-    return (
-      !needle ||
-      challenge.title.toLowerCase().includes(needle) ||
-      (challenge.author ?? "").toLowerCase().includes(needle)
-    );
-  }
+  let requestId = 0;
+  let lastSearch = "";
+
+  $effect(() => {
+    const search = query.trim();
+    const qs = challengeQuery({ ...filter, q: search });
+    const id = ++requestId;
+    if (!qs) {
+      rows = null;
+      error = "";
+      lastSearch = search;
+      return;
+    }
+    const delay = search !== lastSearch ? 250 : 0;
+    lastSearch = search;
+    const timer = setTimeout(async () => {
+      try {
+        const result = await api.adminChallenges(qs);
+        if (id !== requestId) return;
+        rows = result;
+        error = "";
+      } catch (e) {
+        if (id === requestId) error = errorMessage(e, "Could not load challenges");
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  });
 
   function showChallenge(id: string, tab: "overview" | "solves") {
     openTab = tab;
@@ -126,6 +147,10 @@
           </tbody>
         </table>
       </div>
+    {/if}
+
+    {#if error}
+      <div class="text-xs text-wrong">{error}</div>
     {/if}
   </section>
 </AdminPage>

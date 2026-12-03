@@ -147,7 +147,9 @@ export type SolveEvent = {
   points: number;
   user_id: string;
   username: string;
+  team_id: string | null;
   team: string | null;
+  solved_at: string;
 };
 
 export type Instance = {

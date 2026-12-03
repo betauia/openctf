@@ -2,6 +2,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
+  import { listRankClass } from "#library/ui/rank.js";
   import { Users } from "lucide-svelte";
 
   let { teams, myTeam, limit, rows }: { teams: Team[]; myTeam: Team | null; limit?: number; rows?: number } = $props();
@@ -23,14 +24,7 @@
         class="flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors
            hover:bg-text/3 {mine ? 'bg-accent/5' : ''}"
       >
-        <span
-          class={[
-            "w-7 text-center text-xs font-bold tabular-nums",
-            team.rank === 1 && "text-pts",
-            team.rank !== 1 && team.rank <= 3 && "text-soft",
-            team.rank > 3 && "text-faint",
-          ]}
-        >
+        <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(team.rank)]}>
           {team.rank}
         </span>
         <Avatar name={team.name} size="lg" />

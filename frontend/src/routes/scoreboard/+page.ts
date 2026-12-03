@@ -17,11 +17,12 @@ const SERIES_COLORS = [
 export const load: PageLoad = async (event) => {
   const { user, settings } = await requireUser(event);
 
-  const [teams, myTeam, scoreboard, players] = await Promise.all([
+  const [teams, myTeam, scoreboard, players, solves] = await Promise.all([
     required(api.listTeams()),
     optional(api.myTeam()),
     required(api.scoreboard()),
     tolerated(api.listPlayers(), []),
+    tolerated(api.recentSolves(), []),
   ]);
 
   const series = scoreboard.map((team, index) => ({
@@ -35,5 +36,5 @@ export const load: PageLoad = async (event) => {
   const now = Date.now();
   const end = settings?.ctf_end ? Math.min(now, Date.parse(settings.ctf_end)) : now;
 
-  return { user, teams, myTeam, players: players.value, series, start, end };
+  return { user, teams, myTeam, players: players.value, solves: solves.value, series, start, end };
 };

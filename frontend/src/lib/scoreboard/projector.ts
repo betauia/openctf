@@ -1,8 +1,7 @@
 import type { SolveEvent } from "#library/types.js";
 
-const RECENT_SOLVES = 12;
+export const RECENT_SOLVES = 12;
 const LAYOUT_KEY = "openctf-tv-layout";
-const SOLVES_KEY = "openctf-tv-solves";
 
 export const CARDS = {
   leaderboard: "Leaderboard",
@@ -61,16 +60,6 @@ export function isSolve(value: unknown): value is SolveEvent {
   );
 }
 
-export function latestUnique(solves: SolveEvent[]) {
-  return solves
-    .filter(
-      (solve, index) =>
-        solves.findIndex((other) => other.user_id === solve.user_id && other.challenge_id === solve.challenge_id) ===
-        index,
-    )
-    .slice(0, RECENT_SOLVES);
-}
-
 export function loadLayout(): Layout {
   const stored = loadStored(LAYOUT_KEY) as { cards?: Record<string, Rect> } | null;
   if (typeof stored?.cards !== "object" || stored.cards === null) return structuredClone(DEFAULT_LAYOUT);
@@ -83,17 +72,8 @@ export function loadLayout(): Layout {
   return layout;
 }
 
-export function loadSolves() {
-  const stored = loadStored(SOLVES_KEY);
-  return Array.isArray(stored) ? latestUnique(stored.filter(isSolve)) : [];
-}
-
 export function saveLayout(layout: Layout) {
   store(LAYOUT_KEY, { cards: layout });
-}
-
-export function saveSolves(solves: SolveEvent[]) {
-  store(SOLVES_KEY, solves);
 }
 
 function loadStored(key: string): unknown {

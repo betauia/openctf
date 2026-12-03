@@ -1,6 +1,7 @@
 <script lang="ts">
   import Avatar from "#components/ui/Avatar.svelte";
   import type { Player } from "#library/types.js";
+  import { podiumRankClass } from "#library/ui/rank.js";
 
   let { players }: { players: Player[] } = $props();
 
@@ -37,14 +38,7 @@
               place === 3 && "h-10",
             ]}
           >
-            <span
-              class={[
-                "text-2xl font-bold tabular-nums",
-                place === 1 && "text-pts",
-                place === 2 && "text-soft",
-                place === 3 && "text-warning",
-              ]}
-            >
+            <span class={["text-2xl font-bold tabular-nums", podiumRankClass(place)]}>
               {place}
             </span>
           </div>

@@ -6,6 +6,7 @@
   import * as api from "#library/api/api.js";
   import { groupResults, paletteSources } from "#library/palette/palette.js";
   import type { PaletteItem as Item, PaletteMenu } from "#library/palette/palette.js";
+  import { backdropClick } from "#library/ui/dismiss.js";
   import type { Challenge, Team } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { ChevronRight, Search } from "lucide-svelte";
@@ -119,17 +120,13 @@
       goBack(event);
     }
   }
-
-  function closeOnBackdrop(event: MouseEvent) {
-    if (event.target === dialog) dialog.close();
-  }
 </script>
 
 <svelte:window onkeydown={togglePalette} />
 
 <dialog
   bind:this={dialog}
-  onclick={closeOnBackdrop}
+  onclick={backdropClick(() => dialog.close())}
   oncancel={goBack}
   onclose={() => showLevel([])}
   class="mx-auto mt-[15vh] w-[38rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg bg-elevated border

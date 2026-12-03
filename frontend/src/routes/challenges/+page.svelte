@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import ChallengeModal from "#components/challenges/ChallengeModal.svelte";
@@ -7,9 +8,11 @@
   import FlagField, { submitFlag } from "#components/challenges/FlagField.svelte";
   import Sidebar from "#components/challenges/Sidebar.svelte";
   import StatCards from "#components/challenges/StatCards.svelte";
+  import * as api from "#library/api/api.js";
   import SearchInput from "#components/ui/SearchInput.svelte";
-  import { challengesHref, matchesFilter, readFilter } from "#library/challenges/filters.js";
+  import { challengeQuery, challengesHref, readFilter } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
+  import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -24,13 +27,39 @@
   let solvedCount = $derived(data.challenges.filter((c) => solved.has(c.id)).length);
   let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
 
-  let matching = $derived(
-    data.challenges
-      .map((c, i) => ({ ...c, n: i + 1 }))
-      .filter(
-        (c) => matchesFilter(c, filter, solved.has(c.id)) && c.title.toLowerCase().includes(search.toLowerCase()),
-      ),
-  );
+  let debouncedSearch = $state("");
+  let sort = $state({ key: "n", desc: false });
+  let list = $state.raw(untrack(() => data.rows));
+  let error = $state("");
+  let query = $derived(challengeQuery({ ...filter, q: debouncedSearch, sort: sort.key, desc: sort.desc }));
+  let numbers = $derived(new Map(data.challenges.map((c, i) => [c.id, i + 1])));
+  let matching = $derived(list.map((c) => ({ ...c, n: numbers.get(c.id) ?? 0 })));
+
+  $effect(() => {
+    const value = search;
+    const timer = setTimeout(() => (debouncedSearch = value), 250);
+    return () => clearTimeout(timer);
+  });
+
+  $effect(() => {
+    if (query === data.rowsQuery) {
+      list = data.rows;
+      error = "";
+      return;
+    }
+    let stale = false;
+    api
+      .listChallenges(query)
+      .then((rows) => {
+        if (stale) return;
+        list = rows;
+        error = "";
+      })
+      .catch((e) => {
+        if (!stale) error = errorMessage(e, "Failed to load challenges");
+      });
+    return () => (stale = true);
+  });
 
   function navigate(next: ChallengeFilter, open: string | null = openId, tab?: "solves") {
     goto(challengesHref({ ...next, open, tab }), { shallow: true, replace: true });
@@ -60,6 +89,8 @@
 
     <ChallengeTable
       rows={matching}
+      bind:sort
+      {error}
       {solved}
       onselect={(c) => navigate(filter, c.id)}
       onfilter={(next) => navigate(next, null)}

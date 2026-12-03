@@ -13,6 +13,7 @@ import type {
   PublicSettings,
   ScoreSeries,
   Solve,
+  SolveEvent,
   Stats,
   SubmitResult,
   Team,
@@ -105,7 +106,8 @@ export const settings = () => get<PublicSettings>("/settings");
 export const adminSettings = () => get<PublicSettings>("/admin/settings");
 export const updateSettings = (body: Partial<PublicSettings>) => put<PublicSettings>("/admin/settings", body);
 
-export const listChallenges = () => get<Challenge[]>("/challenges");
+export const listChallenges = (query = "") => get<Challenge[]>(`/challenges${query}`);
+export const recentSolves = () => get<SolveEvent[]>("/challenges/recent-solves");
 export const challengeSolves = (id: string) => get<Solve[]>(`/challenges/${id}/solves`);
 export const challengeFiles = (challengeId: string) => get<ChallengeFile[]>(`/challenges/${challengeId}/files`);
 export const submitFlag = (flag: string, challenge_id?: string) =>
@@ -119,11 +121,11 @@ export async function downloadFile(challengeId: string, file: ChallengeFile, adm
   URL.revokeObjectURL(url);
 }
 
-export const adminTeams = () => get<AdminTeam[]>("/admin/teams?limit=100");
+export const adminTeams = (query = "") => get<AdminTeam[]>(`/admin/teams?limit=100${query}`);
 export const updateAdminTeam = (id: string, body: { name?: string; banned?: boolean; hidden?: boolean }) =>
   patch<Ok>(`/admin/teams/${id}`, body);
 export const deleteAdminTeam = (id: string) => del<Ok>(`/admin/teams/${id}`);
-export const adminChallenges = () => get<AdminChallenge[]>("/admin/challenges");
+export const adminChallenges = (query = "") => get<AdminChallenge[]>(`/admin/challenges${query}`);
 export const adminChallengeFiles = (challengeId: string) =>
   get<ChallengeFile[]>(`/admin/challenges/${challengeId}/files`);
 

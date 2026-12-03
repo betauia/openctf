@@ -2,6 +2,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Player } from "#library/types.js";
+  import { listRankClass } from "#library/ui/rank.js";
 
   let { players, meId }: { players: Player[]; meId: string } = $props();
 </script>
@@ -25,14 +26,7 @@
           me && "bg-accent/5",
         ]}
       >
-        <span
-          class={[
-            "w-7 text-center text-xs font-bold tabular-nums",
-            player.rank === 1 && "text-pts",
-            player.rank !== 1 && player.rank <= 3 && "text-soft",
-            player.rank > 3 && "text-faint",
-          ]}
-        >
+        <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(player.rank)]}>
           {player.rank}
         </span>
         <Avatar name={player.username} size="lg" />

@@ -1,7 +1,6 @@
 <script lang="ts">
   import ChallengeRow from "#components/challenges/ChallengeRow.svelte";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
-  import { DIFFICULTIES } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from "lucide-svelte";
@@ -10,12 +9,16 @@
 
   let {
     rows,
+    sort = $bindable(),
+    error = "",
     solved,
     onselect,
     onfilter,
     onsolves,
   }: {
     rows: Row[];
+    sort: { key: string; desc: boolean };
+    error?: string;
     solved: Set<string>;
     onselect: (challenge: Challenge) => void;
     onfilter: (filter: ChallengeFilter) => void;
@@ -32,30 +35,12 @@
     { key: "difficulty", label: "Difficulty" },
   ] as const;
 
-  type SortKey = (typeof COLUMNS)[number]["key"];
-
   let collapsed = $state(loadCollapsed());
-  let sort = $state<{ key: SortKey; desc: boolean }>({ key: "n", desc: false });
 
-  let sorted = $derived(rows.toSorted(compareRows));
-  let unsolvedRows = $derived(sorted.filter((c) => !solved.has(c.id)));
-  let solvedRows = $derived(sorted.filter((c) => solved.has(c.id)));
+  let unsolvedRows = $derived(rows.filter((c) => !solved.has(c.id)));
+  let solvedRows = $derived(rows.filter((c) => solved.has(c.id)));
 
-  function sortValue(challenge: Row, key: SortKey) {
-    return key === "difficulty" ? DIFFICULTIES.indexOf(challenge.difficulty.toLowerCase()) : challenge[key];
-  }
-
-  function compareRows(first: Row, second: Row) {
-    const firstValue = sortValue(first, sort.key);
-    const secondValue = sortValue(second, sort.key);
-    const order =
-      typeof firstValue === "string"
-        ? firstValue.localeCompare(secondValue as string)
-        : firstValue - (secondValue as number);
-    return sort.desc ? -order : order;
-  }
-
-  function sortBy(key: SortKey) {
+  function sortBy(key: string) {
     sort = { key, desc: sort.key === key && !sort.desc };
   }
 
@@ -76,7 +61,9 @@
 </script>
 
 <div class="flex-1 min-h-0 overflow-auto px-4 pt-1 pb-4">
-  {#if rows.length === 0}
+  {#if error}
+    <div class="text-center py-20 text-body text-wrong/70">{error}</div>
+  {:else if rows.length === 0}
     <div class="text-center py-20 text-body text-faint">No challenges available</div>
   {:else}
     <table class="w-full min-w-[40rem] border-separate border-spacing-x-0 border-spacing-y-0.5">

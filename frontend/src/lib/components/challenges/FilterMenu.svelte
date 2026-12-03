@@ -2,6 +2,7 @@
   import FilterPanel from "#components/challenges/FilterPanel.svelte";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
+  import { outsideClick } from "#library/ui/dismiss.js";
   import { SlidersHorizontal } from "lucide-svelte";
 
   type Props = {
@@ -29,18 +30,14 @@
     ].filter(Boolean).length,
   );
 
-  function closeOnOutsideClick(event: MouseEvent) {
-    if (open && !event.composedPath().includes(root)) open = false;
-  }
-
   function closeOnEscape(event: KeyboardEvent) {
     if (open && event.key === "Escape") open = false;
   }
 </script>
 
-<svelte:window onclick={closeOnOutsideClick} onkeydown={closeOnEscape} />
+<svelte:window onkeydown={closeOnEscape} />
 
-<div bind:this={root} class="relative">
+<div bind:this={root} use:outsideClick={() => (open = false)} class="relative">
   <button
     onclick={() => (open = !open)}
     aria-label="Filters"

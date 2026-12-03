@@ -17,15 +17,13 @@
     freeSpot,
     GRID,
     isSolve,
-    latestUnique,
     loadLayout,
-    loadSolves,
+    RECENT_SOLVES,
     rectsExcept,
     saveLayout,
-    saveSolves,
   } from "#library/scoreboard/projector.js";
   import type { CardId, Rect } from "#library/scoreboard/projector.js";
-  import type { Player, PublicSettings, Team } from "#library/types.js";
+  import type { Player, PublicSettings, SolveEvent, Team } from "#library/types.js";
   import { Check, GripVertical, LayoutDashboard, Plus, RotateCcw, X } from "lucide-svelte";
 
   type Props = {
@@ -33,15 +31,16 @@
     teams: Team[];
     players: Player[];
     series: Series[];
+    solves: SolveEvent[];
     start: number | null;
     end: number;
     ended: boolean;
   };
-  let { settings, teams, players, series, start, end, ended }: Props = $props();
+  let { settings, teams, players, series, solves, start, end, ended }: Props = $props();
 
   const IDS = Object.keys(CARDS) as CardId[];
 
-  let recentSolves = $state(loadSolves());
+  let recentSolves = $derived(solves);
   let layout = $state(loadLayout());
   let canvas = $state({ width: 0, height: 0 });
   let editing = $state(false);
@@ -54,7 +53,12 @@
   $effect(() => {
     const controller = new AbortController();
     api.listen((event, payload) => {
-      if (event === "solve" && isSolve(payload)) recentSolves = latestUnique([payload, ...recentSolves]);
+      if (event === "solve" && isSolve(payload)) {
+        const others = recentSolves.filter(
+          (s) => s.user_id !== payload.user_id || s.challenge_id !== payload.challenge_id,
+        );
+        recentSolves = [payload, ...others].slice(0, RECENT_SOLVES);
+      }
     }, controller.signal);
     return () => controller.abort();
   });
@@ -62,7 +66,6 @@
   $effect(() => {
     if (!active) saveLayout(layout);
   });
-  $effect(() => saveSolves(recentSolves));
 
   function cellSize() {
     const gap = parseFloat(getComputedStyle(document.documentElement).fontSize);

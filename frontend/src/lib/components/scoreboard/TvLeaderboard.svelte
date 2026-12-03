@@ -2,6 +2,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
+  import { podiumRankClass } from "#library/ui/rank.js";
 
   let { teams }: { teams: Team[] } = $props();
 
@@ -19,15 +20,7 @@
   </div>
   {#each topTeams as team (team.id)}
     <div class="h-15 flex items-center gap-4 px-6 border-t border-text/5">
-      <span
-        class={[
-          "w-8 text-center text-xl font-bold tabular-nums",
-          team.rank === 1 && "text-pts",
-          team.rank === 2 && "text-soft",
-          team.rank === 3 && "text-warning",
-          team.rank > 3 && "text-dim",
-        ]}
-      >
+      <span class={["w-8 text-center text-xl font-bold tabular-nums", podiumRankClass(team.rank)]}>
         {team.rank}
       </span>
       <Avatar name={team.name} size="md" />
