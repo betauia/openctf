@@ -1,7 +1,7 @@
 <script lang="ts">
   import AuthField from "#components/auth/AuthField.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import { errorMessage } from "#library/utils.js";
   import { Check, KeyRound } from "lucide-svelte";
   import type { PageProps } from "./$types";

@@ -1,6 +1,6 @@
 <script lang="ts">
   import HomeView from "#components/home/HomeView.svelte";
-  import RulesView from "#components/RulesView.svelte";
+  import RulesView from "#components/rules/RulesView.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
   import type { MyTeam, PublicSettings, Team, User } from "#library/types.js";
 

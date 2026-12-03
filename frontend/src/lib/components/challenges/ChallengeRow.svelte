@@ -1,6 +1,6 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel, pad2 } from "#library/utils.js";
 

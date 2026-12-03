@@ -1,4 +1,4 @@
-import type { SolveEvent } from "./types.js";
+import type { SolveEvent } from "#library/types.js";
 
 const RECENT_SOLVES = 12;
 const LAYOUT_KEY = "openctf-tv-layout";

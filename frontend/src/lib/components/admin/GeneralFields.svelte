@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { SettingsDraft } from "#library/settings.js";
+  import type { SettingsDraft } from "#library/config/settings.js";
 
   let { draft = $bindable() }: { draft: SettingsDraft } = $props();
 </script>

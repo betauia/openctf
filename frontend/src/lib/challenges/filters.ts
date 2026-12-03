@@ -1,4 +1,4 @@
-import type { Challenge } from "./types";
+import type { Challenge } from "#library/types.js";
 
 export const DIFFICULTIES = ["easy", "medium", "hard", "insane"];
 

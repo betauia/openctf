@@ -1,7 +1,7 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
   import Avatar from "#components/ui/Avatar.svelte";
-  import { challengesHref } from "#library/filters.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import type { SolveEvent } from "#library/types.js";
 
   export type Toast = SolveEvent & { key: number };

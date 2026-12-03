@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { CATEGORY_ICONS } from "#library/categories.js";
-  import { challengesHref } from "#library/filters.js";
+  import { CATEGORY_ICONS } from "#library/challenges/categories.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import type { ActivityEntry, Comparison } from "#library/types.js";
   import { formatLabel, timeAgo } from "#library/utils.js";
 

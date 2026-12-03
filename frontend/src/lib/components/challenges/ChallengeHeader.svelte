@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { CATEGORY_ICONS } from "#library/categories.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import { CATEGORY_ICONS } from "#library/challenges/categories.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
   import { Check, User, Users, X } from "lucide-svelte";

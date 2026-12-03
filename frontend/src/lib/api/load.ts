@@ -1,8 +1,8 @@
 import { error, redirect } from "@sveltejs/kit";
-import { ApiError } from "./api";
-import { loginFor } from "./redirect";
-import { errorMessage } from "./utils";
-import type { User } from "./types";
+import { ApiError } from "#library/api/api.js";
+import { loginFor } from "#library/api/redirect.js";
+import { errorMessage } from "#library/utils.js";
+import type { User } from "#library/types.js";
 
 export async function requireUser<T extends { user: User | null; signedOutBy: string | null }>({
   parent,

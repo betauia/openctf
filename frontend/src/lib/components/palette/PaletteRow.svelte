@@ -1,8 +1,8 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import Tag from "#components/ui/Tag.svelte";
-  import type { PaletteResult } from "#library/palette.js";
-  import { highlight } from "#library/search.js";
+  import type { PaletteResult } from "#library/palette/palette.js";
+  import { highlight } from "#library/challenges/search.js";
   import { ChevronRight } from "lucide-svelte";
 
   type Props = {

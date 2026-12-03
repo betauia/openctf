@@ -4,9 +4,9 @@
   import GeneralFields from "#components/admin/GeneralFields.svelte";
   import LivePreview from "#components/admin/LivePreview.svelte";
   import ThemeOptions from "#components/admin/ThemeOptions.svelte";
-  import * as api from "#library/api.js";
-  import { fromSettings, toIso, validateDraft } from "#library/settings.js";
-  import type { SettingsDraft as Draft } from "#library/settings.js";
+  import * as api from "#library/api/api.js";
+  import { fromSettings, toIso, validateDraft } from "#library/config/settings.js";
+  import type { SettingsDraft as Draft } from "#library/config/settings.js";
   import type { MyTeam, PublicSettings, Team, User } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { Check, ChevronDown, Palette, ScrollText, SlidersHorizontal } from "lucide-svelte";

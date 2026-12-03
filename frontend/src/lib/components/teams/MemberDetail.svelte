@@ -3,7 +3,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import CategoryIcon from "#components/ui/CategoryIcon.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
-  import { challengesHref } from "#library/filters.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import type { MemberDetail } from "#library/types.js";
   import { formatLabel, exactTime, timeAgo } from "#library/utils.js";
   import { ChevronLeft, ChevronRight, Users } from "lucide-svelte";

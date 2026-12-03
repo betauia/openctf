@@ -1,4 +1,4 @@
-import type { PublicSettings } from "./types.js";
+import type { PublicSettings } from "#library/types.js";
 
 export type SettingsDraft = ReturnType<typeof fromSettings>;
 

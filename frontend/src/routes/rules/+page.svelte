@@ -1,5 +1,5 @@
 <script lang="ts">
-  import RulesView from "#components/RulesView.svelte";
+  import RulesView from "#components/rules/RulesView.svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();

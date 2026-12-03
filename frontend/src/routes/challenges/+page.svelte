@@ -8,8 +8,8 @@
   import Sidebar from "#components/challenges/Sidebar.svelte";
   import StatCards from "#components/challenges/StatCards.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
-  import { challengesHref, matchesFilter, readFilter } from "#library/filters.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import { challengesHref, matchesFilter, readFilter } from "#library/challenges/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -46,8 +46,6 @@
     <StatCards
       user={data.user}
       myTeam={data.myTeam}
-      teams={data.teams}
-      players={data.players}
       settings={data.settings}
       {solvedCount}
       total={data.challenges.length}

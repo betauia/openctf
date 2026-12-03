@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
-  import CopyButton from "#components/CopyButton.svelte";
+  import CopyButton from "#components/ui/CopyButton.svelte";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { Check, RefreshCw } from "lucide-svelte";
 

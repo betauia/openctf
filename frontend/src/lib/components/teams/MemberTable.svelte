@@ -9,14 +9,12 @@
     teamScore: number;
     meId: string;
     captainId: string | null;
-    maxTeamSize: number | null;
+    openSlots: number;
     onselect: (member: Member) => void;
     onkick?: (member: Member) => void;
     oncaptain?: (member: Member) => void;
   };
-  let { members, teamScore, meId, captainId, maxTeamSize, onselect, onkick, oncaptain }: Props = $props();
-
-  let openSlots = $derived(maxTeamSize ? Math.max(0, maxTeamSize - members.length) : 0);
+  let { members, teamScore, meId, captainId, openSlots, onselect, onkick, oncaptain }: Props = $props();
 
   function selectOnEnter(e: KeyboardEvent, member: Member) {
     if (e.key === "Enter" && e.target === e.currentTarget) onselect(member);

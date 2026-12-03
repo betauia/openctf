@@ -1,4 +1,4 @@
-import type { ThemeId } from "./types";
+import type { ThemeId } from "#library/types.js";
 
 export const THEMES: { id: ThemeId; name: string; swatches: string[] }[] = [
   { id: "uiactf", name: "UiA CTF", swatches: ["#1a1a1a", "#262626", "#2e2e2e", "#d1002c"] },

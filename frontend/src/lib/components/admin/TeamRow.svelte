@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CopyButton from "#components/CopyButton.svelte";
+  import CopyButton from "#components/ui/CopyButton.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { AdminTeam } from "#library/types.js";
@@ -31,14 +31,6 @@
 
   function cancelOnEscape(e: KeyboardEvent) {
     if (e.key === "Escape") renaming = false;
-  }
-
-  function toggleHidden() {
-    onupdate({ hidden: !team.hidden });
-  }
-
-  function toggleBanned() {
-    onupdate({ banned: !team.banned });
   }
 
   function remove() {
@@ -109,8 +101,15 @@
 
   <div class="flex items-center gap-1">
     {@render action("Rename", Pencil, startRename)}
-    {@render action(team.hidden ? "Unhide" : "Hide", team.hidden ? Eye : EyeOff, toggleHidden)}
-    {@render action(team.banned ? "Unban" : "Ban", team.banned ? ShieldCheck : Ban, toggleBanned, true)}
+    {@render action(team.hidden ? "Unhide" : "Hide", team.hidden ? Eye : EyeOff, () =>
+      onupdate({ hidden: !team.hidden }),
+    )}
+    {@render action(
+      team.banned ? "Unban" : "Ban",
+      team.banned ? ShieldCheck : Ban,
+      () => onupdate({ banned: !team.banned }),
+      true,
+    )}
     {@render action("Delete", Trash2, remove, true)}
   </div>
 </div>

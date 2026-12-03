@@ -6,8 +6,8 @@
   import InstanceCard from "#components/challenges/InstanceCard.svelte";
   import type { FlagResult } from "#components/challenges/FlagField.svelte";
   import SolvesList from "#components/challenges/SolvesList.svelte";
-  import * as api from "#library/api.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import * as api from "#library/api/api.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge, ChallengeFile, Solve } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { Check, ChevronDown } from "lucide-svelte";
@@ -35,8 +35,9 @@
   let solves = $state<Solve[] | null>(null);
   let solvesError = $state("");
 
-  let id = $derived(challenge.id);
-  let files = $derived((admin ? api.adminChallengeFiles(id) : api.challengeFiles(id)).catch((): ChallengeFile[] => []));
+  let files = $derived(
+    (admin ? api.adminChallengeFiles(challenge.id) : api.challengeFiles(challenge.id)).catch((): ChallengeFile[] => []),
+  );
   let description = $derived(challenge.description ?? "No description provided.");
   let descLong = $derived(description.length > 200 || description.split("\n").length > 4);
   let collapsed = $derived(descLong && !descExpanded);
@@ -47,7 +48,7 @@
 
   async function loadSolves() {
     try {
-      solves = await api.challengeSolves(id);
+      solves = await api.challengeSolves(challenge.id);
       solvesError = "";
     } catch (e) {
       solvesError = errorMessage(e, "Failed to load.");
@@ -119,7 +120,7 @@
 
         {#await files then fileList}
           {#if fileList.length > 0}
-            <FilesCard challengeId={id} files={fileList} {admin} />
+            <FilesCard challengeId={challenge.id} files={fileList} {admin} />
           {/if}
         {/await}
       </div>

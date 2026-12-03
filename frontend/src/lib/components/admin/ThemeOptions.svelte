@@ -1,7 +1,7 @@
 <script lang="ts">
   import { scale } from "svelte/transition";
-  import ThemeLogo from "#components/ThemeLogo.svelte";
-  import { THEMES } from "#library/themes.js";
+  import ThemeLogo from "#components/layout/ThemeLogo.svelte";
+  import { THEMES } from "#library/config/themes.js";
   import type { ThemeId } from "#library/types.js";
   import { Check } from "lucide-svelte";
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import type { ChallengeFile } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { Download, File } from "lucide-svelte";

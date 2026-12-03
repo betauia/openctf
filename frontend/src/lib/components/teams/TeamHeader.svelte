@@ -6,18 +6,15 @@
 
   type Props = {
     team: MyTeam;
-    isCaptain: boolean;
     maxTeamSize: number | null;
     onrename: (name: string) => void;
     onregenerate: () => Promise<boolean>;
     onleave: () => void;
   };
-  let { team, isCaptain, maxTeamSize, onrename, onregenerate, onleave }: Props = $props();
+  let { team, maxTeamSize, onrename, onregenerate, onleave }: Props = $props();
 
   let renaming = $state(false);
   let renameTo = $state("");
-
-  let openSlots = $derived(maxTeamSize ? Math.max(0, maxTeamSize - team.members.length) : null);
 
   function startRename() {
     renameTo = team.name;
@@ -63,7 +60,7 @@
         <h1 class="text-2xl font-bold text-text truncate">
           {team.name}
         </h1>
-        {#if isCaptain}
+        {#if team.is_captain}
           <button onclick={startRename} title="Rename team" aria-label="Rename team" class="icon-btn">
             <Pencil size="0.8125rem" />
           </button>
@@ -96,7 +93,7 @@
 
   <div class="flex flex-col items-end gap-3">
     {#if team.invite_code}
-      <InviteCode code={team.invite_code} {openSlots} {isCaptain} {onregenerate} />
+      <InviteCode code={team.invite_code} openSlots={team.open_slots} isCaptain={team.is_captain} {onregenerate} />
     {/if}
     <button
       onclick={leave}

@@ -3,8 +3,8 @@
   import { page } from "$app/state";
   import AuthCard from "#components/auth/AuthCard.svelte";
   import AuthField from "#components/auth/AuthField.svelte";
-  import * as api from "#library/api.js";
-  import { afterLogin, SIGN_IN_REASONS } from "#library/redirect.js";
+  import * as api from "#library/api/api.js";
+  import { afterLogin, SIGN_IN_REASONS } from "#library/api/redirect.js";
   import { errorMessage } from "#library/utils.js";
 
   let username = $state("");

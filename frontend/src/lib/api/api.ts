@@ -13,10 +13,11 @@ import type {
   PublicSettings,
   ScoreSeries,
   Solve,
+  Stats,
   SubmitResult,
   Team,
   User,
-} from "./types";
+} from "#library/types.js";
 
 export class ApiError extends Error {
   constructor(
@@ -80,6 +81,7 @@ export const logout = () => post<Ok>("/auth/logout");
 export const me = () => get<User>("/auth/me");
 export const changePassword = (current_password: string, new_password: string) =>
   put<Ok>("/auth/password", { current_password, new_password });
+export const stats = () => get<Stats>("/stats");
 export const mySolves = () => get<string[]>("/auth/solves");
 
 export const listTeams = () => get<Team[]>("/teams?limit=100");
@@ -101,8 +103,7 @@ export const listPlayers = () => get<Player[]>("/scoreboard/players?limit=1000")
 
 export const settings = () => get<PublicSettings>("/settings");
 export const adminSettings = () => get<PublicSettings>("/admin/settings");
-export const updateSettings = (body: Partial<PublicSettings>) =>
-  put<PublicSettings>("/admin/settings", body);
+export const updateSettings = (body: Partial<PublicSettings>) => put<PublicSettings>("/admin/settings", body);
 
 export const listChallenges = () => get<Challenge[]>("/challenges");
 export const challengeSolves = (id: string) => get<Solve[]>(`/challenges/${id}/solves`);

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CopyButton from "#components/CopyButton.svelte";
-  import * as api from "#library/api.js";
+  import CopyButton from "#components/ui/CopyButton.svelte";
+  import * as api from "#library/api/api.js";
   import type { Challenge } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { Play, Square } from "lucide-svelte";

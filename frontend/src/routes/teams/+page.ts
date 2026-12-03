@@ -1,5 +1,5 @@
-import * as api from "#library/api.js";
-import { optional, requireUser, tolerated } from "#library/load.js";
+import * as api from "#library/api/api.js";
+import { optional, requireUser, tolerated } from "#library/api/load.js";
 import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async (event) => {

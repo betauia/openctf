@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ThemeLogo from "#components/ThemeLogo.svelte";
-  import TimeCard from "#components/TimeCard.svelte";
+  import ThemeLogo from "#components/layout/ThemeLogo.svelte";
+  import TimeCard from "#components/ui/TimeCard.svelte";
   import ChevronLink from "#components/ui/ChevronLink.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
   import ProgressBar from "#components/ui/ProgressBar.svelte";

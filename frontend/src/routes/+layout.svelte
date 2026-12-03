@@ -2,11 +2,11 @@
   import { invalidateAll } from "$app/navigation";
   import { page } from "$app/state";
   import CommandPalette from "#components/palette/CommandPalette.svelte";
-  import Nav from "#components/Nav.svelte";
-  import SolveToasts from "#components/SolveToasts.svelte";
-  import type { Toast } from "#components/SolveToasts.svelte";
-  import * as api from "#library/api.js";
-  import { applyTheme } from "#library/themes.js";
+  import Nav from "#components/layout/Nav.svelte";
+  import SolveToasts from "#components/layout/SolveToasts.svelte";
+  import type { Toast } from "#components/layout/SolveToasts.svelte";
+  import * as api from "#library/api/api.js";
+  import { applyTheme } from "#library/config/themes.js";
   import type { SolveEvent } from "#library/types.js";
   import "#styles/global.css";
 

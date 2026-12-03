@@ -1,6 +1,6 @@
-import { DIFFICULTIES } from "./filters";
-import type { ChallengeFilter } from "./filters";
-import { formatLabel } from "./utils";
+import { DIFFICULTIES } from "#library/challenges/filters.js";
+import type { ChallengeFilter } from "#library/challenges/filters.js";
+import { formatLabel } from "#library/utils.js";
 
 export type Match = { score: number; hits: Set<number> };
 

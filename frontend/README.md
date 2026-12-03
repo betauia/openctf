@@ -66,7 +66,7 @@ Failed tests keep a screenshot and trace in `test-results/`.
 - **Single-page app.** Pages render in the browser. The Node server only serves the app
   and forwards `/api/*` to the backend (`src/routes/api/[...path]/+server.ts`).
 - **Login.** The backend sets `HttpOnly` cookies, so page scripts never see the tokens.
-  When the 15-minute session runs out, `lib/api.ts` refreshes it once and retries.
+  When the 15-minute session runs out, `lib/api/api.ts` refreshes it once and retries.
 - **Live updates.** The layout keeps one connection to `/api/live`. Each solve shows a
   toast and reloads the current page's data, so scores and counts stay current.
 - **Themes.** Each theme is a CSS file in `src/styles/themes/`. `betauia.css` is the
@@ -92,7 +92,7 @@ detail pages (like one container) also show a breadcrumb back to their section. 
 
 To add an admin page, create it under `src/routes/admin/`, then add one line to
 `SECTIONS` in `src/routes/admin/+layout.svelte` and one to `ADMIN_PAGES` in
-`src/lib/palette.ts`.
+`src/lib/palette/palette.ts`.
 
 ## Not in the backend yet
 
@@ -112,15 +112,16 @@ src/
     admin/                admin pages, with their shared tab bar
     api/[...path]/        proxy to the backend
   lib/
-    api.ts                one function per backend endpoint
     types.ts              the shapes the backend returns
-    filters.ts            challenge filters and the links that share them
-    search.ts             Ctrl+K matching and "unsolved crypto under 200" filter words
-    palette.ts            Ctrl+K pages, groups and submenu actions
-    settings.ts           the Config page's draft, checks and date conversion
-    projector.ts          the projector view's saved layout and recent solves
     utils.ts              formatting helpers
+    api/                  api.ts (one function per endpoint), load.ts, home.ts, redirect.ts
+    challenges/           filters.ts (filters and shareable links), search.ts (Ctrl+K matching), categories.ts
+    palette/              palette.ts: Ctrl+K pages, groups and submenu actions
+    scoreboard/           projector.ts: the projector view's saved layout and recent solves
+    config/               settings.ts (Config page draft, checks, dates), themes.ts
+    ui/                   confetti.ts
     components/           page pieces, grouped by page
+      layout/             Nav, SolveToasts, ThemeLogo
       ui/                 small shared pieces: Avatar, CategoryBadge, SearchInput, ...
   styles/                 global.css and the theme files
 tests/                    Playwright browser tests

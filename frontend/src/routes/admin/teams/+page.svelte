@@ -5,7 +5,7 @@
   import EmptyState from "#components/ui/EmptyState.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import type { AdminTeam } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { SvelteSet } from "svelte/reactivity";

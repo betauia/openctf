@@ -1,7 +1,7 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import Tag from "#components/ui/Tag.svelte";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { AdminChallenge } from "#library/types.js";
   import { formatDateTime, formatLabel } from "#library/utils.js";
 

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import { errorMessage } from "#library/utils.js";
 
   export type FlagResult = { ok: boolean; message: string };
@@ -16,7 +16,7 @@
 </script>
 
 <script lang="ts">
-  import { confetti } from "#library/confetti.js";
+  import { confetti } from "#library/ui/confetti.js";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { CornerDownLeft, Check, Flag } from "lucide-svelte";
 

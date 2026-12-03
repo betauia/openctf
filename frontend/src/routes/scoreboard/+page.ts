@@ -1,5 +1,5 @@
-import * as api from "#library/api.js";
-import { optional, requireUser, required, tolerated } from "#library/load.js";
+import * as api from "#library/api/api.js";
+import { optional, requireUser, required, tolerated } from "#library/api/load.js";
 import type { PageLoad } from "./$types";
 
 const LEADER_COLOR = "--accent-color";

@@ -6,9 +6,9 @@
   import ScoreChart from "#components/scoreboard/ScoreChart.svelte";
   import type { Series } from "#components/scoreboard/ScoreChart.svelte";
   import TvLeaderboard from "#components/scoreboard/TvLeaderboard.svelte";
-  import ThemeLogo from "#components/ThemeLogo.svelte";
-  import TimeCard from "#components/TimeCard.svelte";
-  import * as api from "#library/api.js";
+  import ThemeLogo from "#components/layout/ThemeLogo.svelte";
+  import TimeCard from "#components/ui/TimeCard.svelte";
+  import * as api from "#library/api/api.js";
   import {
     CARD_MIN_REM,
     CARDS,
@@ -23,8 +23,8 @@
     rectsExcept,
     saveLayout,
     saveSolves,
-  } from "#library/projector.js";
-  import type { CardId, Rect } from "#library/projector.js";
+  } from "#library/scoreboard/projector.js";
+  import type { CardId, Rect } from "#library/scoreboard/projector.js";
   import type { Player, PublicSettings, Team } from "#library/types.js";
   import { Check, GripVertical, LayoutDashboard, Plus, RotateCcw, X } from "lucide-svelte";
 

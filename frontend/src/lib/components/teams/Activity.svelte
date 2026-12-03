@@ -1,7 +1,7 @@
 <script lang="ts">
   import Avatar from "#components/ui/Avatar.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
-  import { challengesHref } from "#library/filters.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import type { ActivityEntry, Player } from "#library/types.js";
   import { exactTime, timeAgo } from "#library/utils.js";
 

@@ -2,8 +2,8 @@
   import { scale } from "svelte/transition";
   import AuthorSelect from "#components/challenges/AuthorSelect.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
-  import { DIFFICULTIES } from "#library/filters.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import { DIFFICULTIES } from "#library/challenges/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
   import { Check } from "lucide-svelte";

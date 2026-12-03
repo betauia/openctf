@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CATEGORY_ICONS } from "#library/categories.js";
+  import { CATEGORY_ICONS } from "#library/challenges/categories.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
   import { Hash } from "lucide-svelte";

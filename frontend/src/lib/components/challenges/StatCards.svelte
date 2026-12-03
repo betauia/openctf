@@ -1,30 +1,20 @@
 <script lang="ts">
-  import TimeCard from "#components/TimeCard.svelte";
+  import TimeCard from "#components/ui/TimeCard.svelte";
   import ProgressBar from "#components/ui/ProgressBar.svelte";
-  import type { MyTeam, Player, PublicSettings, Team, User as UserType } from "#library/types.js";
+  import type { MyTeam, PublicSettings, User as UserType } from "#library/types.js";
   import { ArrowDown, ChevronRight, ArrowUp, Target, User, Users } from "lucide-svelte";
 
   type Props = {
     user: UserType;
     myTeam: MyTeam | null;
-    teams: Team[];
-    players: Player[];
     settings: PublicSettings | null;
     solvedCount: number;
     total: number;
   };
 
-  let { user, myTeam, teams, players, settings, solvedCount, total }: Props = $props();
+  let { user, myTeam, settings, solvedCount, total }: Props = $props();
 
   let progressPct = $derived(total ? Math.round((solvedCount / total) * 100) : 0);
-  let userGap = $derived(pointsGap(players, user.id));
-  let teamGap = $derived(pointsGap(teams, myTeam?.id));
-
-  function pointsGap(list: { id: string; score: number }[], id: string | undefined): number | null {
-    const index = list.findIndex((entry) => entry.id === id);
-    const neighbour = index === -1 ? undefined : list[index === 0 ? 1 : index - 1];
-    return neighbour ? list[index].score - neighbour.score : null;
-  }
 </script>
 
 {#snippet gapPill(gap: number | null)}
@@ -75,7 +65,7 @@
       <User size="0.75rem" />
       You
       <span class="ml-auto flex items-center">
-        {@render gapPill(userGap)}
+        {@render gapPill(user.points_gap)}
       </span>
     </div>
     <div class="mt-1 text-xl font-bold text-text tabular-nums truncate">
@@ -96,8 +86,8 @@
         <Users size="0.75rem" />
         Team
         <span class="ml-auto flex items-center">
-          {#if teamGap !== null}
-            {@render gapPill(teamGap)}
+          {#if myTeam?.points_gap != null}
+            {@render gapPill(myTeam.points_gap)}
           {:else}
             <ChevronRight size="0.75rem" class="text-faint transition-colors group-hover:text-accent" />
           {/if}

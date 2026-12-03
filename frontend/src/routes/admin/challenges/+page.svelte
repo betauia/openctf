@@ -7,8 +7,8 @@
   import EmptyState from "#components/ui/EmptyState.svelte";
   import SearchInput from "#components/ui/SearchInput.svelte";
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
-  import { matchesFilter } from "#library/filters.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import { matchesFilter } from "#library/challenges/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { AdminChallenge } from "#library/types.js";
   import type { PageProps } from "./$types";
 

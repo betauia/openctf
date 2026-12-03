@@ -4,6 +4,7 @@ export type User = {
   score: number;
   role: "user" | "maintainer" | "admin";
   rank: number;
+  points_gap: number | null;
 };
 
 export type Player = {
@@ -50,7 +51,15 @@ export type AdminTeam = Team & {
   invite_code?: string;
 };
 
+export type Stats = {
+  solved: number;
+  total: number;
+};
+
 export type MyTeam = Team & {
+  is_captain: boolean;
+  open_slots: number | null;
+  points_gap: number | null;
   members: Member[];
   invite_code?: string;
 };

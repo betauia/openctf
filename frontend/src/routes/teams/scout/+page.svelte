@@ -8,7 +8,7 @@
   import CategoryIcon from "#components/ui/CategoryIcon.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
   import ChevronLink from "#components/ui/ChevronLink.svelte";
-  import { challengesHref } from "#library/filters.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import { ChevronRight, Trophy, Users } from "lucide-svelte";
   import type { PageProps } from "./$types";
 

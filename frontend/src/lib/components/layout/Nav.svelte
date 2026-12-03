@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import ThemeLogo from "#components/ThemeLogo.svelte";
+  import ThemeLogo from "#components/layout/ThemeLogo.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import type { ThemeId, User } from "#library/types.js";
   import { LogIn, LogOut } from "lucide-svelte";
 
@@ -16,9 +16,8 @@
     { name: "Rules", href: "/rules" },
   ];
 
-  let isAdmin = $derived(user?.role === "admin");
-
   let logoutFailed = $state(false);
+  let logoutLabel = $derived(logoutFailed ? "Logout failed, try again" : "Logout");
 
   async function logout() {
     try {
@@ -53,7 +52,7 @@
       {#each MAIN_LINKS as link (link.href)}
         {@render navLink(link)}
       {/each}
-      {#if isAdmin}
+      {#if user?.role === "admin"}
         <div class="w-px h-4 shrink-0 bg-text/10 mx-1.5"></div>
         {@render navLink({ name: "Admin", href: "/admin" })}
       {/if}
@@ -77,8 +76,8 @@
           </a>
           <button
             onclick={logout}
-            title={logoutFailed ? "Logout failed, try again" : "Logout"}
-            aria-label={logoutFailed ? "Logout failed, try again" : "Logout"}
+            title={logoutLabel}
+            aria-label={logoutLabel}
             class={[
               "flex items-center justify-center h-full px-2.5 border-l border-text/8",
               "rounded-r-md transition-colors hover:text-accent hover:bg-accent/10",

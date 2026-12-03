@@ -3,9 +3,9 @@
   import { tick } from "svelte";
   import PaletteFooter from "#components/palette/PaletteFooter.svelte";
   import PaletteRow from "#components/palette/PaletteRow.svelte";
-  import * as api from "#library/api.js";
-  import { groupResults, paletteSources } from "#library/palette.js";
-  import type { PaletteItem as Item, PaletteMenu } from "#library/palette.js";
+  import * as api from "#library/api/api.js";
+  import { groupResults, paletteSources } from "#library/palette/palette.js";
+  import type { PaletteItem as Item, PaletteMenu } from "#library/palette/palette.js";
   import type { Challenge, Team } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
   import { ChevronRight, Search } from "lucide-svelte";
@@ -47,7 +47,7 @@
     solvedIds = new Set(solves);
   }
 
-  function showLevel(levels: typeof stack, initialQuery = "") {
+  function showLevel(levels: PaletteMenu[], initialQuery = "") {
     stack = levels;
     query = initialQuery;
     selected = 0;
@@ -104,12 +104,10 @@
 
   function moveSelection(event: KeyboardEvent) {
     const current = results[selected];
-    if (event.key === "ArrowDown") {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      selected = Math.max(0, Math.min(selected + 1, results.length - 1));
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      selected = Math.max(selected - 1, 0);
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      selected = Math.max(0, Math.min(selected + step, results.length - 1));
     } else if (event.key === "Enter" && current) {
       event.preventDefault();
       pick(current);

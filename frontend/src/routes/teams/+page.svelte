@@ -7,7 +7,7 @@
   import TeamHeader from "#components/teams/TeamHeader.svelte";
   import TeamProgress from "#components/teams/TeamProgress.svelte";
   import TeamStanding from "#components/teams/TeamStanding.svelte";
-  import * as api from "#library/api.js";
+  import * as api from "#library/api/api.js";
   import { errorMessage } from "#library/utils.js";
   import type { PageProps } from "./$types";
 
@@ -15,7 +15,7 @@
 
   let error = $state("");
 
-  let isCaptain = $derived(data.myTeam?.captain_id === data.user.id);
+  let isCaptain = $derived(data.myTeam?.is_captain ?? false);
 
   afterNavigate(() => (error = ""));
 
@@ -52,7 +52,6 @@
         <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
           <TeamHeader
             team={data.myTeam}
-            {isCaptain}
             maxTeamSize={data.maxTeamSize}
             onrename={(name) => act(() => api.updateTeam({ name }))}
             onregenerate={() => act(() => api.updateTeam({ regenerate_invite: true }))}
@@ -72,7 +71,7 @@
                 teamScore={data.myTeam.score}
                 meId={data.user.id}
                 captainId={data.myTeam.captain_id}
-                maxTeamSize={data.maxTeamSize}
+                openSlots={data.myTeam.open_slots ?? 0}
                 onselect={(member) => goto(`/teams?member=${member.id}`)}
                 onkick={isCaptain ? (member) => act(() => api.kickMember(member.id)) : undefined}
                 oncaptain={isCaptain ? (member) => act(() => api.transferCaptain(member.id)) : undefined}

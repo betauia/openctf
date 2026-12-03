@@ -1,8 +1,8 @@
 <script lang="ts">
   import ProgressBar from "#components/ui/ProgressBar.svelte";
   import ChevronLink from "#components/ui/ChevronLink.svelte";
-  import { CATEGORY_ICONS } from "#library/categories.js";
-  import { challengesHref } from "#library/filters.js";
+  import { CATEGORY_ICONS } from "#library/challenges/categories.js";
+  import { challengesHref } from "#library/challenges/filters.js";
   import type { Progress } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
   import { ChevronRight } from "lucide-svelte";

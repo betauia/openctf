@@ -1,8 +1,8 @@
 <script lang="ts">
   import ChallengeRow from "#components/challenges/ChallengeRow.svelte";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
-  import { DIFFICULTIES } from "#library/filters.js";
-  import type { ChallengeFilter } from "#library/filters.js";
+  import { DIFFICULTIES } from "#library/challenges/filters.js";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from "lucide-svelte";
 

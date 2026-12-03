@@ -1,9 +1,9 @@
-import * as api from "./api.js";
-import { challengesHref, matchesFilter } from "./filters.js";
-import { describeFilter, fuzzyMatch, parseFilter } from "./search.js";
-import type { Match } from "./search.js";
-import type { Challenge, Team } from "./types.js";
-import { formatLabel } from "./utils.js";
+import * as api from "#library/api/api.js";
+import { challengesHref, matchesFilter } from "#library/challenges/filters.js";
+import { describeFilter, fuzzyMatch, parseFilter } from "#library/challenges/search.js";
+import type { Match } from "#library/challenges/search.js";
+import type { Challenge, Team } from "#library/types.js";
+import { formatLabel } from "#library/utils.js";
 
 export type PaletteItem = {
   label: string;
