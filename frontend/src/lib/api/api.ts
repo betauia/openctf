@@ -121,7 +121,7 @@ export async function downloadFile(challengeId: string, file: ChallengeFile, adm
   URL.revokeObjectURL(url);
 }
 
-export const adminTeams = (query = "") => get<AdminTeam[]>(`/admin/teams?limit=100${query}`);
+export const adminTeams = (query = "") => get<AdminTeam[]>(`/admin/teams?limit=100${query && `&${query}`}`);
 export const updateAdminTeam = (id: string, body: { name?: string; banned?: boolean; hidden?: boolean }) =>
   patch<Ok>(`/admin/teams/${id}`, body);
 export const deleteAdminTeam = (id: string) => del<Ok>(`/admin/teams/${id}`);

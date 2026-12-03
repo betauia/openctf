@@ -57,17 +57,8 @@ export function challengeQuery(query: ChallengeQuery = {}) {
 }
 
 export function challengesHref(filter: ChallengeFilter & { open?: string | null; tab?: "solves" } = {}) {
-  const { cat, author, diff, status, min, max, fresh, remote, files, open, tab } = filter;
-  const params = new URLSearchParams();
-  if (cat && cat !== "all") params.set("cat", cat);
-  if (author) params.set("author", author);
-  if (diff?.length) params.set("diff", diff.join(","));
-  if (status) params.set("status", status);
-  if (min != null) params.set("min", String(min));
-  if (max != null) params.set("max", String(max));
-  if (fresh) params.set("fresh", "1");
-  if (remote) params.set("remote", "1");
-  if (files) params.set("files", "1");
+  const { open, tab, ...rest } = filter;
+  const params = new URLSearchParams(challengeQuery(rest).slice(1));
   if (open) params.set("open", open);
   if (tab) params.set("tab", tab);
   const query = params.toString();

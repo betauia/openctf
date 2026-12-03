@@ -10,8 +10,7 @@
   import * as api from "#library/api/api.js";
   import { challengeQuery } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
-  import type { AdminChallenge } from "#library/types.js";
-  import { errorMessage } from "#library/utils.js";
+  import { remote } from "#library/ui/remote.svelte.js";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -32,38 +31,19 @@
   let totalPoints = $derived(data.challenges.reduce((sum, c) => sum + c.points, 0));
   let totalSolves = $derived(data.challenges.reduce((sum, c) => sum + c.solves, 0));
   let solved = $derived(new Set(data.solvedIds));
-  let rows = $state<AdminChallenge[] | null>(null);
-  let error = $state("");
-  let shown = $derived((rows ?? data.challenges).filter((c) => visibility === null || c.is_visible === visibility));
-  let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
-
-  let requestId = 0;
-  let lastSearch = "";
-
-  $effect(() => {
-    const search = query.trim();
-    const qs = challengeQuery({ ...filter, q: search });
-    const id = ++requestId;
-    if (!qs) {
-      rows = null;
-      error = "";
-      lastSearch = search;
-      return;
-    }
-    const delay = search !== lastSearch ? 250 : 0;
-    lastSearch = search;
-    const timer = setTimeout(async () => {
-      try {
-        const result = await api.adminChallenges(qs);
-        if (id !== requestId) return;
-        rows = result;
-        error = "";
-      } catch (e) {
-        if (id === requestId) error = errorMessage(e, "Could not load challenges");
-      }
-    }, delay);
-    return () => clearTimeout(timer);
+  let params = $derived(challengeQuery({ ...filter, q: query }));
+  let list = remote({
+    query: () => params,
+    search: () => query.trim(),
+    version: () => data.challenges,
+    preloaded: (next) => (next ? undefined : data.challenges),
+    load: api.adminChallenges,
+    failure: "Could not load challenges",
   });
+  let shown = $derived(
+    (list.rows ?? data.challenges).filter((c) => visibility === null || c.is_visible === visibility),
+  );
+  let openChallenge = $derived(data.challenges.find((c) => c.id === openId));
 
   function showChallenge(id: string, tab: "overview" | "solves") {
     openTab = tab;
@@ -149,8 +129,8 @@
       </div>
     {/if}
 
-    {#if error}
-      <div class="text-xs text-wrong">{error}</div>
+    {#if list.error}
+      <div class="text-xs text-wrong">{list.error}</div>
     {/if}
   </section>
 </AdminPage>

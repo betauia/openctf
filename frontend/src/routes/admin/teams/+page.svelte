@@ -7,6 +7,7 @@
   import SegmentedControl from "#components/ui/SegmentedControl.svelte";
   import * as api from "#library/api/api.js";
   import type { AdminTeam } from "#library/types.js";
+  import { remote } from "#library/ui/remote.svelte.js";
   import { errorMessage } from "#library/utils.js";
   import { SvelteSet } from "svelte/reactivity";
   import type { PageProps } from "./$types";
@@ -25,38 +26,18 @@
   let busyIds = new SvelteSet<string>();
   let error = $state("");
 
-  let rows = $state<AdminTeam[] | null>(null);
-  let shownTeams = $derived(rows ?? data.teams);
-  let requestId = 0;
-  let lastSearch = "";
-
-  $effect(() => {
-    const search = query.trim();
-    const teams = data.teams;
-    const id = ++requestId;
-    const params = new URLSearchParams();
-    if (search) params.set("q", search);
-    if (status !== "all") params.set("status", status);
-    const qs = params.toString();
-    if (!qs) {
-      rows = null;
-      lastSearch = search;
-      return;
-    }
-    const delay = search !== lastSearch ? 250 : 0;
-    lastSearch = search;
-    const timer = setTimeout(async () => {
-      try {
-        const result = await api.adminTeams(`&${qs}`);
-        if (id !== requestId) return;
-        rows = result;
-        error = "";
-      } catch (e) {
-        if (id === requestId) error = errorMessage(e, "Could not load teams");
-      }
-    }, delay);
-    return () => clearTimeout(timer);
+  let params = $derived(
+    new URLSearchParams({ ...(query.trim() && { q: query.trim() }), ...(status !== "all" && { status }) }).toString(),
+  );
+  let list = remote({
+    query: () => params,
+    search: () => query.trim(),
+    version: () => data.teams,
+    preloaded: (next) => (next ? undefined : data.teams),
+    load: api.adminTeams,
+    failure: "Could not load teams",
   });
+  let shownTeams = $derived(list.rows ?? data.teams);
 
   async function act(team: AdminTeam, request: () => Promise<unknown>, fallback: string) {
     if (busyIds.has(team.id)) return;
@@ -102,7 +83,7 @@
     {/each}
   </section>
 
-  {#if error}
-    <div class="text-xs text-wrong">{error}</div>
+  {#if error || list.error}
+    <div class="text-xs text-wrong">{error || list.error}</div>
   {/if}
 </AdminPage>
