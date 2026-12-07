@@ -40,7 +40,7 @@
         Solved
       </span>
     {/if}
-    <button onclick={onclose} aria-label="Close" class="icon-btn -mt-0.5 -mr-1.5">
+    <button onclick={onclose} aria-label="Close" class="icon-btn -mt-1 -mr-2">
       <X size="1rem" />
     </button>
   </div>

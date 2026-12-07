@@ -81,7 +81,7 @@
         <span class="text-label text-dim">{teams.length} registered</span>
       </div>
       {#each topTeams as team (team.id)}
-        <div class="flex items-center gap-3 px-5 py-2.5 border-t border-text/5">
+        <div class="flex items-center gap-3 px-5 py-3 border-t border-text/5">
           <span class="w-5 text-label font-bold text-dim tabular-nums">{team.rank}</span>
           <Avatar name={team.name} size="sm" />
           <span class="flex-1 min-w-0 truncate text-body text-muted-text">{team.name}</span>

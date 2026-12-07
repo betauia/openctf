@@ -18,7 +18,7 @@
     <ChevronLink href="/challenges" label="Challenges" />
   </div>
 
-  <div class="flex items-baseline gap-1.5 mb-2">
+  <div class="flex items-baseline gap-2 mb-2">
     <span class="text-2xl font-bold text-text tabular-nums">
       {progress.solved}
     </span>
@@ -31,17 +31,17 @@
   </div>
   <ProgressBar percent={progressPct} class="h-1.5 mb-4" />
 
-  <div class="grid grid-cols-2 gap-x-1 gap-y-0.5 -mx-2">
+  <div class="grid grid-cols-2 gap-x-1 gap-y-1 -mx-2">
     {#each progress.categories as { category, total, solved } (category)}
       {@const Icon = CATEGORY_ICONS[category]}
       <a
         href={challengesHref({ cat: category })}
         title="Open {formatLabel(category)} challenges"
         style="color: var(--cat-{category}, var(--muted-text))"
-        class="group min-w-0 block rounded-md px-2 py-1.5 border border-transparent
+        class="group min-w-0 block rounded-md px-2 py-2 border border-transparent
           transition-colors hover:bg-current/8 hover:border-current/25"
       >
-        <div class="flex items-center gap-1.5 text-label mb-1">
+        <div class="flex items-center gap-2 text-label mb-1">
           {#if Icon}<Icon size="0.6875rem" />{/if}
           <span class="flex-1 truncate group-hover:text-text {solved > 0 ? 'text-soft' : 'text-dim'}">
             {formatLabel(category)}

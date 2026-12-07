@@ -18,29 +18,31 @@
       {teams.length === 1 ? "team" : "teams"}
     </span>
   </div>
-  {#each topTeams as team (team.id)}
-    <div class="h-15 flex items-center gap-4 px-6 border-t border-text/5">
-      <span class={["w-8 text-center text-xl font-bold tabular-nums", podiumRankClass(team.rank)]}>
-        {team.rank}
-      </span>
-      <Avatar name={team.name} size="md" />
-      <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="truncate text-lg font-medium text-strong">{team.name}</span>
-          {#if team.banned}
-            <Tag label="banned" tone="wrong" />
-          {/if}
+  <div class="flex-1 min-h-0 flex flex-col flex-wrap content-start overflow-hidden">
+    {#each topTeams as team (team.id)}
+      <div class="h-15 w-full shrink-0 flex items-center gap-4 px-6 border-t border-text/5">
+        <span class={["w-8 text-center text-xl font-bold tabular-nums", podiumRankClass(team.rank)]}>
+          {team.rank}
+        </span>
+        <Avatar name={team.name} size="md" />
+        <div class="flex-1 min-w-0 flex flex-col gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="truncate text-lg font-medium text-strong">{team.name}</span>
+            {#if team.banned}
+              <Tag label="banned" tone="wrong" />
+            {/if}
+          </div>
+          <div class="h-1 rounded-full bg-background overflow-hidden">
+            <div
+              class="h-full rounded-full bg-accent transition-[width] duration-500"
+              style:width="{(team.score / leaderScore) * 100}%"
+            ></div>
+          </div>
         </div>
-        <div class="h-1 rounded-full bg-background overflow-hidden">
-          <div
-            class="h-full rounded-full bg-accent transition-[width] duration-500"
-            style:width="{(team.score / leaderScore) * 100}%"
-          ></div>
-        </div>
+        <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
       </div>
-      <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
-    </div>
-  {:else}
-    <div class="py-10 text-center text-xl text-faint">No teams yet</div>
-  {/each}
+    {:else}
+      <div class="py-10 text-center text-xl text-faint">No teams yet</div>
+    {/each}
+  </div>
 </section>

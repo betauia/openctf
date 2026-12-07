@@ -21,7 +21,7 @@
   {:else}
     <div class="card overflow-hidden">
       {#each solves as solve, i (solve.uid)}
-        <div class="flex items-center gap-3 py-2.5 px-4 border-t border-text/5 first:border-t-0">
+        <div class="flex items-center gap-3 py-3 px-4 border-t border-text/5 first:border-t-0">
           <span class="w-5 text-label tabular-nums {i === 0 ? 'text-pts font-bold' : 'text-faint'}">
             {i + 1}
           </span>

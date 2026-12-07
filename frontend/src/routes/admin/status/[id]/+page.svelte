@@ -30,12 +30,12 @@
         <div class="card-title">
           {data.instance.name}
         </div>
-        <div class="font-mono text-label text-dim mt-0.5">
+        <div class="font-mono text-label text-dim mt-1">
           {data.instance.id}
         </div>
       </div>
       {#each rows as row (row.label)}
-        <div class="flex items-center gap-4 px-5 py-2.5 border-t border-text/5">
+        <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
           <span class="w-24 shrink-0 text-label tracking-caps text-dim">
             {row.label}
           </span>

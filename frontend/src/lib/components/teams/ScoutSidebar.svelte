@@ -29,7 +29,7 @@
   {#if myTeam}
     <a
       href="/teams"
-      class="self-start inline-flex items-center gap-1.5 px-5 pt-5 text-label text-dim transition-colors hover:text-text"
+      class="self-start inline-flex items-center gap-2 px-5 pt-5 text-label text-dim transition-colors hover:text-text"
     >
       <ChevronLeft size="0.75rem" />
       My team
@@ -47,7 +47,7 @@
       <button
         onclick={() => pick(team.id)}
         class={[
-          "w-full flex items-center gap-3 px-4 py-2.5 border-0 border-l-2 border-solid text-left transition-colors",
+          "w-full flex items-center gap-3 px-4 py-3 border-0 border-l-2 border-solid text-left transition-colors",
           team.id === highlighted
             ? "bg-accent/8 border-l-accent"
             : "bg-transparent border-l-transparent hover:bg-text/3",

@@ -52,7 +52,7 @@
     <button
       onclick={showSolves}
       title="See who solved {challenge.title}"
-      class="px-1.5 py-0.5 rounded text-xs text-subtle tabular-nums transition-colors hover:text-text hover:bg-text/6"
+      class="px-2 py-1 rounded text-xs text-subtle tabular-nums transition-colors hover:text-text hover:bg-text/6"
     >
       {challenge.solves}
     </button>
@@ -64,7 +64,7 @@
     <button
       onclick={(e) => filterFromCell(e, { diff: [difficulty] })}
       title="Show all {formatLabel(challenge.difficulty)} challenges"
-      class="inline-flex items-center gap-1 py-px px-1.5 text-2xs tracking-caps transition-opacity hover:opacity-75
+      class="inline-flex items-center align-middle gap-1 py-px px-2 text-2xs tracking-caps transition-opacity hover:opacity-75
         diff-{difficulty}"
     >
       {formatLabel(challenge.difficulty)}

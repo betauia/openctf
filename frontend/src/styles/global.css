@@ -33,11 +33,16 @@
   --color-soft: color-mix(in oklab, var(--text-color) 70%, transparent);
   --color-strong: color-mix(in oklab, var(--text-color) 85%, transparent);
 
+  --radius-inset: 3px;
+
   --tracking-caps: 0.1em;
   --default-transition-duration: 100ms;
 
+  --spacing-tight: 0.5rem;
+  --spacing-base: 1rem;
+  --spacing-section: 2rem;
   --spacing-nav: 3rem;
-  --spacing-page: calc(100vh - var(--spacing-nav));
+  --spacing-page: calc(100dvh - var(--spacing-nav));
 }
 
 @theme static {
@@ -122,7 +127,7 @@ textarea {
   }
 
   .pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-text/8 bg-text/5 py-1 px-2.5 text-label;
+    @apply inline-flex items-center gap-2 rounded-full border border-text/8 bg-text/5 py-1 px-3 text-label;
   }
 
   .th {
@@ -130,24 +135,26 @@ textarea {
   }
 
   .td {
-    @apply py-2.5 px-3;
+    @apply py-3 px-3;
   }
 
   .field {
-    @apply w-full py-2.5 px-3 rounded-md bg-background border border-text/10 outline-none text-sm leading-5
+    @apply w-full py-2 px-3 rounded-md bg-background border border-text/10 outline-none text-sm leading-5
       text-muted-text transition-colors focus:border-accent/60;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md bg-accent-dark text-body font-semibold
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md bg-accent-dark text-body font-semibold
       text-white transition hover:not-disabled:brightness-115 disabled:bg-text/8
       disabled:text-dim;
+    padding-inline: calc((2.25rem - 1cap) / 2);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md border border-text/10 bg-elevated
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md border border-text/10 bg-elevated
       text-body text-soft transition-colors hover:not-disabled:text-text hover:not-disabled:border-text/20
       disabled:opacity-50;
+    padding-inline: calc((2.25rem - 1cap) / 2);
   }
 
   .icon-btn {
@@ -156,7 +163,7 @@ textarea {
   }
 
   .back-btn {
-    @apply flex items-center gap-1.25 mr-1.5 text-label tracking-caps text-dim transition-colors
+    @apply flex items-center gap-1 mr-2 text-label tracking-caps text-dim transition-colors
       hover:text-muted-text;
   }
 }

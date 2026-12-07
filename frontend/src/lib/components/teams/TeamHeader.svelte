@@ -47,8 +47,9 @@
           bind:value={renameTo}
           autocomplete="off"
           maxlength="64"
+          {@attach (input) => input.focus()}
           onkeydown={cancelOnEscape}
-          class="field w-72 h-9 py-0 px-2.5 text-xl font-bold text-text"
+          class="field w-72 h-9 py-0 px-3 text-xl font-bold text-text"
         />
         <button type="submit" class="btn-primary"> Save </button>
         <button type="button" onclick={() => (renaming = false)} class="text-label text-dim hover:text-text">
@@ -68,7 +69,7 @@
       </div>
     {/if}
 
-    <div class="flex flex-wrap items-center gap-2 mt-2.5">
+    <div class="flex flex-wrap items-center gap-2 mt-2">
       <a
         href="/scoreboard"
         title="View scoreboard"
@@ -97,7 +98,7 @@
     {/if}
     <button
       onclick={leave}
-      class="inline-flex items-center gap-1.5 text-label text-dim transition-colors hover:text-wrong"
+      class="inline-flex items-center gap-2 text-label text-dim transition-colors hover:text-wrong"
     >
       <LogOut size="0.6875rem" />
       Leave team

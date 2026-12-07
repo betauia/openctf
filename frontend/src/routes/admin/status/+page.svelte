@@ -26,7 +26,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
       <div>
         <div class="card-title">Challenge containers</div>
-        <div class="text-label text-dim mt-0.5">
+        <div class="text-label text-dim mt-1">
           {data.instances.value.length} running
         </div>
       </div>

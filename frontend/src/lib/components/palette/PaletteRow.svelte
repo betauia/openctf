@@ -63,7 +63,7 @@
       tabindex="-1"
       aria-label="Actions for {result.label}"
       onclick={onopen}
-      class="icon-btn w-6 h-6 -mr-1.5"
+      class="icon-btn w-6 h-6 -mr-2"
     >
       <ChevronRight size="0.875rem" />
     </button>

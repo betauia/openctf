@@ -7,7 +7,7 @@
 
 <span
   class={[
-    "inline-flex items-center gap-1 shrink-0 py-px px-1.5 border text-2xs tracking-caps",
+    "inline-flex items-center align-middle gap-1 shrink-0 py-px px-2 border text-2xs tracking-caps",
     tone === "accent" && "text-accent bg-accent/10 border-accent/25",
     tone === "correct" && "text-correct bg-correct/10 border-correct/25",
     tone === "wrong" && "text-wrong bg-wrong/10 border-wrong/25",

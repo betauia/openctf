@@ -59,13 +59,13 @@
             <Tag label="you" />
           {/if}
         </div>
-        <div class="text-label text-dim mt-0.5">
+        <div class="text-label text-dim mt-1">
           {member.solves}
           {member.solves === 1 ? "solve" : "solves"}
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 w-40">
+      <div class="flex items-center gap-2 w-40">
         <div class="flex-1 h-1 rounded-full bg-background overflow-hidden">
           <div class="h-full rounded-full bg-accent" style="width: {share}%"></div>
         </div>

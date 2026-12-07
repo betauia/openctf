@@ -84,7 +84,7 @@
           {#if collapsed}
             <div
               class="absolute right-0 bottom-5.5 left-0 h-9.5 pointer-events-none
-                bg-[linear-gradient(transparent,var(--raised-color))]"
+                bg-[linear-gradient(in_oklch,transparent,var(--raised-color))]"
             ></div>
           {/if}
           {#if descLong}
@@ -101,7 +101,7 @@
 
         {#if solved}
           <div
-            class="flex items-center gap-2 h-[2.5rem] px-3.5 rounded-md bg-correct/10 border border-correct/25
+            class="flex items-center gap-2 h-[2.5rem] px-4 rounded-md bg-correct/10 border border-correct/25
               text-body text-correct"
           >
             <Check size="0.875rem" class="shrink-0" />

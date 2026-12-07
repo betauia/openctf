@@ -24,10 +24,10 @@
     <div class="card-title">By category</div>
     {#if comparing}
       <div class="flex items-center gap-3 text-2xs text-dim">
-        <span class="inline-flex items-center gap-1.5">
+        <span class="inline-flex items-center gap-2">
           <span class="w-2.5 h-1 rounded-full bg-accent"></span>them
         </span>
-        <span class="inline-flex items-center gap-1.5">
+        <span class="inline-flex items-center gap-2">
           <span class="w-2.5 h-1 rounded-full bg-text/40"></span>you
         </span>
       </div>
@@ -47,7 +47,7 @@
         <a
           href={challengesHref({ cat: category })}
           title="Open {formatLabel(category)} challenges"
-          class="group flex items-center gap-1.5 mb-1.5 text-label"
+          class="group flex items-center gap-2 mb-2 text-label"
         >
           <span class="flex" style:color="var(--cat-{category}, var(--muted-text))">
             {#if Icon}<Icon size="0.6875rem" />{/if}
@@ -67,12 +67,12 @@
           ></div>
         </div>
         {#if comparing}
-          <div class="h-0.5 rounded-full bg-background overflow-hidden mt-0.5">
+          <div class="h-0.5 rounded-full bg-background overflow-hidden mt-1">
             <div class="h-full rounded-full bg-text/40" style:width="{(us / total) * 100}%"></div>
           </div>
         {/if}
         {#if solves.length > 0}
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
+          <div class="flex flex-wrap gap-2 mt-2">
             {#each solves as solve (solve.challenge_id)}
               <a
                 href={challengesHref({ open: solve.challenge_id })}

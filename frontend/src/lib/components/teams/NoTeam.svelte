@@ -60,7 +60,7 @@
     </div>
     <div class="flex-1 min-w-60">
       <h1 class="text-2xl font-bold text-text">You're not in a team yet</h1>
-      <div class="flex flex-wrap items-center gap-2 mt-2.5">
+      <div class="flex flex-wrap items-center gap-2 mt-2">
         {#if maxTeamSize}
           <span class="pill text-soft"><Users size="0.6875rem" /> Teams of up to {maxTeamSize}</span>
         {/if}

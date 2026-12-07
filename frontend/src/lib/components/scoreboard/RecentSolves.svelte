@@ -10,7 +10,7 @@
 <section class="card h-full flex flex-col overflow-hidden">
   <div class="px-6 pt-4 pb-3 text-lg font-medium text-strong">Recent solves</div>
   {#each solves as solve (solve.user_id + solve.challenge_id)}
-    <div in:fly={{ y: -12, duration: 250 }} class="flex items-center gap-3 px-6 py-2.5 border-t border-text/5">
+    <div in:fly={{ y: -12, duration: 250 }} class="flex items-center gap-3 px-6 py-3 border-t border-text/5">
       <Avatar name={solve.username} size="md" />
       <div class="flex-1 min-w-0 flex items-center gap-2 text-body text-muted-text">
         <a href="/teams?member={solve.user_id}" class="truncate font-medium text-text hover:text-accent">

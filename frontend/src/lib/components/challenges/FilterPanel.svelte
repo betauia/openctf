@@ -52,7 +52,7 @@
     onclick={() => patchFilter(patch(!checked))}
     role="checkbox"
     aria-checked={!!checked}
-    class="flex items-center gap-2.5 w-full py-1.5 px-2 -mx-2 rounded-md text-left
+    class="flex items-center gap-2 w-full py-2 px-2 -mx-2 rounded-md text-left
       text-xs transition-colors hover:bg-text/4
       {checked ? 'text-text' : 'text-subtle hover:text-strong'}"
   >
@@ -100,13 +100,13 @@
 
     <section>
       <div class="mb-2 text-label text-dim">Difficulty</div>
-      <div class="flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-2">
         {#each difficulties as difficulty (difficulty)}
           {@const on = filter.diff?.includes(difficulty)}
           <button
             onclick={() => toggleDiff(difficulty)}
             aria-pressed={on}
-            class="py-0.5 px-2 text-2xs tracking-caps diff-{difficulty} transition-opacity
+            class="py-1 px-2 text-2xs tracking-caps diff-{difficulty} transition-opacity
                {on ? 'opacity-100 outline-1 outline-current' : 'opacity-45 hover:opacity-80'}"
           >
             {formatLabel(difficulty)}
@@ -136,7 +136,7 @@
     </section>
   </div>
 
-  <div class="flex items-center justify-between px-4 py-2.5 border-t border-text/8">
+  <div class="flex items-center justify-between px-4 py-3 border-t border-text/8">
     <span class="text-label text-dim tabular-nums">{shown} of {challenges.length} challenges</span>
     <button
       onclick={() => onchange(keepCategory ? { cat: filter.cat } : {})}

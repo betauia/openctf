@@ -102,7 +102,7 @@
     {#each SECTIONS as section, index (section.id)}
       <details open={index === 0} class={["group", index > 0 && "border-t border-text/6"]}>
         <summary
-          class="flex items-center gap-3 px-4 py-3.5 cursor-pointer list-none select-none transition-colors
+          class="flex items-center gap-3 px-4 py-4 cursor-pointer list-none select-none transition-colors
              hover:bg-text/3 [&::-webkit-details-marker]:hidden"
         >
           <section.Icon size="0.9375rem" class="shrink-0 text-dim group-open:text-accent" />
@@ -145,7 +145,7 @@
       {#if error || (changedKeys.length > 0 && problem)}
         <span class="mr-auto text-xs text-wrong">{error || problem}</span>
       {:else if justSaved}
-        <span class="mr-auto inline-flex items-center gap-1.5 text-xs text-correct">
+        <span class="mr-auto inline-flex items-center gap-2 text-xs text-correct">
           <Check size="0.8125rem" />
           Saved
         </span>

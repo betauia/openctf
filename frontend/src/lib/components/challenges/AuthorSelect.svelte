@@ -58,7 +58,7 @@
     aria-haspopup="listbox"
     aria-expanded={open}
     aria-labelledby="filter-author-label"
-    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-2.5 rounded-md bg-background border
+    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-3 rounded-md bg-background border
       text-xs text-left transition-colors
       {open ? 'border-accent/60' : 'border-text/10 hover:border-text/20'}
       {selected ? 'text-text' : 'text-subtle'}"
@@ -84,7 +84,7 @@
           onclick={() => pick(author)}
           onkeydown={() => {}}
           onpointermove={() => (highlighted = i)}
-          class="flex items-center justify-between gap-2 px-2 py-1.5 rounded text-xs cursor-pointer
+          class="flex items-center justify-between gap-2 px-2 py-2 rounded-inset text-xs cursor-pointer
             {i === highlighted ? 'bg-accent/15 text-text' : 'text-soft'}"
         >
           <span class="truncate">{author ?? "Any author"}</span>

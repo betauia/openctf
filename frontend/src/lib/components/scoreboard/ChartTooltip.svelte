@@ -13,8 +13,8 @@
   style:transform="translateX({flip ? '-100%' : '0'})"
 >
   {#each entries as entry (entry.id)}
-    <div class="flex items-center justify-between gap-4 py-0.5">
-      <div class="flex items-center gap-1.5 min-w-0" style:color={entry.color}>
+    <div class="flex items-center justify-between gap-4 py-1">
+      <div class="flex items-center gap-2 min-w-0" style:color={entry.color}>
         <span class="w-3 h-[0.125rem] shrink-0 rounded-full bg-current"></span>
         <span class="max-w-40 truncate">{entry.name}</span>
       </div>

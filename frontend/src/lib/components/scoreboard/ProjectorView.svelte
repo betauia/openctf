@@ -168,7 +168,7 @@
 <div class="flex flex-col h-screen bg-raised overflow-hidden">
   <header class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 pt-6">
     <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-8" />
-    <div class="flex flex-col items-center gap-1.5">
+    <div class="flex flex-col items-center gap-2">
       <h1 class="text-3xl font-bold text-text text-center">{settings?.ctf_name ?? "Scoreboard"}</h1>
       {#if ended}
         <FinalPill />
@@ -190,7 +190,7 @@
     </div>
   </header>
   {#if editing}
-    <div class="flex flex-wrap items-center gap-2 mx-6 mt-4 px-4 py-2.5 card">
+    <div class="flex flex-wrap items-center gap-2 mx-6 mt-4 px-4 py-3 card">
       <LayoutDashboard size="0.875rem" class="text-accent" />
       <span class="mr-2 text-body text-strong">Drag a card by its name, resize it from the corner</span>
       {#each hidden as id (id)}
@@ -271,7 +271,7 @@
               <button
                 onpointerdown={(e) => drag(e, id, "resize")}
                 aria-label="Resize {CARDS[id]}"
-                class="absolute right-0 bottom-0 flex items-end justify-end w-7 h-7 p-1.5 cursor-nwse-resize touch-none"
+                class="absolute right-0 bottom-0 flex items-end justify-end w-7 h-7 p-2 cursor-nwse-resize touch-none"
               >
                 <span class="w-2.5 h-2.5 border-r-2 border-b-2 border-accent rounded-br-sm"></span>
               </button>

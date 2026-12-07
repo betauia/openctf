@@ -53,7 +53,7 @@
         {@render navLink(link)}
       {/each}
       {#if user?.role === "admin"}
-        <div class="w-px h-4 shrink-0 bg-text/10 mx-1.5"></div>
+        <div class="w-px h-4 shrink-0 bg-text/10 mx-2"></div>
         {@render navLink({ name: "Admin", href: "/admin" })}
       {/if}
     </div>
@@ -79,7 +79,7 @@
             title={logoutLabel}
             aria-label={logoutLabel}
             class={[
-              "flex items-center justify-center h-full px-2.5 border-l border-text/8",
+              "flex items-center justify-center h-full px-3 border-l border-text/8",
               "rounded-r-md transition-colors hover:text-accent hover:bg-accent/10",
               logoutFailed ? "text-wrong" : "text-dim",
             ]}
@@ -91,7 +91,7 @@
         <a href="/login" class="group flex items-center h-8 border border-text/8 rounded-md bg-text/3">
           <span class="px-3 text-xs text-muted-text">Login</span>
           <span
-            class="flex items-center justify-center h-full px-2.5 border-l border-text/8 text-dim rounded-r-md
+            class="flex items-center justify-center h-full px-3 border-l border-text/8 text-dim rounded-r-md
               transition-colors group-hover:text-accent group-hover:bg-accent/10"
           >
             <LogIn size="0.8125rem" />

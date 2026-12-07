@@ -8,7 +8,7 @@
   {#each series as team (team.id)}
     <button
       class={[
-        "flex items-center gap-1.5 text-label transition-opacity",
+        "flex items-center gap-2 text-label transition-opacity",
         hovered !== null && hovered !== team.id && "opacity-25",
       ]}
       style:color={team.color}

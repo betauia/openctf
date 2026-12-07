@@ -14,13 +14,13 @@
   </kbd>
 {/snippet}
 
-<div class="flex items-center gap-4 px-4 py-2.5 bg-background border-t border-text/10 text-label text-dim">
-  <span class="flex items-center gap-1.5">
+<div class="flex items-center gap-4 px-4 py-3 bg-background border-t border-text/10 text-label text-dim">
+  <span class="flex items-center gap-2">
     {@render key("Up", ChevronUp)}{@render key("Down", ChevronDown)} navigate
   </span>
-  <span class="flex items-center gap-1.5">{@render key("Enter", CornerDownLeft)} open</span>
+  <span class="flex items-center gap-2">{@render key("Enter", CornerDownLeft)} open</span>
   {#if !inMenu}
-    <span class="flex items-center gap-1.5">{@render key("Right", ChevronRight)} actions</span>
+    <span class="flex items-center gap-2">{@render key("Right", ChevronRight)} actions</span>
   {/if}
-  <span class="flex items-center gap-1.5">{@render key("Esc")} {inMenu ? "back" : "close"}</span>
+  <span class="flex items-center gap-2">{@render key("Esc")} {inMenu ? "back" : "close"}</span>
 </div>

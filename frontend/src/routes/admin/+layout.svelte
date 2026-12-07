@@ -23,9 +23,9 @@
 </script>
 
 <div class="min-h-page mt-nav bg-raised text-text">
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-2.5 bg-background/60 border-b border-text/6">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3 bg-background/60 border-b border-text/6">
     <div class="flex items-center gap-1">
-      <ShieldCheck size="0.875rem" class="shrink-0 mr-1.5 text-accent" />
+      <ShieldCheck size="0.875rem" class="shrink-0 mr-2 text-accent" />
       {#each SECTIONS as section (section.href)}
         <a
           href={section.href}

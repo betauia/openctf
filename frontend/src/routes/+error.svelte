@@ -47,11 +47,11 @@
       {notFound ? joke : (page.error?.message ?? "An unexpected error occurred.")}
     </p>
     <div class="flex items-center justify-center gap-2 mt-6">
-      <button onclick={() => history.back()} class="btn-secondary h-8 px-3.5 text-xs">
+      <button onclick={() => history.back()} class="btn-secondary h-8 px-4 text-xs">
         <ChevronLeft size="0.8125rem" />
         Back
       </button>
-      <a href="/challenges" class="btn-primary h-8 px-3.5 text-xs">
+      <a href="/challenges" class="btn-primary h-8 px-4 text-xs">
         <House size="0.8125rem" />
         Challenges
       </a>

@@ -32,7 +32,7 @@
       <h1 class="text-2xl font-bold text-text truncate">
         {member.username}
       </h1>
-      <div class="flex flex-wrap items-center gap-2 mt-2.5">
+      <div class="flex flex-wrap items-center gap-2 mt-2">
         <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">
           {member.score} pts
         </span>
@@ -77,7 +77,7 @@
             <div class="text-body font-medium text-muted-text truncate group-hover:text-text">
               {solve.challenge}
             </div>
-            <div class="text-label text-dim mt-0.5">
+            <div class="text-label text-dim mt-1">
               {formatLabel(solve.category)}
             </div>
           </div>

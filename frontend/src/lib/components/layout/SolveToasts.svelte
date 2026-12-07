@@ -15,7 +15,7 @@
     <div
       transition:fly={{ x: 24, duration: 200 }}
       class={[
-        "relative pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-2.5 px-3",
+        "relative pointer-events-auto flex items-center gap-3 rounded-lg bg-elevated border py-3 px-3",
         mine ? "border-accent/50" : "border-text/10",
       ]}
     >

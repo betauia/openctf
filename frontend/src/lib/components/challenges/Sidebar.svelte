@@ -36,11 +36,11 @@
       onclick={() => onselect(cat)}
       style:--item-color={color}
       class={[
-        "group flex flex-col shrink-0 py-2.5 px-3 text-subtle text-left w-full transition-colors hover:bg-text/3",
+        "group flex flex-col shrink-0 py-3 px-3 text-subtle text-left w-full transition-colors hover:bg-text/3",
         activeCat === cat && "active",
       ]}
     >
-      <span class="flex items-center gap-2.5 mb-2 whitespace-nowrap">
+      <span class="flex items-center gap-2 mb-2 whitespace-nowrap">
         <span
           class="w-7.5 h-7.5 bg-elevated rounded-md flex items-center justify-center shrink-0
             text-dim transition-colors

@@ -114,7 +114,7 @@
             <td colspan="6" class="border-t border-b border-correct/18 bg-correct/6">
               <button
                 onclick={toggleCollapsed}
-                class="flex items-center gap-1.5 text-2xs tracking-caps py-1.5 px-3 w-full text-[var(--diff-easy)]"
+                class="flex items-center gap-2 text-2xs tracking-caps py-2 px-3 w-full text-[var(--diff-easy)]"
               >
                 <ChevronDown
                   size="0.6875rem"

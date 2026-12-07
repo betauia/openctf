@@ -64,7 +64,7 @@
           onkeydown={cancelOnEscape}
           class="field flex-1 min-w-0 max-w-56 h-6 px-2 py-0 text-body font-medium text-text"
         />
-        <button type="submit" class="btn-primary h-6 px-2.5 text-label"> Save </button>
+        <button type="submit" class="btn-primary h-6 px-3 text-label"> Save </button>
         <button type="button" onclick={() => (renaming = false)} class="shrink-0 text-label text-dim hover:text-text">
           Cancel
         </button>
@@ -82,14 +82,14 @@
         {/if}
       </div>
     {/if}
-    <div class="text-label text-dim mt-0.5">
+    <div class="text-label text-dim mt-1">
       {team.member_count}
       {team.member_count === 1 ? "member" : "members"}
     </div>
   </div>
 
   {#if team.invite_code}
-    <div class="flex items-center gap-1.5 shrink-0 text-dim">
+    <div class="flex items-center gap-2 shrink-0 text-dim">
       <span class="font-mono text-2xs select-all">{team.invite_code}</span>
       <CopyButton text={team.invite_code} size="0.75rem" title="Copy invite code" class="icon-btn" />
     </div>

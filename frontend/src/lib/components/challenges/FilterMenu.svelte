@@ -42,7 +42,7 @@
     onclick={() => (open = !open)}
     aria-label="Filters"
     aria-expanded={open}
-    class="relative flex items-center justify-center w-[2.125rem] h-[2.125rem] rounded-md bg-background border
+    class="relative flex items-center justify-center w-[2.125rem] h-9 rounded-md bg-background border
       transition-colors
       {open || activeCount ? 'border-accent/60 text-accent' : 'border-text/10 text-dim hover:text-soft'}"
   >

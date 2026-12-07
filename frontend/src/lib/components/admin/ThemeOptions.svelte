@@ -24,7 +24,7 @@
       <span class="h-6 flex items-center mb-3">
         <ThemeLogo theme={theme.id} color={theme.swatches[3]} class="h-full" />
       </span>
-      <span class="flex items-center gap-1.5">
+      <span class="flex items-center gap-2">
         {#each theme.swatches as color (color)}
           <span class="w-6 h-6 rounded border border-text/10" style:background={color}></span>
         {/each}

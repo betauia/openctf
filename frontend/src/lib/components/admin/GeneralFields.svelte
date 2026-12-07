@@ -5,7 +5,7 @@
 </script>
 
 {#snippet label(text: string, id: string)}
-  <label for={id} class="block mb-1.5 text-label text-subtle">{text}</label>
+  <label for={id} class="block mb-2 text-label text-subtle">{text}</label>
 {/snippet}
 
 <div>

@@ -25,8 +25,8 @@
     {:else}
       {#each entries as entry (entry.username + entry.challenge_id)}
         {@const playerId = playerIds.get(entry.username)}
-        <div class="flex items-center gap-3 py-2.5 px-5 border-t border-text/5">
-          <div class="flex items-center flex-wrap gap-1.5 text-xs flex-1 min-w-0">
+        <div class="flex items-center gap-3 py-3 px-5 border-t border-text/5">
+          <div class="flex items-center flex-wrap gap-2 text-xs flex-1 min-w-0">
             <svelte:element
               this={playerId ? "a" : "span"}
               href={playerId ? `/teams?member=${playerId}` : undefined}
@@ -42,7 +42,7 @@
             <a
               href={challengesHref({ open: entry.challenge_id })}
               title="Open {entry.challenge}"
-              class="text-label py-px px-1.75 cat-{entry.category} hover:underline underline-offset-2"
+              class="text-label py-px px-2 cat-{entry.category} hover:underline underline-offset-2"
             >
               {entry.challenge}
             </a>

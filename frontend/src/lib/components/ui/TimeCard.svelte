@@ -54,12 +54,12 @@
 </script>
 
 <div class="min-w-0 card px-4 py-3">
-  <div class={["flex items-center gap-1.5 text-label transition-colors duration-300", clock.color]}>
+  <div class={["flex items-center gap-2 text-label transition-colors duration-300", clock.color]}>
     <Clock size="0.75rem" />
     {clock.label}
   </div>
   <div class="mt-1 text-xl font-bold text-text tabular-nums truncate">
     {clock.value}
   </div>
-  <div class="mt-0.5 text-label text-muted-text/60 truncate">{clock.sub}</div>
+  <div class="mt-1 text-label text-muted-text/60 truncate">{clock.sub}</div>
 </div>

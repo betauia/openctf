@@ -33,11 +33,11 @@
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
               <h2 class="text-2xl font-bold text-text truncate">{selected.name}</h2>
               {#if selected.banned}<Tag label="banned" tone="wrong" />{/if}
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <div class="flex flex-wrap items-center gap-2 mt-2">
               <span class="pill text-soft">
                 <Trophy size="0.6875rem" class="text-pts" />
                 Rank #{selected.rank}
@@ -98,7 +98,7 @@
                   <a
                     href={challengesHref({ open: challenge.id })}
                     title="Open {challenge.title}"
-                    class="group flex items-center gap-3 px-5 py-2.5 border-t border-text/5
+                    class="group flex items-center gap-3 px-5 py-3 border-t border-text/5
                       transition-colors hover:bg-text/4"
                   >
                     <CategoryIcon category={challenge.category} size="sm" />
