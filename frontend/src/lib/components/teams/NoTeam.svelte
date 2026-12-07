@@ -27,12 +27,13 @@
 </script>
 
 {#snippet formCard(title: string, description: string, Icon: typeof Plus, form: "create" | "join")}
+  {@const failed = error !== "" && lastForm === form}
   <section class="card px-5 pt-4 pb-5">
     <div class="flex items-center gap-2 card-title">
       <Icon size="0.875rem" class="text-accent" />
       {title}
     </div>
-    <p class="mt-1 mb-4 text-label text-dim">{description}</p>
+    <p class="mt-1 mb-4 text-label {failed ? 'text-wrong' : 'text-dim'}">{failed ? error : description}</p>
     <form onsubmit={(e) => submit(e, form)} class="flex gap-2">
       {#if form === "create"}
         <input type="text" placeholder="Team name" autocomplete="off" bind:value={newName} class="field h-9 py-0" />
@@ -46,12 +47,9 @@
         />
       {/if}
       <button type="submit" disabled={busy} class="btn-primary shrink-0">
-        {busy && lastForm === form ? "Working..." : form === "create" ? "Create" : "Join"}
+        {form === "create" ? "Create" : "Join"}
       </button>
     </form>
-    {#if error && lastForm === form}
-      <p class="mt-2 text-label text-wrong">{error}</p>
-    {/if}
   </section>
 {/snippet}
 

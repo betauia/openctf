@@ -1,6 +1,6 @@
 import { error, redirect } from "@sveltejs/kit";
 import { ApiError } from "#library/api/api.js";
-import { loginFor } from "#library/api/redirect.js";
+import { afterLogin, loginFor } from "#library/api/redirect.js";
 import { errorMessage } from "#library/utils.js";
 import type { User } from "#library/types.js";
 
@@ -14,6 +14,18 @@ export async function requireUser<T extends { user: User | null; signedOutBy: st
   const data = await parent();
   if (!data.user) redirect(302, loginFor(url.pathname + url.search, data.signedOutBy ?? undefined));
   return data as T & { user: User };
+}
+
+export async function requireGuest<T extends { user: User | null }>({
+  parent,
+  url,
+}: {
+  parent: () => Promise<T>;
+  url: URL;
+}): Promise<T> {
+  const data = await parent();
+  if (data.user) redirect(302, afterLogin(url));
+  return data;
 }
 
 function rethrow(cause: unknown): never {
