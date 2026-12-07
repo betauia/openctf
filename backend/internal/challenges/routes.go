@@ -7,6 +7,7 @@ import (
 	"mime"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 	"uuid"
@@ -15,6 +16,7 @@ import (
 
 	"github.com/betauia/openctf/backend/internal/auth"
 	"github.com/betauia/openctf/backend/internal/database"
+	"github.com/betauia/openctf/backend/internal/database/dbgen"
 	"github.com/betauia/openctf/backend/internal/httpx"
 	"github.com/betauia/openctf/backend/internal/policy"
 )
@@ -22,6 +24,8 @@ import (
 func (h *Handler) Register(mux *http.ServeMux) {
 	// Player
 	mux.HandleFunc("GET /api/challenges", h.a.Authorise(policy.ChallengeRead, h.getChallenges))
+	mux.HandleFunc("GET /api/challenges/recent-solves", h.a.Authorise(policy.ChallengeViewSolves, h.recentSolves))
+	mux.HandleFunc("GET /api/challenges/stats", h.a.Authorise(policy.ChallengeRead, h.stats))
 	mux.HandleFunc("GET /api/challenges/{id}", h.a.Authorise(policy.ChallengeRead, h.getChallenge))
 	mux.HandleFunc("GET /api/challenges/{id}/solves", h.a.Authorise(policy.ChallengeViewSolves, h.viewSolves))
 	mux.HandleFunc("GET /api/challenges/{id}/files", h.a.Authorise(policy.ChallengeDownload, h.getFiles))
@@ -36,13 +40,81 @@ func (h *Handler) Register(mux *http.ServeMux) {
 }
 
 // Player Functions
-// Can potentially add filtering by category, depending on what Frontend developer wants
+
+// getChallenges lists the visible challenges, filtered and sorted by the query parameters.
 func (h *Handler) getChallenges(w http.ResponseWriter, r *http.Request, u *auth.User) {
+	h.listFiltered(w, r, u, policy.ChallengeRead, false)
+}
+
+// listFiltered answers a challenge list request: the authorised challenges narrowed by the
+// query parameters, in the default order unless sort is given.
+func (h *Handler) listFiltered(w http.ResponseWriter, r *http.Request, u *auth.User, action string, includeHidden bool) {
+	lq := parseListQuery(r.URL.Query())
+	challenges, ok := h.allowedChallenges(w, r, u, action, includeHidden)
+	if !ok {
+		return
+	}
+	var solved map[string]bool
+	if lq.needsSolved() && u != nil {
+		ids, err := dbgen.New(h.pool).ListSolvedChallengeIDs(r.Context(), u.ID)
+		if err != nil {
+			httpx.InternalError(w, r, err)
+			return
+		}
+		solved = make(map[string]bool, len(ids))
+		for _, id := range ids {
+			solved[id.String()] = true
+		}
+	}
+	httpx.JSON(w, http.StatusOK, lq.apply(challenges, solved, includeHidden))
+}
+
+// recentSolves lists the latest solves, newest first, in the shape of the live "solve" event.
+func (h *Handler) recentSolves(w http.ResponseWriter, r *http.Request, u *auth.User) {
+	limit, err := strconv.Atoi(r.URL.Query().Get("limit"))
+	if err != nil || limit < 1 || limit > 50 {
+		limit = 12
+	}
+	rows, err := dbgen.New(h.pool).ListRecentSolves(r.Context(), int32(limit))
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	out := make([]solveEvent, len(rows))
+	for i, s := range rows {
+		out[i] = solveEvent{ChallengeID: s.ChallengeID, Challenge: s.Challenge, Category: s.Category, Points: int(s.Points),
+			UserID: s.UserID, Username: s.Username, TeamID: s.TeamID, Team: s.Team, SolvedAt: s.SolvedAt}
+	}
+	httpx.JSON(w, http.StatusOK, out)
+}
+
+// stats reports how many of the challenges the caller can see their team (or they alone) have solved.
+func (h *Handler) stats(w http.ResponseWriter, r *http.Request, u *auth.User) {
 	challenges, ok := h.allowedChallenges(w, r, u, policy.ChallengeRead, false)
 	if !ok {
 		return
 	}
-	httpx.JSON(w, http.StatusOK, challenges)
+	solved := 0
+	if u != nil {
+		ids, err := dbgen.New(h.pool).ListSolvedChallengeIDs(r.Context(), u.ID)
+		if err != nil {
+			httpx.InternalError(w, r, err)
+			return
+		}
+		solvedSet := make(map[uuid.UUID]bool, len(ids))
+		for _, id := range ids {
+			solvedSet[id] = true
+		}
+		for _, c := range challenges {
+			if solvedSet[c.ID] {
+				solved++
+			}
+		}
+	}
+	httpx.JSON(w, http.StatusOK, struct {
+		Solved int `json:"solved"`
+		Total  int `json:"total"`
+	}{solved, len(challenges)})
 }
 
 func (h *Handler) getChallenge(w http.ResponseWriter, r *http.Request, u *auth.User) {
@@ -185,11 +257,11 @@ func (h *Handler) submitFlag(w http.ResponseWriter, r *http.Request, u *auth.Use
 			return err
 		}
 		points = c.Points
-		if _, err := tx.Exec(ctx, `UPDATE challenges SET solves = solves + 1 WHERE id = $1`, c.ID); err != nil {
+		q := dbgen.New(tx)
+		if err := q.IncrementChallengeSolves(ctx, c.ID); err != nil {
 			return err
 		}
-		_, err = tx.Exec(ctx, `UPDATE users SET score = score + $1 WHERE id = $2`, c.Points, u.ID)
-		return err
+		return q.AddUserScore(ctx, dbgen.AddUserScoreParams{Points: int32(c.Points), ID: u.ID})
 	})
 	if err != nil {
 		httpx.InternalError(w, r, err)
@@ -205,7 +277,9 @@ func (h *Handler) publishSolve(ctx context.Context, c challenge, u *auth.User) {
 	var teamID *uuid.UUID
 	var team *string
 	if u.TeamID != nil {
-		_ = h.pool.QueryRow(ctx, `SELECT id, name FROM teams WHERE id = $1 AND NOT hidden`, *u.TeamID).Scan(&teamID, &team)
+		if t, err := dbgen.New(h.pool).GetVisibleTeamName(ctx, *u.TeamID); err == nil {
+			teamID, team = &t.ID, &t.Name
+		}
 	}
 	h.publish("solve", solveEvent{
 		ChallengeID: c.ID,
@@ -222,11 +296,7 @@ func (h *Handler) publishSolve(ctx context.Context, c challenge, u *auth.User) {
 
 // Admin Functions
 func (h *Handler) adminGetChallenges(w http.ResponseWriter, r *http.Request, u *auth.User) {
-	challenges, ok := h.allowedChallenges(w, r, u, policy.ChallengeReadSecrets, true)
-	if !ok {
-		return
-	}
-	httpx.JSON(w, http.StatusOK, challenges)
+	h.listFiltered(w, r, u, policy.ChallengeReadSecrets, true)
 }
 func (h *Handler) adminGetChallenge(w http.ResponseWriter, r *http.Request, u *auth.User) {
 	challenge, ok := h.allowedChallenge(w, r, u, policy.ChallengeReadSecrets)

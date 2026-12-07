@@ -45,6 +45,9 @@ func run() error {
 	if err := auth.EnsureDefaultAdmin(ctx, pool, cfg.AdminPassword, cfg.AdminEmail); err != nil {
 		return err
 	}
+	if err := auth.EnsureTestPlayer(ctx, pool, cfg.PlayerName, cfg.PlayerPass); err != nil {
+		return err
+	}
 
 	ps, err := policy.LoadFile(cfg.PolicyFile)
 	if err != nil {
