@@ -213,6 +213,28 @@ A screen uses about three values, and bigger type gets more space around it.
 Existing screens use plain numbers for the same sizes: `gap-2` is tight, `gap-4`
 is base and `gap-8` is section. New code uses the named steps.
 
+## Page width
+
+A page does not change width when you move between pages, as long as it follows
+one of three shapes.
+
+- **Content pages** use `w-full max-w-content mx-auto`. The `max-w-content`
+  token is 75rem and is set in `@theme`. This is home, teams, scoreboard,
+  account, the admin pages and the no-team page.
+- **Reading pages** use `w-full max-w-3xl mx-auto`. The rules page is one.
+- **Full-width pages** fill the screen with no maximum. The challenges page is
+  one.
+
+```svelte
+<div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">...</div>
+```
+
+Always write `w-full` next to `mx-auto`. In a flex parent, `mx-auto` alone makes
+the box shrink to its content, so its width follows what is inside.
+
+`global.css` also reserves the scrollbar space with `scrollbar-gutter: stable`.
+The page does not shift sideways when a scrollbar appears.
+
 ## Nested corners
 
 The inner radius is the outer radius minus the border minus the padding. A 12px

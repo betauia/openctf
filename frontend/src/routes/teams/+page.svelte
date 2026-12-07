@@ -42,7 +42,7 @@
     </div>
   {:else if data.member.value}
     <div class="flex-1">
-      <div class="max-w-content mx-auto flex flex-col">
+      <div class="w-full max-w-content mx-auto flex flex-col">
         <MemberDetail member={data.member.value} />
       </div>
     </div>
