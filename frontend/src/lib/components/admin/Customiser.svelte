@@ -97,7 +97,7 @@
   }
 </script>
 
-<div class="grid grid-cols-1 lg:grid-cols-[26rem_minmax(0,1fr)] gap-4 items-start">
+<div class="grid grid-cols-1 lg:grid-cols-[26rem_minmax(0,1fr)] gap-3 items-start">
   <form onsubmit={save} class="card overflow-hidden">
     {#each SECTIONS as section, index (section.id)}
       <details open={index === 0} class={["group", index > 0 && "border-t border-text/6"]}>

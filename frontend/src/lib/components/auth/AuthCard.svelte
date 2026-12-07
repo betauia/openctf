@@ -17,18 +17,20 @@
     $props();
 </script>
 
-<div class="bg-raised text-text pt-nav min-h-screen flex items-center justify-center">
+<div class="bg-raised text-text pt-nav min-h-dvh flex items-center justify-center">
   <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
-    <h1 class={["text-2xl font-bold text-strong m-0", notice ? "mb-2" : "mb-5"]}>{title}</h1>
+    <h1 class={["text-2xl font-bold text-strong text-center m-0", notice ? "mb-2" : "mb-4"]}>{title}</h1>
 
     {#if notice}
-      <p class="text-xs leading-[1.6] text-wrong/80 mt-0 mb-4">{notice}</p>
+      <p class="text-xs leading-[1.6] text-wrong/80 text-center mt-0 mb-4">{notice}</p>
     {/if}
 
     <form {onsubmit}>
       {@render children()}
 
-      <div class="text-label text-wrong min-h-4 mb-2">{error}</div>
+      {#if error}
+        <div class="text-label text-wrong mb-3">{error}</div>
+      {/if}
 
       <button type="submit" disabled={busy} class="btn-primary w-full">
         {busy ? "..." : submitLabel}

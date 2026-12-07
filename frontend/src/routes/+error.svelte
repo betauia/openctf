@@ -38,7 +38,7 @@
 <svelte:head><title>{page.status} | OpenCTF</title></svelte:head>
 
 <div class="min-h-page mt-nav bg-raised text-text flex items-center justify-center px-6">
-  <div class="w-full max-w-[28rem] card rounded-xl p-8 text-center">
+  <div class="w-full max-w-md card rounded-xl p-8 text-center">
     <div class="text-5xl font-bold text-accent tabular-nums">{page.status}</div>
     <h1 class="m-0 mt-3 text-lg font-bold text-text">
       {notFound ? "Page not found" : "Something went wrong"}

@@ -29,7 +29,7 @@
     {#if !selected}
       <div class="h-full flex items-center justify-center text-body text-dim">Pick a team on the left to scout it.</div>
     {:else}
-      <div class="max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+      <div class="max-w-content mx-auto p-6 flex flex-col gap-3">
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">
@@ -82,7 +82,7 @@
           <div class="card py-12 text-center text-xs text-dim">Loading solves...</div>
         {:then loaded}
           {@const categories = loaded?.comparison?.categories ?? []}
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {#if comparing}
               <div class="relative min-w-0 min-h-80">
                 <div class="absolute inset-0 grid">

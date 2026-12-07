@@ -20,7 +20,7 @@
   }
 </script>
 
-<div class="w-full p-6 flex flex-col gap-4">
+<div class="w-full p-6 flex flex-col gap-3">
   <button onclick={back} class="back-btn self-start">
     <ChevronLeft size="0.875rem" />
     Back

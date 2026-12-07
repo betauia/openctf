@@ -42,7 +42,7 @@
 <svelte:head><title>Account | OpenCTF</title></svelte:head>
 
 <div class="min-h-page mt-nav bg-raised text-text">
-  <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+  <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
     <section class="card p-6 flex flex-wrap items-center gap-6">
       <Avatar name={data.user.username} size="xl" />
       <div class="flex-1 min-w-60">

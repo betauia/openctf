@@ -53,7 +53,7 @@
   </section>
 {/snippet}
 
-<div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+<div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
   <section class="card p-6 flex flex-wrap items-center gap-6">
     <div class="flex items-center justify-center w-16 h-16 rounded-lg border border-dashed border-text/20 text-dim">
       <Users size="1.5rem" />
@@ -72,7 +72,7 @@
     </div>
   </section>
 
-  <div class="grid grid-cols-2 gap-4">
+  <div class="grid grid-cols-2 gap-3">
     {@render formCard("Create a team", "Start a new team and invite others.", Plus, "create")}
     {@render formCard("Join a team", "Paste an invite code from a teammate.", LogIn, "join")}
   </div>

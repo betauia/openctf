@@ -1,5 +1,6 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
+  import DifficultyBadge from "#components/ui/DifficultyBadge.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { AdminChallenge } from "#library/types.js";
@@ -41,15 +42,12 @@
     </button>
   </td>
   <td class="td text-center">
-    <button
-      onclick={() => ondifficulty(difficulty)}
+    <DifficultyBadge
+      difficulty={challenge.difficulty}
       title="Only show {formatLabel(challenge.difficulty)}"
-      aria-pressed={filter.diff?.includes(difficulty) ?? false}
-      class="inline-flex items-center align-middle gap-1 py-px px-2 text-2xs tracking-caps transition-opacity hover:opacity-75
-        diff-{difficulty}"
-    >
-      {formatLabel(challenge.difficulty)}
-    </button>
+      pressed={filter.diff?.includes(difficulty) ?? false}
+      onclick={() => ondifficulty(difficulty)}
+    />
   </td>
   <td class="td text-body font-bold text-pts text-center">{challenge.points}</td>
   <td class="td text-xs text-subtle text-center">

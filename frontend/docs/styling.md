@@ -205,6 +205,9 @@ field, and the two groups sit 32px apart:
 </section>
 ```
 
+Cards on a page sit 12px apart, which is `gap-3`. That keeps them close without
+touching.
+
 A screen uses about three values, and bigger type gets more space around it.
 
 Existing screens use plain numbers for the same sizes: `gap-2` is tight, `gap-4`

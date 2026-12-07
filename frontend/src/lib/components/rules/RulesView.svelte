@@ -2,7 +2,7 @@
   let { rules }: { rules: string } = $props();
 </script>
 
-<div class="max-w-[48rem] mx-auto p-6 flex flex-col gap-4">
+<div class="max-w-3xl mx-auto p-6 flex flex-col gap-3">
   <h1 class="m-0 mt-4 text-2xl font-bold text-text">Rules</h1>
   <section class="card p-6">
     {#if rules.trim()}

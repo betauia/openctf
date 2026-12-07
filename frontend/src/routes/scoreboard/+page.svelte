@@ -48,7 +48,7 @@
   />
 {:else}
   <div class="min-h-page mt-nav bg-raised">
-    <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+    <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
       <h1 class="sr-only">Scoreboard</h1>
       {#if data.teams.length === 0}
         <div class="flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>
@@ -60,7 +60,7 @@
         {:else}
           {@render controls()}
         {/if}
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3">
           <LeaderboardTab teams={data.teams} myTeam={data.myTeam} rows={10} />
           <div class="relative min-h-80">
             <PlayerLeaderboard players={data.players} meId={data.user.id} />

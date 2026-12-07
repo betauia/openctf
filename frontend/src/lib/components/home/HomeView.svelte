@@ -41,7 +41,7 @@
   </a>
 {/snippet}
 
-<div class="@container w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+<div class="@container w-full max-w-content mx-auto p-6 flex flex-col gap-3">
   <section class="card p-8 flex flex-wrap items-center justify-between gap-8">
     <div class="flex flex-col items-start gap-4 min-w-0">
       <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-10" />
@@ -74,7 +74,7 @@
     </div>
   </section>
 
-  <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-4 items-start">
+  <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-3 items-start">
     <section class="card overflow-hidden">
       <div class="flex items-center justify-between px-5 pt-4 pb-3">
         <div class="card-title">Top teams</div>
@@ -92,7 +92,7 @@
       {/each}
     </section>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
       {#if user}
         <section class="card px-5 pt-4 pb-5">
           <div class="flex items-center justify-between mb-3">

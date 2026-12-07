@@ -39,7 +39,7 @@
       <div class="flex flex-col items-center gap-2 py-14 px-6 border-t border-text/5 text-center">
         <Box size="1.5rem" class="text-faint" />
         <div class="text-body text-soft">Container instances aren't available yet</div>
-        <div class="text-label text-dim max-w-[28rem]">
+        <div class="text-label text-dim max-w-md">
           The backend has no instance API right now, so there's nothing to list.
         </div>
       </div>

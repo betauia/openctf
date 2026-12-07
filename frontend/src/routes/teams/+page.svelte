@@ -42,14 +42,14 @@
     </div>
   {:else if data.member.value}
     <div class="flex-1">
-      <div class="max-w-[75rem] mx-auto flex flex-col">
+      <div class="max-w-content mx-auto flex flex-col">
         <MemberDetail member={data.member.value} />
       </div>
     </div>
   {:else}
     <div class="flex-1 flex flex-col">
       {#if data.myTeam}
-        <div class="w-full max-w-[75rem] mx-auto p-6 flex flex-col gap-4">
+        <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
           <TeamHeader
             team={data.myTeam}
             maxTeamSize={data.maxTeamSize}
@@ -64,7 +64,7 @@
             </div>
           {/if}
 
-          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22.5rem] gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22.5rem] gap-3">
             <div class="grid min-w-0">
               <MemberTable
                 members={data.myTeam.members}

@@ -215,7 +215,7 @@
   <div
     bind:clientWidth={canvas.width}
     bind:clientHeight={canvas.height}
-    class="relative flex-1 min-h-0 m-6 grid grid-cols-12 grid-rows-12 gap-4"
+    class="relative flex-1 min-h-0 m-6 grid grid-cols-12 grid-rows-12 gap-3"
   >
     {#if editing}
       {#each { length: GRID * GRID } as _, cell (cell)}

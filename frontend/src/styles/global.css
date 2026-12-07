@@ -34,6 +34,7 @@
   --color-strong: color-mix(in oklab, var(--text-color) 85%, transparent);
 
   --radius-inset: 3px;
+  --container-content: 75rem;
 
   --tracking-caps: 0.1em;
   --default-transition-duration: 100ms;

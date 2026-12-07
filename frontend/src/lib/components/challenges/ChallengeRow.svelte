@@ -1,5 +1,6 @@
 <script lang="ts">
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
+  import DifficultyBadge from "#components/ui/DifficultyBadge.svelte";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel, pad2 } from "#library/utils.js";
@@ -61,13 +62,10 @@
     {challenge.points}
   </td>
   <td class="td text-center">
-    <button
-      onclick={(e) => filterFromCell(e, { diff: [difficulty] })}
+    <DifficultyBadge
+      difficulty={challenge.difficulty}
       title="Show all {formatLabel(challenge.difficulty)} challenges"
-      class="inline-flex items-center align-middle gap-1 py-px px-2 text-2xs tracking-caps transition-opacity hover:opacity-75
-        diff-{difficulty}"
-    >
-      {formatLabel(challenge.difficulty)}
-    </button>
+      onclick={(e) => filterFromCell(e, { diff: [difficulty] })}
+    />
   </td>
 </tr>
