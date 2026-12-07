@@ -168,3 +168,42 @@ textarea {
       hover:text-muted-text;
   }
 }
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  animation: skeleton-in 250ms ease-out both;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.skeleton-pulse * {
+  color: transparent !important;
+}
+
+.skeleton-pulse :not(:has(*)) {
+  background-color: color-mix(in srgb, var(--text-color) 7%, transparent);
+  border-radius: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-pulse {
+    animation: none;
+  }
+}

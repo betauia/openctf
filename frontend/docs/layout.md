@@ -38,6 +38,28 @@ frontend  localhost:4000   forwards it
 backend   localhost:8000   answers with JSON
 ```
 
+### Loading
+
+A page waits for its load function before it shows. If a move to another page
+takes longer than 100ms, a skeleton takes its place until the page is ready. It
+fades in over 250ms, so a page that arrives a moment later barely shows it.
+
+The skeleton is a copy of the page. When you leave a page, `skeletonSnapshot.ts`
+saves its markup in one `localStorage` entry, with the text, links and data
+removed. The next slow move to that page plays the copy back as plain HTML. It
+needs no work from you: a card you add or resize shows up in the skeleton the
+next time you leave the page.
+
+A page you have never visited gets a generic skeleton. The copies belong to one
+version of the app, so a new deploy starts fresh.
+
+The skeleton costs almost nothing to draw. It is static HTML with no components,
+and it animates only opacity, so it stays smooth on slow hardware. People who
+prefer reduced motion get no animation.
+
+Changes on the same page, like a filter or a search, do not show the skeleton.
+It would unmount the search box while you type.
+
 ### Login
 
 The backend sets `HttpOnly` cookies, so page scripts never see the tokens.

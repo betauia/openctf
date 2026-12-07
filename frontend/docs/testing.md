@@ -19,6 +19,18 @@ the projector view and the nav. These run in Chromium and Firefox.
 scoreboard and the 404 page. They also check that signed-in visitors on `/login`
 are sent on, and that players cannot open the admin area.
 
+**Loading skeletons.** Humans are impatient beings. Give them a slow API and
+they click again, then again, then blame the website. So after 100 milliseconds
+they get a skeleton instead: every card and the whole layout, minus the data. A
+calming ghost of the page, until the real one shows up.
+
+The tests slow the API on purpose. Moving to challenges, teams, the scoreboard
+and home must show the skeleton and then the page. The tests visit a page and
+leave it first, so the app has saved a copy of it. Every card in the skeleton
+must then sit within 4 pixels of the real card, so nothing jumps when the data
+arrives. Moving between admin pages keeps the tabs. Typing in the search does
+not show a skeleton or lose focus.
+
 **Session.** Signing in, returning to the page the visitor came from, logging
 out, and a taken username.
 

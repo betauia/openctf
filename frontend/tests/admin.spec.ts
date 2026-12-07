@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { blockLiveStream, layoutProblems, openPage, trackErrors } from "./helpers";
+import { blockLiveStream, layoutProblems, openPage, skeleton, slowApi, trackErrors } from "./helpers";
 
 test.use({ storageState: "tests/.admin-auth.json" });
 
@@ -35,4 +35,16 @@ test("the admin sections link to each other", async ({ page }) => {
     await page.locator(`a[href='${section.path}']`).first().click();
     await expect(page).toHaveURL(new RegExp(`${section.path}$`));
   }
+});
+
+test("moving between admin pages keeps the tabs in the skeleton", async ({ page }) => {
+  await openPage(page, "/admin/teams");
+  await page.locator("a[href='/admin/config']").first().click();
+  await expect(page).toHaveURL(/\/admin\/config$/);
+  await slowApi(page);
+  await page.locator("a[href='/admin/teams']").first().click();
+  await expect(skeleton(page)).toBeVisible();
+  await expect(skeleton(page).locator("a")).not.toHaveCount(0);
+  await expect(skeleton(page)).toBeHidden({ timeout: 10_000 });
+  await expect(page.getByPlaceholder("Search teams")).toBeVisible();
 });

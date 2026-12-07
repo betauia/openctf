@@ -1,10 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   blockLiveStream,
+  cardBoxes,
   currentTeam,
   currentUser,
   layoutProblems,
   openPage,
+  skeleton,
+  slowApi,
   trackErrors,
   type MyTeam,
 } from "./helpers";
@@ -176,5 +179,60 @@ test.describe("rules and unknown pages", () => {
       await openPage(page, path);
       await expect(page.getByText(/404/).first()).toBeVisible();
     }
+  });
+});
+
+test.describe("loading skeletons", () => {
+  const PAGES = [
+    { name: "challenges", href: "/challenges", ready: (page: Page) => page.getByPlaceholder("Search challenges...") },
+    { name: "teams", href: "/teams", ready: (page: Page) => page.getByRole("heading", { name: team.name }) },
+    { name: "scoreboard", href: "/scoreboard", ready: (page: Page) => page.getByText(team.name).first() },
+    { name: "home", href: "/", ready: (page: Page) => page.getByText("Top teams") },
+  ];
+
+  async function startSlowMoveTo(page: Page, href: string) {
+    await openPage(page, "/rules");
+    await slowApi(page);
+    await page.locator(`nav a[href='${href}']`).first().click();
+    await expect(skeleton(page)).toBeVisible();
+  }
+
+  test("a page you have never visited still gets a skeleton", async ({ page }) => {
+    await startSlowMoveTo(page, "/teams");
+    await expect(skeleton(page)).toBeHidden({ timeout: 10_000 });
+    await expect(PAGES[1].ready(page)).toBeVisible();
+  });
+
+  for (const { name, href, ready } of PAGES) {
+    test(`moving to ${name} shows a skeleton with the same cards, then the page`, async ({ page }) => {
+      await openPage(page, href);
+      await page.locator("nav a[href='/rules']").click();
+      await expect(page).toHaveURL(/\/rules$/);
+      await startSlowMoveTo(page, href);
+      const during = await cardBoxes(page);
+      await expect(skeleton(page)).toBeHidden({ timeout: 10_000 });
+      await expect(ready(page)).toBeVisible();
+      const real = await cardBoxes(page);
+
+      expect(during.length).toBe(real.length);
+      during.forEach((box, index) => {
+        expect(Math.abs(box.x - real[index].x), `card ${index} left edge`).toBeLessThan(3);
+        expect(Math.abs(box.width - real[index].width), `card ${index} width`).toBeLessThan(3);
+        expect(Math.abs(box.y - real[index].y), `card ${index} top edge`).toBeLessThan(4);
+        expect(Math.abs(box.height - real[index].height), `card ${index} height`).toBeLessThan(4);
+      });
+    });
+  }
+
+  test("typing in the search does not show the skeleton or lose focus", async ({ page }) => {
+    await openPage(page, "/challenges");
+    await slowApi(page);
+    const search = page.getByPlaceholder("Search challenges...");
+    await search.click();
+    await search.pressSequentially("hello", { delay: 80 });
+    await page.waitForTimeout(600);
+    await expect(skeleton(page)).toHaveCount(0);
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue("hello");
   });
 });
