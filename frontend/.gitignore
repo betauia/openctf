@@ -27,5 +27,6 @@ pnpm-debug.log*
 
 # playwright
 tests/.auth.json
+tests/.admin-auth.json
 test-results/
 playwright-report/

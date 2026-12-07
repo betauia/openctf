@@ -88,3 +88,16 @@ export async function listChallenges(page: Page): Promise<Challenge[]> {
   const response = await page.request.get("/api/challenges");
   return response.ok() ? response.json() : [];
 }
+
+export type Me = { id: string; username: string; role: string };
+export type TeamMember = { id: string; username: string };
+export type MyTeam = { id: string; name: string; is_captain: boolean; invite_code?: string; members: TeamMember[] };
+
+export async function currentUser(page: Page): Promise<Me> {
+  return (await page.request.get("/api/auth/me")).json();
+}
+
+export async function currentTeam(page: Page): Promise<MyTeam | null> {
+  const response = await page.request.get("/api/teams/mine");
+  return response.ok() ? response.json() : null;
+}
