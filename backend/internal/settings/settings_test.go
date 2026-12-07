@@ -349,3 +349,12 @@ func TestTheThemeEnvironmentVariableSetsTheStartingTheme(t *testing.T) {
 		})
 	}
 }
+
+func TestTheDefaultThemeIsBetauia(t *testing.T) {
+	baseline(t)
+	t.Setenv("THEME", "")
+
+	if got := current(t, newEnv(t)).Theme; got != "betauia" {
+		t.Errorf("default theme = %q, want betauia", got)
+	}
+}
