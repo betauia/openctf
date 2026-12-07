@@ -25,7 +25,6 @@
     onsolves: (challenge: Challenge) => void;
   } = $props();
 
-  const COLLAPSE_KEY = "openctf_solved_collapsed";
   const COLUMNS = [
     { key: "n", label: "#" },
     { key: "title", label: "Challenges" },
@@ -35,7 +34,7 @@
     { key: "difficulty", label: "Difficulty" },
   ] as const;
 
-  let collapsed = $state(loadCollapsed());
+  let collapsed = $state(false);
 
   let unsolvedRows = $derived(rows.filter((c) => !solved.has(c.id)));
   let solvedRows = $derived(rows.filter((c) => solved.has(c.id)));
@@ -44,29 +43,18 @@
     sort = { key, desc: sort.key === key && !sort.desc };
   }
 
-  function loadCollapsed() {
-    try {
-      return localStorage.getItem(COLLAPSE_KEY) === "true";
-    } catch {
-      return false;
-    }
-  }
-
   function toggleCollapsed() {
     collapsed = !collapsed;
-    try {
-      localStorage.setItem(COLLAPSE_KEY, String(collapsed));
-    } catch {}
   }
 </script>
 
-<div class="flex-1 min-h-0 overflow-auto px-4 pt-1 pb-4">
+<div class="flex-1 min-h-0 overflow-auto px-4 pb-4">
   {#if error}
     <div class="text-center py-20 text-body text-wrong/70">{error}</div>
   {:else if rows.length === 0}
     <div class="text-center py-20 text-body text-faint">No challenges available</div>
   {:else}
-    <table class="w-full min-w-[40rem] border-separate border-spacing-x-0 border-spacing-y-0.5">
+    <table class="w-full min-w-[40rem] -mt-0.5 border-separate border-spacing-x-0 border-spacing-y-0.5">
       <thead class="sticky top-0 z-10 [&_th]:bg-raised">
         <tr class="border-b border-border-subtle">
           {#each COLUMNS as { key, label }, i (key)}

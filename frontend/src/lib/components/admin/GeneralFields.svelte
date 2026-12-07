@@ -39,7 +39,7 @@
     role="switch"
     aria-checked={draft.registration}
     onclick={() => (draft.registration = !draft.registration)}
-    class="flex items-center justify-between gap-3 h-[2.875rem] px-3 rounded-md bg-background border
+    class="flex items-center justify-between gap-3 h-9.5 px-3 rounded-md bg-background border
       border-text/10 text-sm text-muted-text transition-colors hover:border-text/20"
   >
     Registration open

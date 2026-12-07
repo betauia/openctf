@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import type { Snippet } from "svelte";
   import FinalPill from "#components/scoreboard/FinalPill.svelte";
   import PlayerPodium from "#components/scoreboard/PlayerPodium.svelte";
   import RecentSolves from "#components/scoreboard/RecentSolves.svelte";
@@ -39,6 +40,12 @@
   let { settings, teams, players, series, solves, start, end, ended }: Props = $props();
 
   const IDS = Object.keys(CARDS) as CardId[];
+  const CARD_VIEWS: Record<CardId, Snippet> = {
+    leaderboard: leaderboardCard,
+    solves: solvesCard,
+    chart: chartCard,
+    podium: podiumCard,
+  };
 
   let recentSolves = $derived(solves);
   let layout = $state(loadLayout());
@@ -149,14 +156,20 @@
   }
 </script>
 
-{#snippet card(id: CardId)}
-  {#if id === "leaderboard"}
-    <TvLeaderboard {teams} />
-  {:else if id === "solves"}
-    <RecentSolves solves={recentSolves} />
-  {:else if id === "podium"}
-    <PlayerPodium {players} />
-  {:else if series.length > 0}
+{#snippet leaderboardCard()}
+  <TvLeaderboard {teams} />
+{/snippet}
+
+{#snippet solvesCard()}
+  <RecentSolves solves={recentSolves} />
+{/snippet}
+
+{#snippet podiumCard()}
+  <PlayerPodium {players} />
+{/snippet}
+
+{#snippet chartCard()}
+  {#if series.length > 0}
     <ScoreChart {series} {start} {end} fill />
   {:else}
     <div class="card h-full p-5 flex items-center justify-center text-body text-dim">No solves yet</div>
@@ -165,7 +178,7 @@
 
 <svelte:window onkeydown={exitOnEscape} />
 
-<div class="flex flex-col h-screen bg-raised overflow-hidden">
+<div class="flex flex-col h-dvh bg-raised overflow-hidden">
   <header class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 pt-6">
     <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-8" />
     <div class="flex flex-col items-center gap-2">
@@ -243,7 +256,7 @@
           style:grid-row="{rect.y + 1} / span {rect.h}"
           class="relative min-w-0 min-h-0 grid grid-rows-[minmax(0,1fr)]"
         >
-          {@render card(id)}
+          {@render CARD_VIEWS[id]()}
           {#if editing}
             <div
               class={[
