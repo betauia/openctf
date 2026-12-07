@@ -1,5 +1,8 @@
 {
   "printWidth": 120,
   "plugins": ["prettier-plugin-svelte"],
-  "overrides": [{ "files": "*.svelte", "options": { "parser": "svelte" } }]
+  "overrides": [
+    { "files": "*.svelte", "options": { "parser": "svelte" } },
+    { "files": "*.md", "options": { "printWidth": 80, "proseWrap": "always" } }
+  ]
 }
