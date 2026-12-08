@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "./themes/uiactf.css";
 @import "./themes/betauia.css";
+@import "./themes/uiactf.css";
 @import "./themes/special.css";
 
 @theme inline {
@@ -17,31 +17,47 @@
   --color-correct-dark: var(--color-correct-dark);
   --color-wrong: var(--color-wrong);
   --color-wrong-dark: var(--color-wrong-dark);
+  --color-warning: var(--color-warning);
+  --color-upcoming: var(--color-upcoming);
 
   --text-4xs: 0.5rem;
-  --text-3xs: 0.5625rem;
   --text-2xs: 0.625rem;
   --text-label: 0.6875rem;
   --text-body: 0.8125rem;
   --text-xs--line-height: initial;
   --text-sm--line-height: initial;
 
+  --color-faint: color-mix(in oklab, var(--text-color) 25%, transparent);
+  --color-dim: color-mix(in oklab, var(--text-color) 48%, transparent);
+  --color-subtle: color-mix(in oklab, var(--text-color) 50%, transparent);
+  --color-soft: color-mix(in oklab, var(--text-color) 70%, transparent);
+  --color-strong: color-mix(in oklab, var(--text-color) 85%, transparent);
+
+  --radius-inset: 3px;
+  --container-content: 75rem;
+
+  --tracking-caps: 0.1em;
+  --default-transition-duration: 100ms;
+
+  --spacing-tight: 0.5rem;
+  --spacing-base: 1rem;
+  --spacing-section: 2rem;
   --spacing-nav: 3rem;
-  --spacing-page: calc(100vh - var(--spacing-nav));
+  --spacing-page: calc(100dvh - var(--spacing-nav));
 }
 
 @theme static {
-  --cat-web: #2979ff;
+  --cat-web: #7c4dff;
   --cat-pwn: #ef5350;
-  --cat-crypto: #ab47bc;
+  --cat-crypto: #e040fb;
   --cat-rev: #ffa726;
-  --cat-hardware: #ff7043;
+  --cat-hardware: #a1887f;
   --cat-misc: #66bb6a;
-  --cat-afk: #78909c;
+  --cat-afk: #b0bec5;
   --cat-beginner: #26c6da;
-  --cat-coding: #42a5f5;
+  --cat-coding: #9ccc65;
   --cat-forensics: #26a69a;
-  --cat-osint: #ec407a;
+  --cat-osint: #f48fb1;
   --cat-stego: #ce93d8;
 
   --diff-easy: #66bb6a;
@@ -63,18 +79,28 @@
   background: color-mix(in srgb, --value(--diff-*) 12%, transparent);
 }
 
-:root {
-  --ui-scale: 1;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text-color) 15%, transparent) transparent;
+}
+
+*:hover {
+  scrollbar-color: color-mix(in oklab, var(--text-color) 30%, transparent) transparent;
 }
 
 html {
-  font-size: calc(clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px) * var(--ui-scale));
+  margin: 0;
+  color-scheme: dark;
+  font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
+  background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
 }
 
-html,
+html:has(nav) {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
-  background: var(--background-color);
 }
 
 html,
@@ -86,14 +112,10 @@ textarea {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-@keyframes icon-pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
@@ -102,43 +124,95 @@ textarea {
     @apply rounded-lg bg-elevated border border-text/6;
   }
 
+  .card-header {
+    @apply flex items-center justify-between pb-3 pt-4 px-5;
+  }
+
+  .page {
+    @apply w-full max-w-content mx-auto p-6 flex flex-col gap-3;
+  }
+
   .card-title {
-    @apply text-body font-medium text-text/80;
+    @apply text-body font-medium text-strong;
   }
 
   .pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-text/8 bg-text/5 py-1 px-2.5 text-label;
+    @apply inline-flex items-center gap-2 rounded-full border border-text/8 bg-text/5 py-1 px-3 text-label;
   }
 
   .th {
-    @apply py-2 px-3 text-label tracking-[0.12em] text-text/55;
+    @apply py-2 px-3 text-label tracking-caps text-subtle;
   }
 
   .td {
-    @apply py-2.5 px-3;
-  }
-
-  .empty {
-    @apply text-center py-20 text-body text-text/18;
+    @apply py-3 px-3;
   }
 
   .field {
-    @apply w-full box-border py-2.5 px-3 rounded-md bg-background border border-text/10 outline-none
-      text-sm leading-5 text-muted-text transition-colors duration-100 focus:border-accent/60;
+    @apply w-full py-2 px-3 rounded-md bg-background border border-text/10 outline-none text-sm leading-5
+      text-muted-text transition-colors focus:border-accent/60;
   }
 
   .btn-primary {
-    @apply w-full p-2.75 rounded-md bg-accent border-none text-body font-semibold text-white cursor-pointer
-      transition-colors hover:enabled:bg-accent-dark disabled:cursor-default disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md bg-accent-dark text-body font-semibold
+      text-white transition hover:not-disabled:brightness-115 disabled:bg-text/8
+      disabled:text-dim;
+    padding-inline: calc((2.25rem - 1cap) / 2);
   }
 
-  .back-btn {
-    @apply flex items-center gap-1.25 p-0 mr-1.5 bg-transparent border-none text-label tracking-[0.06em]
-      text-text/30 cursor-pointer transition-colors duration-100 hover:text-muted-text;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md border border-text/10 bg-elevated
+      text-body text-soft transition-colors hover:not-disabled:text-text hover:not-disabled:border-text/20
+      disabled:opacity-50;
+    padding-inline: calc((2.25rem - 1cap) / 2);
   }
 
   .icon-btn {
-    @apply inline-flex items-center py-1.25 px-2.25 rounded border border-text/8 bg-text/5 text-body
-      text-text/45 cursor-pointer transition-colors duration-150 hover:bg-text/10 hover:text-text/80;
+    @apply inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-md text-dim transition-colors
+      hover:not-disabled:text-text hover:not-disabled:bg-text/6;
+  }
+
+  .back-btn {
+    @apply flex items-center gap-1 mr-2 text-label tracking-caps text-dim transition-colors
+      hover:text-muted-text;
+  }
+}
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  animation: skeleton-in 250ms ease-out both;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.skeleton-pulse * {
+  color: transparent !important;
+}
+
+.skeleton-pulse :not(:has(*)) {
+  background-color: color-mix(in srgb, var(--text-color) 7%, transparent);
+  border-radius: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-pulse {
+    animation: none;
   }
 }

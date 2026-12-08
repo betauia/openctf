@@ -1,6 +1,7 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
-  import CopyButton from "#components/CopyButton.svelte";
+  import CopyButton from "#components/ui/CopyButton.svelte";
+  import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { Check, RefreshCw } from "lucide-svelte";
 
   let {
@@ -27,17 +28,11 @@
   }
 </script>
 
-<div class="w-80 max-w-full rounded-md bg-background/70 border border-text/8 p-3.5">
+<div class="w-80 max-w-full rounded-md bg-background/70 border border-text/8 p-4">
   <div class="flex items-center justify-between mb-2">
-    <span class="text-2xs tracking-[0.14em] text-text/40"> INVITE CODE </span>
-    {#if openSlots !== null}
-      <span class="text-2xs {openSlots === 0 ? 'text-wrong/80' : 'text-text/35'}">
-        {#if openSlots === 0}
-          Team is full
-        {:else}
-          {openSlots} {openSlots === 1 ? "slot" : "slots"} left
-        {/if}
-      </span>
+    <span class="text-2xs tracking-caps text-dim"> INVITE CODE </span>
+    {#if openSlots === 0}
+      <span class="text-2xs text-wrong/80">Team is full</span>
     {/if}
   </div>
   <div class="flex items-center gap-2">
@@ -53,30 +48,22 @@
         </span>
       {/key}
     </span>
-    <CopyButton
-      text={code}
-      title="Copy invite code"
-      size="0.8125rem"
-      class="flex items-center justify-center w-7 h-7 rounded bg-text/5 border-none text-text/50
-        cursor-pointer shrink-0 transition-colors duration-100 hover:text-text hover:bg-text/10"
-    />
+    <CopyButton text={code} title="Copy invite code" size="0.8125rem" class="icon-btn" />
     {#if isCaptain}
       <button
         onclick={regenerate}
         disabled={regenerating}
         title="Generate a new invite code"
         aria-label="Generate a new invite code"
-        class="flex items-center justify-center w-7 h-7 rounded bg-text/5 border-none text-text/50
-          cursor-pointer shrink-0 transition-colors duration-100 hover:text-text hover:bg-text/10
-          disabled:cursor-default"
+        class="icon-btn"
       >
-        {#if regenerated}
-          <Check size="0.8125rem" class="text-correct animate-[icon-pop_0.15s_ease-out]" />
-        {:else}
-          <RefreshCw size="0.8125rem" class={regenerating ? "animate-spin" : ""} />
-        {/if}
+        <SwapIcon
+          icon={regenerated ? Check : RefreshCw}
+          size="0.8125rem"
+          class={regenerated ? "text-correct" : regenerating ? "animate-spin" : ""}
+        />
       </button>
     {/if}
   </div>
-  <div class="text-label text-text/30 mt-2">Share it with teammates so they can join.</div>
+  <div class="text-label text-dim mt-2">Share it with teammates so they can join.</div>
 </div>

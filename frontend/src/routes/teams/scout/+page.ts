@@ -1,4 +1,4 @@
-import * as api from "#library/api.js";
+import * as api from "#library/api/api.js";
 import { errorMessage } from "#library/utils.js";
 import type { PageLoad } from "./$types";
 

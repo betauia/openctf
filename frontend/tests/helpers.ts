@@ -88,3 +88,36 @@ export async function listChallenges(page: Page): Promise<Challenge[]> {
   const response = await page.request.get("/api/challenges");
   return response.ok() ? response.json() : [];
 }
+
+export type Me = { id: string; username: string; role: string };
+export type TeamMember = { id: string; username: string };
+export type MyTeam = { id: string; name: string; is_captain: boolean; invite_code?: string; members: TeamMember[] };
+
+export async function currentUser(page: Page): Promise<Me> {
+  return (await page.request.get("/api/auth/me")).json();
+}
+
+export async function currentTeam(page: Page): Promise<MyTeam | null> {
+  const response = await page.request.get("/api/teams/mine");
+  return response.ok() ? response.json() : null;
+}
+
+export async function slowApi(page: Page, milliseconds = 1500) {
+  await page.route("**/api/**", async (route) => {
+    if (route.request().url().includes("/api/live")) return route.abort();
+    await new Promise((resolve) => setTimeout(resolve, milliseconds));
+    return route.continue();
+  });
+}
+
+export const skeleton = (page: Page) => page.getByRole("status").filter({ hasText: "Loading" });
+
+export const cardBoxes = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll(".card")]
+      .filter((card) => !card.parentElement?.closest(".card"))
+      .map((card) => {
+        const box = card.getBoundingClientRect();
+        return { x: box.x, y: box.y, width: box.width, height: box.height };
+      }),
+  );

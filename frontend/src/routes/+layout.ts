@@ -1,4 +1,4 @@
-import * as api from "#library/api.js";
+import * as api from "#library/api/api.js";
 import type { LayoutLoad } from "./$types";
 
 export const ssr = false;

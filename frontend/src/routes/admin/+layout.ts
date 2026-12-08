@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { requireUser } from "#library/load.js";
+import { requireUser } from "#library/api/load.js";
 import type { LayoutLoad } from "./$types";
 
 export const load: LayoutLoad = async (event) => {

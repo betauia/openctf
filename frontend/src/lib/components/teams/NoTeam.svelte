@@ -1,61 +1,81 @@
 <script lang="ts">
-  import { ArrowRight, Telescope } from "lucide-svelte";
+  import LeaderboardTab from "#components/teams/LeaderboardTab.svelte";
+  import type { Team } from "#library/types.js";
+  import { LogIn, Plus, Telescope, Users } from "lucide-svelte";
 
-  let {
-    error,
-    oncreate,
-    onjoin,
-  }: { error: string; oncreate: (name: string) => void; onjoin: (inviteCode: string) => void } = $props();
+  type Props = {
+    error: string;
+    teams: Team[];
+    maxTeamSize: number | null;
+    oncreate: (name: string) => Promise<unknown>;
+    onjoin: (inviteCode: string) => Promise<unknown>;
+  };
+  let { error, teams, maxTeamSize, oncreate, onjoin }: Props = $props();
 
   let newName = $state("");
   let inviteCode = $state("");
+  let lastForm = $state<"create" | "join">("create");
+  let busy = $state(false);
 
-  function create(e: SubmitEvent) {
+  async function submit(e: SubmitEvent, form: "create" | "join") {
     e.preventDefault();
-    oncreate(newName);
-  }
-
-  function join(e: SubmitEvent) {
-    e.preventDefault();
-    onjoin(inviteCode);
+    lastForm = form;
+    busy = true;
+    await (form === "create" ? oncreate(newName) : onjoin(inviteCode));
+    busy = false;
   }
 </script>
 
-<div class="flex-1 flex flex-col items-center justify-center gap-6 px-6">
-  <div class="flex gap-6">
-    <div class="w-72 p-7 card">
-      <div class="text-2xs tracking-[0.14em] text-text/30 mb-1">CREATE</div>
-      <div class="text-body text-text/60 mb-5">Start a new team and invite others.</div>
-      <form onsubmit={create} class="flex flex-col gap-2.5">
-        <input type="text" placeholder="Team name" autocomplete="off" bind:value={newName} class="field" />
-        <button type="submit" class="btn-primary">Create</button>
-        <div class="text-label text-wrong min-h-4">{error}</div>
-      </form>
+{#snippet formCard(title: string, description: string, Icon: typeof Plus, form: "create" | "join")}
+  {@const failed = error !== "" && lastForm === form}
+  <section class="card px-5 pt-4 pb-5">
+    <div class="flex items-center gap-2 card-title">
+      <Icon size="0.875rem" class="text-accent" />
+      {title}
     </div>
+    <p class="mt-1 mb-4 text-label {failed ? 'text-wrong' : 'text-dim'}">{failed ? error : description}</p>
+    <form onsubmit={(e) => submit(e, form)} class="flex gap-2">
+      {#if form === "create"}
+        <input type="text" placeholder="Team name" autocomplete="off" bind:value={newName} class="field h-9 py-0" />
+      {:else}
+        <input
+          type="text"
+          placeholder="Invite code"
+          autocomplete="off"
+          bind:value={inviteCode}
+          class="field h-9 py-0 font-mono"
+        />
+      {/if}
+      <button type="submit" disabled={busy} class="btn-primary shrink-0">
+        {form === "create" ? "Create" : "Join"}
+      </button>
+    </form>
+  </section>
+{/snippet}
 
-    <div class="flex flex-col items-center justify-center gap-2">
-      <div class="w-px h-12 bg-text/8"></div>
-      <span class="text-2xs text-text/20 tracking-[0.1em]">OR</span>
-      <div class="w-px h-12 bg-text/8"></div>
+<div class="page">
+  <section class="card p-6 flex flex-wrap items-center gap-6">
+    <div class="flex items-center justify-center w-16 h-16 rounded-lg border border-dashed border-text/20 text-dim">
+      <Users size="1.5rem" />
     </div>
+    <div class="flex-1 min-w-60">
+      <h1 class="text-2xl font-bold text-text">You're not in a team yet</h1>
+      <div class="flex flex-wrap items-center gap-2 mt-2">
+        {#if maxTeamSize}
+          <span class="pill text-soft"><Users size="0.6875rem" /> Teams of up to {maxTeamSize}</span>
+        {/if}
+        <a href="/teams/scout" class="pill text-soft transition-colors hover:text-text hover:border-text/20">
+          <Telescope size="0.6875rem" />
+          Scout teams
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <div class="w-72 p-7 card">
-      <div class="text-2xs tracking-[0.14em] text-text/30 mb-1">JOIN</div>
-      <div class="text-body text-text/60 mb-5">Enter an invite code from a teammate.</div>
-      <form onsubmit={join} class="flex flex-col gap-2.5">
-        <input type="text" placeholder="Invite code" autocomplete="off" bind:value={inviteCode} class="field" />
-        <button type="submit" class="btn-primary">Join</button>
-      </form>
-    </div>
+  <div class="grid grid-cols-2 gap-3">
+    {@render formCard("Create a team", "Start a new team and invite others.", Plus, "create")}
+    {@render formCard("Join a team", "Paste an invite code from a teammate.", LogIn, "join")}
   </div>
 
-  <a
-    href="/teams/scout"
-    class="inline-flex items-center gap-1.5 text-xs text-text/40 no-underline transition-colors
-      duration-100 hover:text-text"
-  >
-    <Telescope size="0.8125rem" />
-    Scout other teams first
-    <ArrowRight size="0.75rem" />
-  </a>
+  <LeaderboardTab {teams} myTeam={null} limit={5} />
 </div>

@@ -1,8 +1,10 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import * as api from "#library/api.js";
-  import { afterLogin, SIGN_IN_REASONS } from "#library/redirect.js";
+  import AuthCard from "#components/auth/AuthCard.svelte";
+  import AuthField from "#components/auth/AuthField.svelte";
+  import * as api from "#library/api/api.js";
+  import { afterLogin, SIGN_IN_REASONS } from "#library/api/redirect.js";
   import { errorMessage } from "#library/utils.js";
 
   let username = $state("");
@@ -17,7 +19,7 @@
     busy = true;
     error = "";
     try {
-      await api.login({ username, password });
+      await api.login({ username: username.trim(), password });
       await goto(afterLogin(page.url), { refreshAll: true });
     } catch (e) {
       error = errorMessage(e, "Login failed");
@@ -26,43 +28,19 @@
   }
 </script>
 
-<svelte:head><title>Login — OpenCTF</title></svelte:head>
+<svelte:head><title>Login | OpenCTF</title></svelte:head>
 
-<div class="bg-raised text-text pt-nav min-h-screen flex items-center justify-center">
-  <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
-    <h1 class={["text-2xl font-bold text-text/92 m-0", reason ? "mb-2" : "mb-3"]}>Sign in</h1>
-
-    {#if reason}
-      <p class="text-xs leading-[1.6] text-wrong/80 mt-0 mb-4">{reason}</p>
-    {/if}
-
-    <form onsubmit={submit}>
-      <div class="flex flex-col gap-1.5 mb-4">
-        <label for="username" class="text-label text-text/45 tracking-[0.08em]"> Username </label>
-        <input id="username" type="text" autocomplete="username" required bind:value={username} class="field" />
-      </div>
-
-      <div class="flex flex-col gap-1.5 mb-4">
-        <label for="password" class="text-label text-text/45 tracking-[0.08em]"> Password </label>
-        <input
-          id="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          bind:value={password}
-          class="field"
-        />
-      </div>
-
-      <div class="text-label text-wrong min-h-0 mb-1.5">{error}</div>
-
-      <button type="submit" disabled={busy} class="btn-primary">
-        {busy ? "..." : "Sign in"}
-      </button>
-    </form>
-
-    <p class="text-xs text-text/35 mt-5 mx-0 mb-0 text-center">
-      No account? <a href="/register" class="text-accent no-underline"> Register </a>
-    </p>
-  </div>
-</div>
+<AuthCard
+  title="Sign in"
+  notice={reason}
+  {error}
+  {busy}
+  submitLabel="Sign in"
+  switchText="No account?"
+  switchLabel="Register"
+  switchHref="/register"
+  onsubmit={submit}
+>
+  <AuthField id="username" label="Username" type="text" autocomplete="username" bind:value={username} />
+  <AuthField id="password" label="Password" type="password" autocomplete="current-password" bind:value={password} />
+</AuthCard>
