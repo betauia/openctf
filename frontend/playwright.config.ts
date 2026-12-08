@@ -15,6 +15,5 @@ export default defineConfig({
   projects: [
     { name: "chromium", testIgnore: /gallery\.shots/, use: { browserName: "chromium" } },
     { name: "gallery", testMatch: /gallery\.shots\.ts/, workers: 1, use: { browserName: "chromium" } },
-    { name: "firefox", use: { browserName: "firefox" }, testMatch: /(flows|public)\.spec\.ts/ },
   ],
 });

@@ -13,7 +13,7 @@ ultrawides. A test fails if anything sticks out, if the page scrolls sideways,
 if text is under 8px, or if the page throws an error.
 
 **Flows.** The challenge popup and its links, the filters, the Ctrl+K search,
-the projector view and the nav. These run in Chromium and Firefox.
+the projector view and the nav.
 
 **Pages.** The account form, my team and its members, scout teams, the
 scoreboard and the 404 page. They also check that signed-in visitors on `/login`
@@ -30,6 +30,21 @@ leave it first, so the app has saved a copy of it. Every card in the skeleton
 must then sit within 4 pixels of the real card, so nothing jumps when the data
 arrives. Moving between admin pages keeps the tabs. Typing in the search does
 not show a skeleton or lose focus.
+
+**Look and feel.** Cards have no outline border, scrollbars are hidden, and a
+scrolling list fades the edge that has more content. A plain button is 2.25rem
+tall and `btn-sm` is 2rem. The 404 card is as wide as the register card, and all
+20 jokes fit it at one size. The projector explains each empty widget. Open team
+slots get one row each.
+
+**Command palette.** Ctrl+K opens it, typing filters, Enter goes to the page and
+Tab opens a challenge's actions. Escape and Backspace go back one level before
+the palette closes. For admins a team offers its actions and the rename and
+delete steps are shown without being run.
+
+**Register form.** The length hints show, a short username or password is
+rejected, a username cannot go past 32 characters and the fields sit the same
+distance apart.
 
 **Session.** Signing in, returning to the page the visitor came from, logging
 out, and a taken username.

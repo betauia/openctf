@@ -79,8 +79,8 @@
       data-lpignore="true"
       bind:value
       oninput={() => (result = null)}
-      class="flex-1 min-w-0 outline-none font-mono text-muted-text
-        {large ? 'text-body' : 'text-xs'}"
+      class="flex-1 min-w-0 outline-none text-muted-text
+        {large ? 'font-mono text-body' : 'text-xs'}"
     />
     <button
       bind:this={button}
