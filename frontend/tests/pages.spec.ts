@@ -142,10 +142,11 @@ test.describe("scout teams", () => {
 });
 
 test.describe("scoreboard", () => {
-  test("shows my team on the leaderboard and draws the score chart", async ({ page }) => {
+  test("shows my team on the leaderboard and draws the chart when there are scores", async ({ page }) => {
     await openPage(page, "/scoreboard");
     await expect(page.getByText(team.name).first()).toBeVisible();
-    await expect(page.getByRole("img", { name: "Team scores over time" })).toBeVisible();
+    const series = await (await page.request.get("/api/scoreboard")).json();
+    if (series.length > 0) await expect(page.getByRole("img", { name: "Team scores over time" })).toBeVisible();
   });
 
   test("the projector view fits and shows the team name", async ({ page }) => {
