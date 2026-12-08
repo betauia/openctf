@@ -3,7 +3,7 @@
   import { formatDateTime, pad2 } from "#library/utils.js";
   import { Clock } from "lucide-svelte";
 
-  let { settings }: { settings: PublicSettings | null } = $props();
+  let { settings, inset = false }: { settings: PublicSettings | null; inset?: boolean } = $props();
 
   let now = $state(Date.now());
 
@@ -53,7 +53,7 @@
   }
 </script>
 
-<div class="min-w-0 card px-4 py-3">
+<div class={["min-w-0 px-4 py-3", inset ? "rounded-md bg-background/70" : "card"]}>
   <div class={["flex items-center gap-2 text-label transition-colors duration-300", clock.color]}>
     <Clock size="0.75rem" />
     {clock.label}

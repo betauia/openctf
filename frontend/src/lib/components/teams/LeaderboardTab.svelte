@@ -3,6 +3,7 @@
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
   import { listRankClass } from "#library/ui/rank.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
   import { Users } from "lucide-svelte";
 
   let { teams, myTeam, limit, rows }: { teams: Team[]; myTeam: Team | null; limit?: number; rows?: number } = $props();
@@ -16,7 +17,11 @@
       {teams.length === 1 ? "team" : "teams"}
     </div>
   </div>
-  <div class="overflow-y-auto" style:max-height={rows ? `calc(${rows} * (3.75rem + 1px))` : undefined}>
+  <div
+    use:scrollFade
+    class="scroll-fade overflow-y-auto"
+    style:max-height={rows ? `calc(${rows} * (3.75rem + 1px))` : undefined}
+  >
     {#each teams.slice(0, limit) as team (team.id)}
       {@const mine = team.id === myTeam?.id}
       <a

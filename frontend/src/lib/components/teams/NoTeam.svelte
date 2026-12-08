@@ -64,7 +64,7 @@
         {#if maxTeamSize}
           <span class="pill text-soft"><Users size="0.6875rem" /> Teams of up to {maxTeamSize}</span>
         {/if}
-        <a href="/teams/scout" class="pill text-soft transition-colors hover:text-text hover:border-text/20">
+        <a href="/teams/scout" class="pill text-soft transition-colors hover:text-text hover:bg-text/10">
           <Telescope size="0.6875rem" />
           Scout teams
         </a>

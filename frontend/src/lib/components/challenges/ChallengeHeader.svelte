@@ -35,7 +35,7 @@
       {challenge.title}
     </h2>
     {#if solved}
-      <span class="pill shrink-0 font-medium text-correct bg-correct/10 border-correct/25">
+      <span class="pill shrink-0 font-medium text-correct bg-correct/10">
         <Check size="0.75rem" />
         Solved
       </span>
@@ -51,13 +51,12 @@
       title="Show all {formatLabel(challenge.category)} challenges"
       class="pill font-medium transition-opacity hover:opacity-75"
       style="color:{catColor};
-        background:color-mix(in srgb, {catColor} 10%, transparent);
-        border-color:color-mix(in srgb, {catColor} 25%, transparent)"
+        background:color-mix(in srgb, {catColor} 10%, transparent)"
     >
       {#if CatIcon}<CatIcon size="0.75rem" />{/if}
       {formatLabel(challenge.category)}
     </button>
-    <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">
+    <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
       {challenge.points} pts
     </span>
     <button
@@ -65,8 +64,7 @@
       title="Show all {formatLabel(challenge.difficulty)} challenges"
       class="pill font-medium transition-opacity hover:opacity-75"
       style="color:{diffColor};
-        background:color-mix(in srgb, {diffColor} 10%, transparent);
-        border-color:color-mix(in srgb, {diffColor} 25%, transparent)"
+        background:color-mix(in srgb, {diffColor} 10%, transparent)"
     >
       {formatLabel(challenge.difficulty)}
     </button>
@@ -74,16 +72,13 @@
       <button
         onclick={() => onfilter({ author: challenge.author })}
         title="Show challenges by {challenge.author}"
-        class="pill text-soft transition-colors hover:text-text hover:border-text/20"
+        class="pill text-soft transition-colors hover:text-text hover:bg-text/10"
       >
         <User size="0.6875rem" />
         {challenge.author}
       </button>
     {/if}
-    <button
-      onclick={() => (tab = "solves")}
-      class="pill text-soft transition-colors hover:text-text hover:border-text/20"
-    >
+    <button onclick={() => (tab = "solves")} class="pill text-soft transition-colors hover:text-text hover:bg-text/10">
       <Users size="0.6875rem" />
       {challenge.solves}
       {challenge.solves === 1 ? "solve" : "solves"}

@@ -69,7 +69,7 @@
     role="dialog"
     aria-modal="true"
     aria-label={challenge.title}
-    class="flex w-[34rem] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-xl bg-raised border border-text/8"
+    class="flex w-[34rem] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-xl bg-raised"
   >
     <ChallengeHeader {challenge} {solved} bind:tab {onclose} {onfilter} />
 
@@ -101,7 +101,7 @@
 
         {#if solved}
           <div
-            class="flex items-center gap-2 h-[2.5rem] px-4 rounded-md bg-correct/10 border border-correct/25
+            class="flex items-center gap-2 h-[2.5rem] px-4 rounded-md bg-correct/10
               text-body text-correct"
           >
             <Check size="0.875rem" class="shrink-0" />

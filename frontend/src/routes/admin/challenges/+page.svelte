@@ -69,9 +69,9 @@
 <AdminPage title="Challenges">
   <div class="flex flex-wrap items-center gap-2 text-xs">
     <span class="pill text-soft">{data.challenges.length} total</span>
-    <span class="pill text-correct bg-correct/10 border-correct/25">{visibleCount} visible</span>
+    <span class="pill text-correct bg-correct/10">{visibleCount} visible</span>
     <span class="pill text-subtle">{data.challenges.length - visibleCount} hidden</span>
-    <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">{totalPoints} pts</span>
+    <span class="pill font-bold text-pts bg-pts/10 tabular-nums">{totalPoints} pts</span>
     <span class="pill text-soft">{totalSolves} solves</span>
   </div>
 

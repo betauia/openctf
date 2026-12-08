@@ -42,7 +42,7 @@
   </a>
 {/snippet}
 
-<nav class="fixed top-0 left-0 w-full h-nav bg-background border-b border-text/7 z-50">
+<nav class="fixed top-0 left-0 w-full h-nav bg-background z-50">
   <div class="h-full flex items-stretch">
     <a href="/" class="flex items-center pl-5 pr-6 shrink-0">
       <ThemeLogo {theme} />
@@ -60,7 +60,7 @@
 
     <div class="flex items-center gap-3 pl-2 pr-5 shrink-0">
       {#if user}
-        <div class="flex items-center h-8 border border-text/8 rounded-md bg-text/3">
+        <div class="flex items-center h-8 rounded-md bg-text/6">
           <a
             href="/account"
             title="Account"
@@ -88,7 +88,7 @@
           </button>
         </div>
       {:else}
-        <a href="/login" class="group flex items-center h-8 border border-text/8 rounded-md bg-text/3">
+        <a href="/login" class="group flex items-center h-8 rounded-md bg-text/6">
           <span class="px-3 text-xs text-muted-text">Login</span>
           <span
             class="flex items-center justify-center h-full px-3 border-l border-text/8 text-dim rounded-r-md

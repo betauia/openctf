@@ -32,7 +32,7 @@
       <button
         onclick={() => download(file)}
         class="group flex items-center justify-between rounded py-2 px-3 text-xs leading-4
-          border border-border-subtle bg-text/4 text-soft transition-colors duration-150
+          bg-text/4 text-soft transition-colors duration-150
           hover:bg-text/8 hover:text-strong"
       >
         <span class="inline-flex items-center gap-2 font-mono">

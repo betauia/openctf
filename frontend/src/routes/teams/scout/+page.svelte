@@ -42,7 +42,7 @@
                 <Trophy size="0.6875rem" class="text-pts" />
                 Rank #{selected.rank}
               </span>
-              <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">
+              <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
                 {selected.score} pts
               </span>
               <span class="pill text-soft">

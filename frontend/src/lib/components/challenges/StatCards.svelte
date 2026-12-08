@@ -22,8 +22,8 @@
     <span
       class={[
         "pill shrink-0 font-medium tabular-nums",
-        gap > 0 && "text-correct bg-correct/10 border-correct/25",
-        gap < 0 && "text-wrong bg-wrong/10 border-wrong/25",
+        gap > 0 && "text-correct bg-correct/10",
+        gap < 0 && "text-wrong bg-wrong/10",
         gap === 0 && "text-subtle",
       ]}
     >
@@ -80,7 +80,7 @@
     <a
       href="/teams"
       class="group min-w-0 card px-4 py-3
-        transition-colors hover:border-text/15"
+        transition-shadow hover:shadow-lg hover:shadow-black/30"
     >
       <div class="flex items-center gap-2 text-label text-subtle">
         <Users size="0.75rem" />

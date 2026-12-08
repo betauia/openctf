@@ -3,6 +3,7 @@
   import { challengesHref } from "#library/challenges/filters.js";
   import type { ActivityEntry, Comparison } from "#library/types.js";
   import { formatLabel, timeAgo } from "#library/utils.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
 
   type Props = {
     categories: Comparison["categories"];
@@ -37,7 +38,8 @@
   </div>
 
   <div
-    class="flex-1 min-h-0 overflow-y-auto snap-y pr-3 grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6
+    use:scrollFade
+    class="scroll-fade flex-1 min-h-0 overflow-y-auto snap-y pr-3 grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6
       gap-y-5"
   >
     {#each active as { category, total, them, us } (category)}
@@ -78,7 +80,7 @@
                 href={challengesHref({ open: solve.challenge_id })}
                 title="Solved by {solve.username} {timeAgo(solve.solved_at)}"
                 class="pill max-w-full text-soft transition-colors hover:text-text
-                  hover:border-text/20"
+                  hover:bg-text/10"
               >
                 <span class="truncate">{solve.challenge}</span>
                 <span class="shrink-0 font-bold text-pts tabular-nums">{solve.points}</span>

@@ -80,12 +80,11 @@
 }
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--text-color) 15%, transparent) transparent;
+  scrollbar-width: none;
 }
 
-*:hover {
-  scrollbar-color: color-mix(in oklab, var(--text-color) 30%, transparent) transparent;
+*::-webkit-scrollbar {
+  display: none;
 }
 
 html {
@@ -93,10 +92,6 @@ html {
   color-scheme: dark;
   font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
   background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
-}
-
-html:has(nav) {
-  scrollbar-gutter: stable;
 }
 
 body {
@@ -121,7 +116,26 @@ textarea {
 
 @layer components {
   .card {
-    @apply rounded-lg bg-elevated border border-text/6;
+    @apply rounded-lg bg-elevated shadow-sm shadow-black/15;
+  }
+
+  .scroll-fade[data-above],
+  .scroll-fade[data-more] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--fade-above, 0px),
+      black calc(100% - var(--fade-below, 0px)),
+      transparent
+    );
+  }
+
+  .scroll-fade[data-above] {
+    --fade-above: 3.5rem;
+  }
+
+  .scroll-fade[data-more] {
+    --fade-below: 3.5rem;
   }
 
   .card-header {
@@ -137,7 +151,7 @@ textarea {
   }
 
   .pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-text/8 bg-text/5 py-1 px-3 text-label;
+    @apply inline-flex items-center gap-2 rounded-full bg-text/5 py-1 px-3 text-label;
   }
 
   .th {
@@ -149,8 +163,8 @@ textarea {
   }
 
   .field {
-    @apply w-full py-2 px-3 rounded-md bg-background border border-text/10 outline-none text-sm leading-5
-      text-muted-text transition-colors focus:border-accent/60;
+    @apply w-full py-2 px-3 rounded-md bg-background outline-none text-sm leading-5
+      text-muted-text transition-colors focus:ring-1 focus:ring-accent/60;
   }
 
   .btn-primary {
@@ -161,9 +175,8 @@ textarea {
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md border border-text/10 bg-elevated
-      text-body text-soft transition-colors hover:not-disabled:text-text hover:not-disabled:border-text/20
-      disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md bg-text/8 text-body text-soft
+      transition-colors hover:not-disabled:text-text hover:not-disabled:bg-text/12 disabled:opacity-50;
     padding-inline: calc((2.25rem - 1cap) / 2);
   }
 

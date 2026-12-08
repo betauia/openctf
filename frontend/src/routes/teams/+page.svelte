@@ -59,7 +59,7 @@
           />
 
           {#if error}
-            <div class="text-xs text-wrong bg-wrong/8 border border-wrong/20 rounded-md py-2 px-4">
+            <div class="text-xs text-wrong bg-wrong/8 rounded-md py-2 px-4">
               {error}
             </div>
           {/if}

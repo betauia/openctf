@@ -72,7 +72,7 @@ called `gallery`. It is not part of the normal test run.
 It needs the app running with a database that looks like a live event: teams,
 players and solves spread over a few days. The seed files in `backend/seed` give
 that. It signs in as the test player and the admin, publishes the rules text,
-and writes 24 PNG files of 1552 x 1209 pixels into `images/`. It overwrites
+and writes 30 PNG files of 1552 x 1209 pixels into `images/`. It overwrites
 files with the same names.
 
 ```sh

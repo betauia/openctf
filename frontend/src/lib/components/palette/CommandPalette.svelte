@@ -129,8 +129,8 @@
   onclick={backdropClick(() => dialog.close())}
   oncancel={goBack}
   onclose={() => showLevel([])}
-  class="mx-auto mt-[15vh] w-[38rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg bg-elevated border
-    border-text/10 text-muted-text shadow-2xl shadow-black/50 backdrop:bg-black/60"
+  class="mx-auto mt-[15vh] w-[38rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg bg-elevated
+    text-muted-text shadow-2xl shadow-black/50 backdrop:bg-black/60"
 >
   <label class="flex items-center gap-2 px-4 h-12 bg-background border-b border-text/10 cursor-text">
     <Search size="0.875rem" class="shrink-0 text-dim" />

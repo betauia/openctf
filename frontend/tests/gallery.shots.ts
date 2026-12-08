@@ -108,12 +108,37 @@ test("challenges - popup solves", async ({ page }) => {
   await shot(page, "challenges - popup solves");
 });
 
-test("command palette", async ({ page }) => {
+const PALETTE_PLACEHOLDER = "Search challenges, teams and pages...";
+
+async function openPalette(page: Page) {
   await ready(page, "/scoreboard");
   await page.keyboard.press("Control+k");
-  await page.getByPlaceholder("Search challenges, teams and pages...").fill("unsolved crypto");
+  const input = page.getByPlaceholder(PALETTE_PLACEHOLDER);
+  await input.waitFor();
   await page.waitForTimeout(500);
+  return input;
+}
+
+test("command palette", async ({ page }) => {
+  await openPalette(page);
   await shot(page, "command palette");
+});
+
+test("command palette - in action", async ({ page }) => {
+  const input = await openPalette(page);
+  await input.fill("unsolved crypto");
+  await page.waitForTimeout(500);
+  await shot(page, "command palette - in action");
+});
+
+test("command palette - challenge actions", async ({ page }) => {
+  const list = await (await page.request.get("/api/challenges")).json();
+  const input = await openPalette(page);
+  await input.fill(list[0].title);
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Tab");
+  await page.waitForTimeout(300);
+  await shot(page, "command palette - challenge actions");
 });
 
 test("home", async ({ page }) => {
@@ -180,6 +205,20 @@ test.describe("admin", () => {
       await shot(page, `admin - teams ${filter.toLowerCase()}`);
     });
   }
+
+  test("admin - command palette team actions", async ({ page }) => {
+    const teams = await (await page.request.get("/api/admin/teams?limit=1")).json();
+    const input = await openPalette(page);
+    await input.fill(teams[0].name);
+    await page.waitForTimeout(300);
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(300);
+    await shot(page, "command palette - team actions");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(300);
+    await shot(page, "command palette - rename team");
+  });
 
   test("admin - config appearance", async ({ page }) => {
     await ready(page, "/admin/config");

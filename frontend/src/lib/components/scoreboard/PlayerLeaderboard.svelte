@@ -3,6 +3,7 @@
   import Tag from "#components/ui/Tag.svelte";
   import type { Player } from "#library/types.js";
   import { listRankClass } from "#library/ui/rank.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
 
   let { players, meId }: { players: Player[]; meId: string } = $props();
 </script>
@@ -15,7 +16,7 @@
       {players.length === 1 ? "player" : "players"}
     </div>
   </div>
-  <div class="flex-1 min-h-0 overflow-y-auto">
+  <div use:scrollFade class="scroll-fade flex-1 min-h-0 overflow-y-auto">
     {#each players as player (player.id)}
       {@const me = player.id === meId}
       <a

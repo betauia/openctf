@@ -146,6 +146,23 @@ Small labels use the `Tag` component, with a tone:
 <Tag label="banned" tone="wrong" />
 ```
 
+## Borders
+
+Surfaces do not have outline borders. A card is `bg-elevated` with a soft
+`shadow-sm shadow-black/15`, and the page behind it is a different colour.
+Inputs, pills, tags, popups and the navbar are the same: a fill, no border.
+
+- Focus, open and error states use a 1px ring, `focus:ring-1 ring-accent/60`, or
+  `ring-wrong/60` for an error. Without it the state has nothing to show.
+- Dividers stay. Rows in a list or table use `border-t`, and headers use
+  `border-b`.
+- Dashed borders stay on empty placeholders. They are the whole point of those.
+- A card inside a card is the same colour as its parent and disappears. Give it
+  an inset fill instead, `rounded-md bg-background/70`. `TimeCard` has an
+  `inset` prop for this.
+- The navbar and the challenge sidebar are both `bg-background`, so they read as
+  one block. Do not add a shadow or a border between them.
+
 ## Colours
 
 Colours come from theme tokens, like `text-text/60` and `bg-accent`, never raw
@@ -234,8 +251,16 @@ Always write `w-full` next to `mx-auto`, as `page` does. In a flex parent,
 `mx-auto` alone makes the box shrink to its content, so its width follows what
 is inside.
 
-`global.css` also reserves the scrollbar space with `scrollbar-gutter: stable`.
-The page does not shift sideways when a scrollbar appears.
+Scrollbars are hidden everywhere in `global.css`, so they never take space and
+the page does not shift sideways.
+
+A list that scrolls inside a card gets `scroll-fade` and `use:scrollFade`. While
+there is more above or below, that edge fades out, so the last row looks cut off
+and invites a scroll. Page-level scroll areas do not get it.
+
+```svelte
+<div use:scrollFade class="scroll-fade overflow-y-auto">...</div>
+```
 
 ## Nested corners
 

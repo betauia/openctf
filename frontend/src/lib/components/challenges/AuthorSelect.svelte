@@ -58,9 +58,9 @@
     aria-haspopup="listbox"
     aria-expanded={open}
     aria-labelledby="filter-author-label"
-    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-3 rounded-md bg-background border
+    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-3 rounded-md bg-background
       text-xs text-left transition-colors
-      {open ? 'border-accent/60' : 'border-text/10 hover:border-text/20'}
+      {open ? 'ring-1 ring-accent/60' : 'hover:bg-text/4'}
       {selected ? 'text-text' : 'text-subtle'}"
   >
     <span class="truncate">{selected ?? "Any author"}</span>
@@ -74,7 +74,7 @@
       role="listbox"
       aria-labelledby="filter-author-label"
       class="absolute left-0 right-0 top-full z-10 mt-1 mb-0 mx-0 p-1 list-none max-h-48 overflow-y-auto
-        rounded-md bg-elevated border border-text/10 shadow-lg shadow-black/30"
+        rounded-md bg-elevated shadow-lg shadow-black/30"
     >
       {#each options as author, i (author ?? "")}
         {@const chosen = selected === author}

@@ -2,6 +2,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import CategoryBadge from "#components/ui/CategoryBadge.svelte";
   import type { SolveEvent } from "#library/types.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
   import { fly } from "svelte/transition";
 
   let { solves }: { solves: SolveEvent[] } = $props();
@@ -9,7 +10,7 @@
 
 <section class="card h-full flex flex-col overflow-hidden">
   <div class="px-6 pt-4 pb-3 text-lg font-medium text-strong">Recent solves</div>
-  <div class="flex-1 min-h-0 flex flex-col flex-wrap content-start overflow-hidden">
+  <div use:scrollFade class="scroll-fade flex-1 min-h-0 flex flex-col overflow-y-auto">
     {#each solves as solve (solve.user_id + solve.challenge_id)}
       <div
         in:fly={{ y: -12, duration: 250 }}

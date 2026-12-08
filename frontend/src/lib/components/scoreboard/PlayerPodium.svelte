@@ -32,7 +32,7 @@
           <span class="text-body font-bold text-pts tabular-nums">{player.score}</span>
           <div
             class={[
-              "w-full flex items-start justify-center pt-2 rounded-t-md border border-b-0 border-text/8 bg-text/4",
+              "w-full flex items-start justify-center pt-2 rounded-t-md bg-text/4",
               place === 1 && "h-24",
               place === 2 && "h-16",
               place === 3 && "h-10",
