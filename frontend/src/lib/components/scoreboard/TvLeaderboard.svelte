@@ -42,7 +42,7 @@
         <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
       </div>
     {:else}
-      <div class="py-10 text-center text-xl text-faint">No teams yet</div>
+      <div class="w-full flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>
     {/each}
   </div>
 </section>
