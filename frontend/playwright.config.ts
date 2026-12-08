@@ -13,7 +13,8 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
-    { name: "chromium", use: { browserName: "chromium" } },
+    { name: "chromium", testIgnore: /gallery\.shots/, use: { browserName: "chromium" } },
+    { name: "gallery", testMatch: /gallery\.shots\.ts/, workers: 1, use: { browserName: "chromium" } },
     { name: "firefox", use: { browserName: "firefox" }, testMatch: /(flows|public)\.spec\.ts/ },
   ],
 });

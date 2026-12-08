@@ -15,11 +15,9 @@ function rootSize() {
 }
 
 function textBar(text: string) {
-  const lead = /^\s/.test(text) ? " " : "";
-  const trail = /\s$/.test(text) ? " " : "";
   const bar = document.createElement("span");
   bar.className = "sk-text";
-  bar.textContent = lead + "x".repeat(text.trim().length) + trail;
+  bar.textContent = text.replace(/\S/g, "x");
   return bar;
 }
 

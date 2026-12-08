@@ -90,6 +90,7 @@
 
 html {
   margin: 0;
+  color-scheme: dark;
   font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
   background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
 }
