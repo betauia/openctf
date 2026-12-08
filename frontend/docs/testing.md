@@ -63,3 +63,31 @@ password these tests are skipped.
 ## Failures
 
 A failed test keeps a screenshot and a trace in `test-results/`.
+
+## Screenshots
+
+The pictures in the repo's `images/` folder come from a Playwright project
+called `gallery`. It is not part of the normal test run.
+
+It needs the app running with a database that looks like a live event: teams,
+players and solves spread over a few days. The seed files in `backend/seed` give
+that. It signs in as the test player and the admin, publishes the rules text,
+and writes 24 PNG files of 1552 x 1209 pixels into `images/`. It overwrites
+files with the same names.
+
+```sh
+set -x OCTF_ADMIN_PASS <the ADMIN_PASSWORD from .env.dev>
+npx playwright test --project=gallery
+```
+
+To use the Playwright image instead, mount the repository root so the tests can
+reach `images/`:
+
+```sh
+docker run --rm --network host -e OCTF_USER -e OCTF_PASS -e OCTF_ADMIN_PASS \
+  -v "$(git rev-parse --show-toplevel)":/repo -w /repo/frontend \
+  mcr.microsoft.com/playwright:v1.65.1-noble \
+  npx playwright test --project=gallery
+```
+
+Set `OCTF_IMAGES` to write somewhere else.
