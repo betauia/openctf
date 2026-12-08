@@ -42,7 +42,7 @@
 {/snippet}
 
 <div class="@container w-full max-w-content mx-auto p-6 flex flex-col gap-3">
-  <section class="card p-8 flex flex-wrap items-center justify-between gap-8">
+  <section class="card p-section flex flex-wrap items-center justify-between gap-8">
     <div class="flex flex-col items-start gap-4 min-w-0">
       <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-10" />
       <div class="flex items-center gap-2">

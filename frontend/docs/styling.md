@@ -243,7 +243,7 @@ one of three shapes.
 - **Full-width pages** fill the screen with no maximum. The challenges page is
   one.
 
-The sign-in and register cards are centred on the screen and use
+The sign-in, register and error cards are centred on the screen and use
 `w-full max-w-xs`.
 
 ```svelte
@@ -302,17 +302,24 @@ A button is 36px high with 13px text. The capital letters are about 9px tall, so
 the visible gap above and below is about 13px. That is why the side padding is
 13px and not a round 16px.
 
-`btn-primary` and `btn-secondary` already do this:
+`btn-primary` and `btn-secondary` already do this. The height is a variable and
+the side padding follows from it:
 
 ```css
-padding-inline: calc((2.25rem - 1cap) / 2);
+--btn-height: 2.25rem;
+padding-inline: calc((var(--btn-height) - 1cap) / 2);
 ```
 
-So a new button needs no padding or height of its own:
+So a new button needs no padding or height of its own. For a smaller one, add
+`btn-sm` (2rem) or `btn-xs` (1.5rem). They change the variable, and the padding
+follows:
 
 ```svelte
 <button class="btn-primary">Create</button>
+<button class="btn-secondary btn-sm">Reset</button>
 ```
+
+Do not write `h-8 px-4` on a button. That bypasses the cap-height padding.
 
 Icons beside the text use a rem size that matches it, like `0.875rem`. The CSS
 unit `1lh` also works. It sizes the icon from the line height, so the gap holds

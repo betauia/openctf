@@ -215,11 +215,11 @@
       {#if notice}
         <span class="text-label text-wrong">{notice}</span>
       {/if}
-      <button onclick={reset} class="btn-secondary h-8 px-3 ml-auto text-xs">
+      <button onclick={reset} class="btn-secondary btn-sm ml-auto">
         <RotateCcw size="0.75rem" />
         Reset
       </button>
-      <button onclick={() => (editing = false)} class="btn-primary h-8 px-3 text-xs">
+      <button onclick={() => (editing = false)} class="btn-primary btn-sm">
         <Check size="0.75rem" />
         Done
       </button>

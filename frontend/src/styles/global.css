@@ -79,35 +79,34 @@
   background: color-mix(in srgb, --value(--diff-*) 12%, transparent);
 }
 
-* {
-  scrollbar-width: none;
-}
-
-*::-webkit-scrollbar {
-  display: none;
-}
-
-html {
-  margin: 0;
-  color-scheme: dark;
-  font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
-  background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
-}
-
-body {
-  margin: 0;
-}
-
-html,
-body,
-input,
-button,
-select,
-textarea {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer base {
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  html {
+    margin: 0;
+    color-scheme: dark;
+    font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
+    background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  html,
+  input,
+  button,
+  select,
+  textarea {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -167,17 +166,32 @@ textarea {
       text-muted-text transition-colors focus:ring-1 focus:ring-accent/60;
   }
 
+  .btn-primary,
+  .btn-secondary {
+    --btn-height: 2.25rem;
+    height: var(--btn-height);
+    padding-inline: calc((var(--btn-height) - 1cap) / 2);
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md bg-accent-dark text-body font-semibold
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent-dark text-body font-semibold
       text-white transition hover:not-disabled:brightness-115 disabled:bg-text/8
       disabled:text-dim;
-    padding-inline: calc((2.25rem - 1cap) / 2);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-9 rounded-md bg-text/8 text-body text-soft
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-text/8 text-body text-soft
       transition-colors hover:not-disabled:text-text hover:not-disabled:bg-text/12 disabled:opacity-50;
-    padding-inline: calc((2.25rem - 1cap) / 2);
+  }
+
+  .btn-sm {
+    --btn-height: 2rem;
+    @apply text-xs;
+  }
+
+  .btn-xs {
+    --btn-height: 1.5rem;
+    @apply text-label;
   }
 
   .icon-btn {
@@ -188,6 +202,33 @@ textarea {
   .back-btn {
     @apply flex items-center gap-1 mr-2 text-label tracking-caps text-dim transition-colors
       hover:text-muted-text;
+  }
+
+  .skeleton {
+    animation: skeleton-in 250ms ease-out both;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .skeleton-pulse {
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .skeleton-pulse * {
+    color: transparent !important;
+  }
+
+  .skeleton-pulse :not(:has(*)) {
+    background-color: color-mix(in srgb, var(--text-color) 7%, transparent);
+    border-radius: 0.375rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton,
+    .skeleton-pulse {
+      animation: none;
+    }
   }
 }
 
@@ -200,32 +241,5 @@ textarea {
 @keyframes skeleton-pulse {
   50% {
     opacity: 0.55;
-  }
-}
-
-.skeleton {
-  animation: skeleton-in 250ms ease-out both;
-  pointer-events: none;
-  user-select: none;
-}
-
-.skeleton-pulse {
-  animation: skeleton-pulse 1.4s ease-in-out infinite;
-  will-change: opacity;
-}
-
-.skeleton-pulse * {
-  color: transparent !important;
-}
-
-.skeleton-pulse :not(:has(*)) {
-  background-color: color-mix(in srgb, var(--text-color) 7%, transparent);
-  border-radius: 0.375rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skeleton,
-  .skeleton-pulse {
-    animation: none;
   }
 }
