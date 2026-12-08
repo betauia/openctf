@@ -29,7 +29,7 @@
       {@render children()}
 
       {#if error}
-        <div class="text-label text-wrong mb-3">{error}</div>
+        <div class="text-label text-wrong mb-4">{error}</div>
       {/if}
 
       <button type="submit" disabled={busy} class="btn-primary w-full">

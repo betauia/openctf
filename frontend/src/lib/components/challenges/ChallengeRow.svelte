@@ -32,7 +32,7 @@
   onclick={onselect}
   class={[
     "cursor-pointer [&>td]:bg-elevated [&>td]:transition-colors",
-    "hover:[&>td]:bg-text/3",
+    "hover:[&>td]:bg-text/4",
     solved && "opacity-50",
   ]}
 >
@@ -53,7 +53,7 @@
     <button
       onclick={showSolves}
       title="See who solved {challenge.title}"
-      class="px-2 py-1 rounded text-xs text-subtle tabular-nums transition-colors hover:text-text hover:bg-text/6"
+      class="px-2 py-1 rounded text-xs text-dim tabular-nums transition-colors hover:text-text hover:bg-text/10"
     >
       {challenge.solves}
     </button>

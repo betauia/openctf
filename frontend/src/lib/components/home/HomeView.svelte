@@ -41,7 +41,7 @@
   </a>
 {/snippet}
 
-<div class="@container w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+<div class="@container w-full max-w-content mx-auto p-6 flex flex-col gap-4">
   <section class="card p-section flex flex-wrap items-center justify-between gap-8">
     <div class="flex flex-col items-start gap-4 min-w-0">
       <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-10" />
@@ -74,14 +74,14 @@
     </div>
   </section>
 
-  <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-3 items-start">
+  <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-4 items-start">
     <section class="card overflow-hidden">
       <div class="card-header">
         <div class="card-title">Top teams</div>
         <span class="text-label text-dim">{teams.length} registered</span>
       </div>
       {#each topTeams as team (team.id)}
-        <div class="flex items-center gap-3 px-5 py-3 border-t border-text/5">
+        <div class="flex items-center gap-4 px-5 py-4 border-t border-text/5">
           <span class="w-5 text-label font-bold text-dim tabular-nums">{team.rank}</span>
           <Avatar name={team.name} size="sm" />
           <span class="flex-1 min-w-0 truncate text-body text-muted-text">{team.name}</span>
@@ -92,29 +92,29 @@
       {/each}
     </section>
 
-    <div class="flex flex-col gap-3">
+    <div class="flex flex-col gap-4">
       {#if user}
         <section class="card px-5 pt-4 pb-5">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center justify-between mb-4">
             <div class="card-title">{myTeam ? myTeam.name : "Your team"}</div>
             <ChevronLink href="/teams" label={myTeam ? "Team" : "Create or join"} />
           </div>
           {#if myTeam}
-            <div class="flex items-baseline gap-4 mb-3">
+            <div class="flex items-baseline gap-4 mb-4">
               <span class="text-xl font-bold text-text tabular-nums">#{myTeam.rank}</span>
               <span class="text-body font-bold text-pts tabular-nums">{myTeam.score} pts</span>
               <span class="ml-auto text-label text-dim tabular-nums">{solvedCount} / {challengeCount} solved</span>
             </div>
             <ProgressBar percent={solvedPercent} class="h-1.5" />
           {:else}
-            <p class="text-xs text-subtle">Join a team to start submitting flags.</p>
+            <p class="text-xs text-dim">Join a team to start submitting flags.</p>
           {/if}
         </section>
       {/if}
 
       {#if rulesPreview}
         <section class="card px-5 pt-4 pb-5">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-1">
               <div class="card-title">Rules</div>
               {@render editLink("/admin/config", "Edit rules")}

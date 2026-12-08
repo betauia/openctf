@@ -34,10 +34,10 @@
 <div class="min-h-page mt-nav bg-raised text-text flex items-center justify-center px-6">
   <div class="w-full max-w-xs card p-section text-center">
     <div class="text-5xl font-bold text-accent tabular-nums">{page.status}</div>
-    <h1 class="m-0 mt-3 text-lg font-bold text-text">
+    <h1 class="m-0 mt-4 text-lg font-bold text-text">
       {notFound ? "Page not found" : "Something went wrong"}
     </h1>
-    <p class="m-0 mt-2 grid min-h-[3lh] content-center text-balance text-body leading-[1.7] text-subtle">
+    <p class="m-0 mt-2 grid min-h-[3lh] content-center text-balance text-body leading-[1.7] text-dim">
       {notFound ? joke : (page.error?.message ?? "An unexpected error occurred.")}
     </p>
     <div class="flex items-center justify-center gap-2 mt-6">

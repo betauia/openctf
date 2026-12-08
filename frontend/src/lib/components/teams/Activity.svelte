@@ -26,7 +26,7 @@
     {:else}
       {#each entries as entry (entry.username + entry.challenge_id)}
         {@const playerId = playerIds.get(entry.username)}
-        <div class="flex items-center gap-3 py-3 px-5 border-t border-text/5">
+        <div class="flex items-center gap-4 py-4 px-5 border-t border-text/5">
           <div class="flex items-center flex-wrap gap-2 text-xs flex-1 min-w-0">
             <svelte:element
               this={playerId ? "a" : "span"}

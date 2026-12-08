@@ -23,17 +23,17 @@
 </script>
 
 <div class="overflow-hidden card">
-  <div class="py-3 px-4">
+  <div class="py-4 px-4">
     <div class="text-body font-semibold text-muted-text">Files</div>
     <div class="mt-1 text-label text-dim">Required files for this challenge</div>
   </div>
-  <div class="flex flex-col gap-1 px-4 pb-3">
+  <div class="flex flex-col gap-1 px-4 pb-4">
     {#each files as file (file.id)}
       <button
         onclick={() => download(file)}
-        class="group flex items-center justify-between rounded py-2 px-3 text-xs leading-4
-          bg-text/4 text-soft transition-colors duration-150
-          hover:bg-text/8 hover:text-strong"
+        class="group flex items-center justify-between rounded py-2 px-4 text-xs leading-4
+          bg-text/6 text-soft transition-colors duration-150
+          hover:bg-text/10 hover:text-strong"
       >
         <span class="inline-flex items-center gap-2 font-mono">
           <File size="0.8125rem" />

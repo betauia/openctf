@@ -67,8 +67,8 @@
     data-form-type="other"
     class="flex items-center gap-2 rounded-md bg-background transition-colors
       {result && !result.ok ? 'ring-1 ring-wrong/60' : 'focus-within:ring-1 focus-within:ring-accent/60'} {large
-      ? 'h-[2.5rem] pl-4 pr-2'
-      : 'h-9 pl-3 pr-1'}"
+      ? 'h-10 pl-4 pr-2'
+      : 'h-9 pl-4 pr-1'}"
   >
     <Flag size={iconSize} class="shrink-0 text-dim" />
     <input
@@ -80,7 +80,7 @@
       bind:value
       oninput={() => (result = null)}
       class="flex-1 min-w-0 outline-none text-muted-text
-        {large ? 'font-mono text-body' : 'text-xs'}"
+        {large ? 'text-body' : 'text-xs'}"
     />
     <button
       bind:this={button}
@@ -94,7 +94,7 @@
         result && !result.ok && "bg-wrong-dark text-white",
         !result && flag && "bg-accent text-white hover:bg-accent-dark",
         !result && !flag && "bg-text/6 text-dim",
-        large ? "w-[1.875rem] h-[1.875rem]" : "w-[1.625rem] h-[1.625rem]",
+        large ? "size-7.5" : "size-6.5",
       ]}
     >
       <SwapIcon icon={result?.ok ? Check : CornerDownLeft} size={iconSize} />

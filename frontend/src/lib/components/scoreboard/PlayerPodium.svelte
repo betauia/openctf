@@ -15,11 +15,11 @@
 </script>
 
 <section class="card h-full flex flex-col overflow-hidden">
-  <div class="px-5 pt-4 pb-3 card-title">Top players</div>
+  <div class="px-5 pt-4 pb-4 card-title">Top players</div>
   {#if podium.length === 0}
     <div class="flex-1 flex items-center justify-center text-body text-dim">No players yet</div>
   {:else}
-    <div class="flex-1 min-h-0 grid grid-cols-3 items-end gap-3 px-5 pb-5">
+    <div class="flex-1 min-h-0 grid grid-cols-3 items-end gap-4 px-5 pb-5">
       {#each podium as { player, place } (player.id)}
         <div class="flex flex-col items-center gap-2 min-w-0">
           <Avatar name={player.username} size={place === 1 ? "xl" : "lg"} />
@@ -32,7 +32,7 @@
           <span class="text-body font-bold text-pts tabular-nums">{player.score}</span>
           <div
             class={[
-              "w-full flex items-start justify-center pt-2 rounded-t-md bg-text/4",
+              "w-full flex items-start justify-center pt-2 rounded-t-md bg-text/6",
               place === 1 && "h-24",
               place === 2 && "h-16",
               place === 3 && "h-10",

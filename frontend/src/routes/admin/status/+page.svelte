@@ -23,7 +23,7 @@
 
 <AdminPage>
   <section class="card overflow-hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
+    <div class="flex flex-wrap items-center justify-between gap-4 px-5 pt-4 pb-4">
       <div>
         <div class="card-title">Challenge containers</div>
         <div class="text-label text-dim mt-1">
@@ -59,7 +59,7 @@
           </thead>
           <tbody>
             {#each shown as instance (instance.id)}
-              <tr class="border-t border-text/5 transition-colors hover:bg-text/3">
+              <tr class="border-t border-text/5 transition-colors hover:bg-text/4">
                 <td class="td font-mono text-xs">
                   <a href="/admin/status/{instance.id}" class="text-accent hover:underline">
                     {instance.id.slice(0, 12)}

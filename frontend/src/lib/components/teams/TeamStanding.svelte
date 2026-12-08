@@ -27,10 +27,7 @@
       <a
         href={mine ? "/scoreboard" : `/teams/scout?team=${team.id}`}
         aria-current={mine ? "true" : undefined}
-        class={[
-          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors snap-start",
-          mine ? "bg-accent/8" : "hover:bg-text/3",
-        ]}
+        class={["list-row transition-colors snap-start", mine ? "bg-accent/5" : "hover:bg-text/4"]}
       >
         <span class="w-6 text-label font-bold text-dim tabular-nums">#{team.rank}</span>
         <Avatar name={team.name} size="lg" />

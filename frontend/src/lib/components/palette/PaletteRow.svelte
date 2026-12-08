@@ -28,8 +28,8 @@
   onkeydown={() => {}}
   onpointermove={hover}
   class={[
-    "flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer text-body",
-    selected && "bg-accent/15",
+    "flex items-center gap-4 px-4 py-2 rounded-md cursor-pointer text-body",
+    selected && "bg-accent/20",
     result.danger ? "text-wrong" : selected ? "text-text" : "text-muted-text",
     result.solved && "opacity-50",
   ]}

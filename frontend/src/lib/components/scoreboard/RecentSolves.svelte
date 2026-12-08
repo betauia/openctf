@@ -9,12 +9,12 @@
 </script>
 
 <section class="card h-full flex flex-col overflow-hidden">
-  <div class="px-6 pt-4 pb-3 text-lg font-medium text-strong">Recent solves</div>
+  <div class="px-6 pt-4 pb-4 text-lg font-medium text-strong">Recent solves</div>
   <div use:scrollFade class="scroll-fade flex-1 min-h-0 flex flex-col overflow-y-auto">
     {#each solves as solve (solve.user_id + solve.challenge_id)}
       <div
         in:fly={{ y: -12, duration: 250 }}
-        class="w-full shrink-0 flex items-center gap-3 px-6 py-3 border-t border-text/5"
+        class="w-full shrink-0 flex items-center gap-4 px-6 py-4 border-t border-text/5"
       >
         <Avatar name={solve.username} size="md" />
         <div class="flex-1 min-w-0 flex items-center gap-2 text-body text-muted-text">

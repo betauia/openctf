@@ -58,7 +58,7 @@
       total={data.challenges.length}
     />
 
-    <div class="flex flex-wrap items-center gap-3 px-4 pt-3 pb-1 shrink-0">
+    <div class="flex flex-wrap items-center gap-4 px-4 pt-4 pb-1 shrink-0">
       <FilterMenu challenges={data.challenges} {filter} shown={matching.length} onchange={navigate} />
 
       <SearchInput bind:value={search} placeholder="Search challenges..." class="w-55" />

@@ -75,6 +75,18 @@ reloads the data of the current page, so scores and counts stay current.
 ### Themes
 
 A theme is a CSS file in `src/styles/themes/`. `betauia.css` is the default, and
-the other themes override it under `:root[data-theme="<id>"]`.
+the other themes set the same variables under `[data-theme="<id>"]`.
+`openctf.css` is the second one.
 
-An admin picks the theme for the whole site.
+Colours are written in OKLCH, like `oklch(0.66 0.19 285)`: lightness, then
+chroma (how vivid), then hue. Two colours with the same lightness look equally
+bright, which makes it easier to tune a palette. The picker swatches in
+`themes.ts` are hex copies and are kept in step by hand.
+
+A theme sets three surfaces (`--background-color`, `--raised-color`,
+`--elevated-color`), the text colours, `--accent-color`, `--accent-dark` for the
+primary button and `--border-subtle`.
+
+An admin picks the theme for the whole site. To add one, add the CSS file, its
+id to `Themes` in the backend and to `ThemeId` and `THEMES` in the frontend, and
+a logo in `src/lib/assets/<id>.svg` that `ThemeLogo` knows about.

@@ -1,0 +1,10 @@
+[data-theme="openctf"] {
+  --background-color: oklch(0.15 0.0021 286.14); /** Main page background **/
+  --raised-color: oklch(0.1865 0.0044 264.46); /** Raised elements background **/
+  --elevated-color: oklch(0.2223 0.006 271.14); /** Further raised elements **/
+  --text-color: oklch(0.9088 0.0246 94.08); /** General text color **/
+  --muted-text: oklch(0.7652 0.0127 259.82); /** Secondary text **/
+  --accent-color: oklch(0.6626 0.1876 285.27); /** Links, active states, icons, etc **/
+  --accent-dark: oklch(0.6084 0.1939 284.47); /** Darker shade of accent color **/
+  --border-subtle: oklch(0.667 0.0156 254.65 / 0.14); /** Subtle border color **/
+}

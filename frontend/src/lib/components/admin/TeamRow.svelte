@@ -50,7 +50,7 @@
   </button>
 {/snippet}
 
-<div class="flex flex-wrap items-center gap-4 px-5 py-3 border-t border-text/5">
+<div class="list-row flex-wrap">
   <Avatar name={team.name} size="lg" />
 
   <div class="flex-1 min-w-48">

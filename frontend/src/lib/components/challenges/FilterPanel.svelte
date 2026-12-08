@@ -54,10 +54,10 @@
     aria-checked={!!checked}
     class="flex items-center gap-2 w-full py-2 px-2 -mx-2 rounded-md text-left
       text-xs transition-colors hover:bg-text/4
-      {checked ? 'text-text' : 'text-subtle hover:text-strong'}"
+      {checked ? 'text-text' : 'text-dim hover:text-strong'}"
   >
     <span
-      class="flex items-center justify-center w-3.5 h-3.5 shrink-0 rounded-[0.25rem] border transition-colors
+      class="flex items-center justify-center w-3.5 h-3.5 shrink-0 rounded-sm border transition-colors
          {checked ? 'bg-accent border-accent text-white' : 'bg-background border-text/15'}"
     >
       {#if checked}<span class="inline-flex" in:scale={{ start: 0.5, duration: 150 }}>
@@ -136,7 +136,7 @@
     </section>
   </div>
 
-  <div class="flex items-center justify-between px-4 py-3 border-t border-text/8">
+  <div class="flex items-center justify-between px-4 py-4 border-t border-text/10">
     <span class="text-label text-dim tabular-nums">{shown} of {challenges.length} challenges</span>
     <button
       onclick={() => onchange(keepCategory ? { cat: filter.cat } : {})}

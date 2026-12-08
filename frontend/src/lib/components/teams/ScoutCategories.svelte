@@ -21,10 +21,10 @@
 </script>
 
 <section class="@container card flex flex-col min-h-0 px-5 pt-4 pb-5">
-  <div class="flex items-center justify-between mb-3">
+  <div class="flex items-center justify-between mb-4">
     <div class="card-title">By category</div>
     {#if comparing}
-      <div class="flex items-center gap-3 text-2xs text-dim">
+      <div class="flex items-center gap-4 text-2xs text-dim">
         <span class="inline-flex items-center gap-2">
           <span class="w-2.5 h-1 rounded-full bg-accent"></span>them
         </span>
@@ -39,7 +39,7 @@
 
   <div
     use:scrollFade
-    class="scroll-fade flex-1 min-h-0 overflow-y-auto snap-y pr-3 grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6
+    class="scroll-fade flex-1 min-h-0 overflow-y-auto snap-y pr-4 grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-x-6
       gap-y-5"
   >
     {#each active as { category, total, them, us } (category)}
@@ -97,7 +97,7 @@
   </div>
 
   {#if untouched.length > 0}
-    <div class="mt-5 pt-3 border-t border-text/5 text-label text-dim" title={untouchedNames}>
+    <div class="mt-5 pt-4 border-t border-text/5 text-label text-dim" title={untouchedNames}>
       {untouched.length} untouched {untouched.length === 1 ? "category" : "categories"}: {untouchedNames}
     </div>
   {/if}

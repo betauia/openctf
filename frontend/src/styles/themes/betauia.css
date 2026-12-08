@@ -1,11 +1,11 @@
 :root,
 [data-theme="betauia"] {
-  --background-color: #0e1218; /** Main page background **/
-  --raised-color: #141922; /** Raised elements background **/
-  --elevated-color: #1c222c; /** Further raised elements **/
-  --text-color: #fdfdfd; /** General text color **/
-  --muted-text: #b4bcc8; /** Text color with transparency **/
-  --accent-color: #0085ff; /** Links, active states, buttons, etc **/
-  --accent-dark: #006acc; /** Darker shade of accent color **/
-  --border-subtle: rgba(160, 170, 185, 0.1); /** Subtle border color **/
+  --background-color: oklch(0.1808 0.0139 258.36); /** Main page background **/
+  --raised-color: oklch(0.2126 0.0194 262.07); /** Raised elements background **/
+  --elevated-color: oklch(0.2506 0.021 260.57); /** Further raised elements **/
+  --text-color: oklch(0.994 0 89.88); /** General text color **/
+  --muted-text: oklch(0.7927 0.0192 258.36); /** Text color with transparency **/
+  --accent-color: oklch(0.6257 0.2051 254.88); /** Links, active states, buttons, etc **/
+  --accent-dark: oklch(0.5308 0.1724 254.6); /** Darker shade of accent color **/
+  --border-subtle: oklch(0.7349 0.0245 258.37 / 0.1); /** Subtle border color **/
 }

@@ -10,7 +10,7 @@
 
 <label
   class={[
-    "flex items-center gap-2 h-9 px-3 rounded-md bg-background cursor-text",
+    "flex items-center gap-2 h-9 px-4 rounded-md bg-background cursor-text",
     "transition-colors focus-within:ring-1 focus-within:ring-accent/60",
     className,
   ]}

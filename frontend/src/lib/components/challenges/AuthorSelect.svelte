@@ -58,10 +58,10 @@
     aria-haspopup="listbox"
     aria-expanded={open}
     aria-labelledby="filter-author-label"
-    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-3 rounded-md bg-background
+    class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-4 rounded-md bg-background
       text-xs text-left transition-colors
       {open ? 'ring-1 ring-accent/60' : 'hover:bg-text/4'}
-      {selected ? 'text-text' : 'text-subtle'}"
+      {selected ? 'text-text' : 'text-dim'}"
   >
     <span class="truncate">{selected ?? "Any author"}</span>
     <ChevronDown
@@ -85,7 +85,7 @@
           onkeydown={() => {}}
           onpointermove={() => (highlighted = i)}
           class="flex items-center justify-between gap-2 px-2 py-2 rounded-inset text-xs cursor-pointer
-            {i === highlighted ? 'bg-accent/15 text-text' : 'text-soft'}"
+            {i === highlighted ? 'bg-accent/20 text-text' : 'text-soft'}"
         >
           <span class="truncate">{author ?? "Any author"}</span>
           {#if chosen}<span class="inline-flex shrink-0 text-accent" in:scale={{ start: 0.5, duration: 150 }}>

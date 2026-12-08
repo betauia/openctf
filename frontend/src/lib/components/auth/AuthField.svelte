@@ -14,7 +14,7 @@
 
 <div class="mb-base">
   <div class="mb-tight flex items-baseline gap-2">
-    <label for={id} class="text-label text-subtle tracking-caps">{label}</label>
+    <label for={id} class="text-label text-dim tracking-caps">{label}</label>
     {#if hint}
       <span class="text-label text-dim">{hint}</span>
     {/if}

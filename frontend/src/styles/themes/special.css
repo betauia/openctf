@@ -1,10 +1,10 @@
 :root {
-  --pts-color: #ffd54f; /** Points value color **/
+  --pts-color: oklch(0.8859 0.1539 91.23); /** Points value color **/
 
-  --color-correct: #66bb6a; /** Correct flag feedback **/
-  --color-correct-dark: #388e3c; /** Darker shade of correct color **/
-  --color-wrong: #ef5350; /** Wrong flag feedback **/
-  --color-wrong-dark: #c62828; /** Darker shade of wrong color **/
-  --color-warning: #ffa726; /** Countdown in its last hour **/
-  --color-upcoming: #26c6da; /** Countdown before the CTF starts **/
+  --color-correct: oklch(0.7185 0.1417 144.89); /** Correct flag feedback **/
+  --color-correct-dark: oklch(0.5752 0.1446 144.18); /** Darker shade of correct color **/
+  --color-wrong: oklch(0.6539 0.1926 25.14); /** Wrong flag feedback **/
+  --color-wrong-dark: oklch(0.5386 0.1937 26.72); /** Darker shade of wrong color **/
+  --color-warning: oklch(0.7972 0.1638 69.62); /** Countdown in its last hour **/
+  --color-upcoming: oklch(0.7588 0.1243 208.28); /** Countdown before the CTF starts **/
 }

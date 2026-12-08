@@ -56,7 +56,7 @@
 <div class="overflow-hidden card">
   {#if shown}
     {#if instance}
-      <div class="flex items-center gap-2 py-3 px-4 border-b border-correct/20 bg-correct/12">
+      <div class="flex items-center gap-2 py-4 px-4 border-b border-correct/20 bg-correct/12">
         <span class="w-2 h-2 shrink-0 rounded-full bg-correct"></span>
         <span class="text-2xs font-bold tracking-caps text-correct"> RUNNING </span>
       </div>
@@ -83,7 +83,7 @@
       </div>
     </div>
   {:else}
-    <div class="flex items-center justify-between py-3 px-4">
+    <div class="flex items-center justify-between py-4 px-4">
       <div>
         <div class="text-body font-bold text-text">Create Instance</div>
         <div class="mt-1 text-label text-dim">Starts a fresh instance for this challenge</div>

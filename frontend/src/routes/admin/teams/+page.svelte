@@ -56,7 +56,7 @@
 <svelte:head><title>Admin | Teams</title></svelte:head>
 
 <AdminPage title="Teams">
-  <div class="flex flex-wrap items-center gap-3">
+  <div class="flex flex-wrap items-center gap-4">
     <SearchInput bind:value={query} placeholder="Search teams" class="flex-1 min-w-56" />
     <SegmentedControl options={FILTERS} value={status} onchange={(value) => (status = value)} />
   </div>

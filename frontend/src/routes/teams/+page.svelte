@@ -64,7 +64,7 @@
             </div>
           {/if}
 
-          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22.5rem] gap-3">
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22.5rem] gap-4">
             <div class="grid min-w-0">
               <MemberTable
                 members={data.myTeam.members}

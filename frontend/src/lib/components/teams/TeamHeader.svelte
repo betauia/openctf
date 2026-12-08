@@ -49,7 +49,7 @@
           maxlength="64"
           {@attach (input) => input.focus()}
           onkeydown={cancelOnEscape}
-          class="field w-72 h-9 py-0 px-3 text-xl font-bold text-text"
+          class="field w-72 h-9 py-0 px-4 text-xl font-bold text-text"
         />
         <button type="submit" class="btn-primary"> Save </button>
         <button type="button" onclick={() => (renaming = false)} class="text-label text-dim hover:text-text">
@@ -92,7 +92,7 @@
     </div>
   </div>
 
-  <div class="flex flex-col items-end gap-3">
+  <div class="flex flex-col items-end gap-4">
     {#if team.invite_code}
       <InviteCode code={team.invite_code} openSlots={team.open_slots} isCaptain={team.is_captain} {onregenerate} />
     {/if}

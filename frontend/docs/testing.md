@@ -35,7 +35,7 @@ not show a skeleton or lose focus.
 scrolling list fades the edge that has more content. A plain button is 2.25rem
 tall and `btn-sm` is 2rem. The 404 card is as wide as the register card, and all
 20 jokes fit it at one size. The projector explains each empty widget. Open team
-slots get one row each.
+slots get one row each, and the list scrolls after five.
 
 **Command palette.** Ctrl+K opens it, typing filters, Enter goes to the page and
 Tab opens a challenge's actions. Escape and Backspace go back one level before

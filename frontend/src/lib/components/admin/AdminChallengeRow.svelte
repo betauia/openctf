@@ -50,11 +50,11 @@
     />
   </td>
   <td class="td text-body font-bold text-pts text-center">{challenge.points}</td>
-  <td class="td text-xs text-subtle text-center">
+  <td class="td text-xs text-dim text-center">
     <button
       onclick={() => onopen("solves")}
       title="See who solved {challenge.title}"
-      class="px-2 py-1 rounded text-subtle tabular-nums transition-colors hover:text-text hover:bg-text/6"
+      class="px-2 py-1 rounded text-dim tabular-nums transition-colors hover:text-text hover:bg-text/10"
     >
       {challenge.solves}
     </button>
@@ -66,9 +66,9 @@
       <Tag label="Hidden" tone="muted" />
     {/if}
   </td>
-  <td class="td max-w-[14rem] truncate font-mono text-2xs text-subtle" title={remote ?? undefined}>
+  <td class="td max-w-[14rem] truncate font-mono text-2xs text-dim" title={remote ?? undefined}>
     {remote ?? "—"}
   </td>
-  <td class="td text-xs text-subtle text-center">{challenge.files?.length ?? 0}</td>
-  <td class="td text-2xs text-subtle whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
+  <td class="td text-xs text-dim text-center">{challenge.files?.length ?? 0}</td>
+  <td class="td text-2xs text-dim whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
 </tr>

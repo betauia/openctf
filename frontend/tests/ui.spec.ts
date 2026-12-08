@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { blockLiveStream, openPage, trackErrors } from "./helpers";
+import { blockLiveStream, listChallenges, openPage, trackErrors } from "./helpers";
 
 const PAGES = ["/", "/teams", "/scoreboard", "/account", "/rules"];
 
@@ -180,5 +180,35 @@ test.describe("empty states", () => {
       await expect(page.getByText(text, { exact: true })).toBeVisible();
     }
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe("challenge popup", () => {
+  test("is never smaller on the Solves tab and scrolls a long list inside it", async ({ page }) => {
+    const challenges = (await listChallenges(page)).slice(0, 8);
+    await openPage(page, "/challenges");
+    const dialog = page.locator("[role=dialog]");
+    let scrolled = false;
+    for (const challenge of challenges) {
+      await page.getByText(challenge.title, { exact: true }).first().click();
+      await dialog.waitFor();
+      const overview = (await dialog.boundingBox())!.height;
+      await dialog.getByText("Solves", { exact: true }).click();
+      await page.waitForTimeout(500);
+      expect((await dialog.boundingBox())!.height, challenge.title).toBeGreaterThanOrEqual(overview);
+
+      const list = dialog.locator(".absolute .overflow-y-auto");
+      const overflows = await list.evaluate((element) => element.scrollHeight > element.clientHeight);
+      if (overflows) {
+        const box = (await list.boundingBox())!;
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.wheel(0, 300);
+        await expect.poll(() => list.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+        scrolled = true;
+      }
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached" });
+    }
+    test.skip(!scrolled, "no challenge has enough solves to scroll");
   });
 });
