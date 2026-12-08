@@ -105,7 +105,7 @@
     </div>
   {/each}
 
-  {#if openSlots > 0}
+  {#each { length: openSlots }, slot (slot)}
     <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
       <div
         class="w-9 h-9 rounded-md border border-dashed border-text/15 flex items-center justify-center
@@ -113,7 +113,7 @@
       >
         <UserPlus size="0.875rem" />
       </div>
-      <span class="text-body text-subtle">{openSlots} open {openSlots === 1 ? "slot" : "slots"}</span>
+      <span class="text-body text-subtle">Open slot</span>
     </div>
-  {/if}
+  {/each}
 </section>
