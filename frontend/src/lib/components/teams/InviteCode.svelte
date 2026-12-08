@@ -28,7 +28,7 @@
   }
 </script>
 
-<div class="w-80 max-w-full rounded-md bg-background/70 border border-text/8 p-4">
+<div class="w-80 max-w-full rounded-md bg-background/70 p-4">
   <div class="flex items-center justify-between mb-2">
     <span class="text-2xs tracking-caps text-dim"> INVITE CODE </span>
     {#if openSlots === 0}

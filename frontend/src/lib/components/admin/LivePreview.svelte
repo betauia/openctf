@@ -36,7 +36,7 @@
     inert
     data-theme={settings.theme}
     bind:clientWidth={previewWidth}
-    class="rounded-lg border border-text/10 bg-raised overflow-x-hidden overflow-y-auto
+    class="rounded-lg bg-raised overflow-x-hidden overflow-y-auto
       lg:max-h-[calc(100dvh-var(--spacing-nav)-8rem)]"
   >
     <div class="relative overflow-hidden" style:height="{pageHeight * scale}px">

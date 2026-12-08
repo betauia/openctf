@@ -17,8 +17,8 @@
       aria-label={theme.name}
       aria-pressed={selected}
       class={[
-        "relative text-left rounded-md border p-4 transition-colors",
-        selected ? "border-accent bg-accent/8" : "border-text/10 bg-background/40 hover:border-text/25",
+        "relative text-left rounded-md p-4 transition-colors",
+        selected ? "ring-2 ring-accent bg-accent/8" : "bg-background/40 hover:bg-text/6",
       ]}
     >
       <span class="h-6 flex items-center mb-3">

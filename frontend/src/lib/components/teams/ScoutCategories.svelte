@@ -78,7 +78,7 @@
                 href={challengesHref({ open: solve.challenge_id })}
                 title="Solved by {solve.username} {timeAgo(solve.solved_at)}"
                 class="pill max-w-full text-soft transition-colors hover:text-text
-                  hover:border-text/20"
+                  hover:bg-text/10"
               >
                 <span class="truncate">{solve.challenge}</span>
                 <span class="shrink-0 font-bold text-pts tabular-nums">{solve.points}</span>

@@ -38,8 +38,8 @@
         href={challengesHref({ cat: category })}
         title="Open {formatLabel(category)} challenges"
         style="color: var(--cat-{category}, var(--muted-text))"
-        class="group min-w-0 block rounded-md px-2 py-2 border border-transparent
-          transition-colors hover:bg-current/8 hover:border-current/25"
+        class="group min-w-0 block rounded-md px-2 py-2
+          transition-colors hover:bg-current/8"
       >
         <div class="flex items-center gap-2 text-label mb-1">
           {#if Icon}<Icon size="0.6875rem" />{/if}

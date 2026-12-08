@@ -49,7 +49,7 @@
         <h1 class="text-2xl font-bold text-text">{data.user.username}</h1>
         <div class="flex flex-wrap items-center gap-2 mt-2">
           <span class="pill text-soft">Rank #{data.user.rank}</span>
-          <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">{data.user.score} pts</span>
+          <span class="pill font-bold text-pts bg-pts/10 tabular-nums">{data.user.score} pts</span>
           <span class="pill text-soft">{data.user.role}</span>
         </div>
       </div>

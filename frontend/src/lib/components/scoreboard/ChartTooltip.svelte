@@ -7,7 +7,7 @@
 </script>
 
 <div
-  class="absolute top-2 pointer-events-none bg-background border border-text/10 rounded-md px-3 py-2 text-label
+  class="absolute top-2 pointer-events-none bg-background shadow-md shadow-black/30 rounded-md px-3 py-2 text-label
     w-max z-10"
   style:left="{flip ? left - 1 : left + 1}%"
   style:transform="translateX({flip ? '-100%' : '0'})"

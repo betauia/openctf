@@ -24,7 +24,7 @@
   }
 </script>
 
-<aside class="w-[21.25rem] shrink-0 flex flex-col bg-elevated border-r border-text/6">
+<aside class="w-[21.25rem] shrink-0 flex flex-col bg-elevated">
   <h1 class="sr-only">Scout teams</h1>
   {#if myTeam}
     <a

@@ -74,7 +74,7 @@
             onclick={stopInstance}
             title="Stop"
             aria-label="Stop instance"
-            class="icon-btn border border-wrong/25 bg-wrong/10 text-wrong hover:not-disabled:text-wrong
+            class="icon-btn bg-wrong/10 text-wrong hover:not-disabled:text-wrong
               hover:not-disabled:bg-wrong/20"
           >
             <Square size="0.875rem" />
@@ -93,7 +93,7 @@
         disabled={busy}
         title="Start"
         aria-label="Start instance"
-        class="icon-btn border border-text/10 bg-text/6 text-muted-text hover:not-disabled:bg-text/10
+        class="icon-btn bg-text/6 text-muted-text hover:not-disabled:bg-text/10
           disabled:opacity-50"
       >
         <Play size="1rem" />

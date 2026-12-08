@@ -37,7 +37,7 @@
               <a
                 href="/teams/scout?team={solve.team_id}"
                 title="Inspect {solve.team}"
-                class="pill text-subtle transition-colors hover:text-text hover:border-text/20"
+                class="pill text-subtle transition-colors hover:text-text hover:bg-text/10"
               >
                 <Users size="0.625rem" />
                 {solve.team}

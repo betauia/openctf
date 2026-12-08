@@ -12,7 +12,7 @@
   } = $props();
 </script>
 
-<div class={["grid grid-flow-col auto-cols-fr gap-1 h-9 p-1 rounded-md bg-background border border-text/8", className]}>
+<div class={["grid grid-flow-col auto-cols-fr gap-1 h-9 p-1 rounded-md bg-background", className]}>
   {#each options as option (option.label)}
     {@const selected = value === option.value}
     <button

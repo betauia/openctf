@@ -73,19 +73,19 @@
       <a
         href="/scoreboard"
         title="View scoreboard"
-        class="pill text-soft transition-colors hover:text-text hover:border-text/20"
+        class="pill text-soft transition-colors hover:text-text hover:bg-text/10"
       >
         <Trophy size="0.6875rem" class="text-pts" />
         Rank #{team.rank}
       </a>
-      <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">
+      <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
         {team.score} pts
       </span>
       <span class="pill text-soft">
         <Users size="0.6875rem" />
         {team.members.length}{maxTeamSize ? ` / ${maxTeamSize}` : ""} members
       </span>
-      <a href="/teams/scout" class="pill text-soft transition-colors hover:text-text hover:border-text/20">
+      <a href="/teams/scout" class="pill text-soft transition-colors hover:text-text hover:bg-text/10">
         <Telescope size="0.6875rem" />
         Scout teams
       </a>

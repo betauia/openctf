@@ -65,8 +65,8 @@
   <form
     onsubmit={submit}
     data-form-type="other"
-    class="flex items-center gap-2 rounded-md bg-background border transition-colors
-      {result && !result.ok ? 'border-wrong/60' : 'border-text/10 focus-within:border-accent/60'} {large
+    class="flex items-center gap-2 rounded-md bg-background transition-colors
+      {result && !result.ok ? 'ring-1 ring-wrong/60' : 'focus-within:ring-1 focus-within:ring-accent/60'} {large
       ? 'h-[2.5rem] pl-4 pr-2'
       : 'h-9 pl-3 pr-1'}"
   >

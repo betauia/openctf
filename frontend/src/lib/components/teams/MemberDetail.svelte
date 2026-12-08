@@ -33,7 +33,7 @@
         {member.username}
       </h1>
       <div class="flex flex-wrap items-center gap-2 mt-2">
-        <span class="pill font-bold text-pts bg-pts/10 border-pts/25 tabular-nums">
+        <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
           {member.score} pts
         </span>
         <span class="pill text-soft">
@@ -44,14 +44,14 @@
           <a
             href="/teams/scout?team={member.team_id}"
             title="Inspect {member.team}"
-            class="group pill text-soft transition-colors hover:text-text hover:border-text/20"
+            class="group pill text-soft transition-colors hover:text-text hover:bg-text/10"
           >
             <Users size="0.6875rem" />
             {member.team}
             <ChevronRight size="0.6875rem" class="text-dim transition-colors group-hover:text-accent" />
           </a>
         {:else}
-          <span class="pill text-dim bg-transparent border-dashed border-text/10">
+          <span class="pill text-dim bg-transparent border border-dashed border-text/10">
             <Users size="0.6875rem" />
             No team
           </span>

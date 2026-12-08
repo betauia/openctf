@@ -70,7 +70,7 @@
       </div>
     </div>
     <div class="w-[16rem]">
-      <TimeCard {settings} />
+      <TimeCard {settings} inset />
     </div>
   </section>
 

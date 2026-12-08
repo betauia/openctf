@@ -207,7 +207,7 @@
       <LayoutDashboard size="0.875rem" class="text-accent" />
       <span class="mr-2 text-body text-strong">Drag a card by its name, resize it from the corner</span>
       {#each hidden as id (id)}
-        <button onclick={() => add(id)} class="pill text-soft transition-colors hover:text-text hover:border-text/20">
+        <button onclick={() => add(id)} class="pill text-soft transition-colors hover:text-text hover:bg-text/10">
           <Plus size="0.6875rem" />
           {CARDS[id]}
         </button>
@@ -277,7 +277,7 @@
                 onclick={() => delete layout[id]}
                 title="Remove {CARDS[id]}"
                 aria-label="Remove {CARDS[id]}"
-                class="icon-btn bg-elevated border border-text/10 hover:not-disabled:text-wrong"
+                class="icon-btn bg-elevated hover:not-disabled:text-wrong"
               >
                 <X size="0.875rem" />
               </button>

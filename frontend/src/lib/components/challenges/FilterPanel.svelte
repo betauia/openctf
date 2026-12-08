@@ -76,8 +76,8 @@
     aria-label={label}
     value={filter[bound] ?? ""}
     oninput={(e) => patchFilter({ [bound]: parsePoints(e.currentTarget.value) })}
-    class="w-full min-w-0 h-8 px-2 rounded-md bg-background border border-text/10 text-xs text-muted-text
-      outline-none focus:border-accent/60 [appearance:textfield]
+    class="w-full min-w-0 h-8 px-2 rounded-md bg-background text-xs text-muted-text
+      outline-none focus:ring-1 focus:ring-accent/60 [appearance:textfield]
       [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
   />
 {/snippet}
@@ -85,7 +85,7 @@
 <div
   role="dialog"
   aria-label="Filter options"
-  class="absolute left-0 top-full mt-2 z-40 w-[19rem] rounded-lg bg-elevated border border-text/10
+  class="absolute left-0 top-full mt-2 z-40 w-[19rem] rounded-lg bg-elevated
     shadow-lg shadow-black/30 text-muted-text"
 >
   <div class="flex flex-col gap-4 p-4">

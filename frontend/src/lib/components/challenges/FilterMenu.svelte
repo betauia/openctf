@@ -42,9 +42,9 @@
     onclick={() => (open = !open)}
     aria-label="Filters"
     aria-expanded={open}
-    class="relative flex items-center justify-center w-9 h-9 rounded-md bg-background border
+    class="relative flex items-center justify-center w-9 h-9 rounded-md bg-background
       transition-colors
-      {open || activeCount ? 'border-accent/60 text-accent' : 'border-text/10 text-dim hover:text-soft'}"
+      {open || activeCount ? 'ring-1 ring-accent/60 text-accent' : 'text-dim hover:text-soft'}"
   >
     <SlidersHorizontal size="0.875rem" />
     {#if activeCount}

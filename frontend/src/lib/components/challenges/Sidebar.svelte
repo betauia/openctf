@@ -28,7 +28,7 @@
 </script>
 
 <aside
-  class="shrink-0 bg-background border-r border-text/7 flex flex-col w-40 overflow-x-hidden overflow-y-auto py-3
+  class="shrink-0 bg-background flex flex-col w-40 overflow-x-hidden overflow-y-auto py-3
     [scrollbar-width:none]"
 >
   {#each entries as { cat, label, total, pct, Icon, color } (cat)}
