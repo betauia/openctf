@@ -1,6 +1,7 @@
 <script lang="ts">
   import Avatar from "#components/ui/Avatar.svelte";
   import type { Team } from "#library/types.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
 
   let { teams, myTeamId }: { teams: Team[]; myTeamId: string } = $props();
 
@@ -19,7 +20,7 @@
     <div class="card-title">Standing</div>
     <span class="text-label text-dim">{teams.length} teams · points vs you</span>
   </div>
-  <div bind:this={list} class="flex-1 min-h-0 overflow-y-auto snap-y">
+  <div use:scrollFade bind:this={list} class="scroll-fade flex-1 min-h-0 overflow-y-auto snap-y">
     {#each teams as team (team.id)}
       {@const mine = team.id === myTeamId}
       {@const gap = team.score - myScore}

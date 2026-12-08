@@ -80,12 +80,11 @@
 }
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--text-color) 15%, transparent) transparent;
+  scrollbar-width: none;
 }
 
-*:hover {
-  scrollbar-color: color-mix(in oklab, var(--text-color) 30%, transparent) transparent;
+*::-webkit-scrollbar {
+  display: none;
 }
 
 html {
@@ -93,10 +92,6 @@ html {
   color-scheme: dark;
   font-size: clamp(16px, min(8px + 1.25vh, 10px + 0.9vw), 26px);
   background: linear-gradient(var(--background-color) var(--spacing-nav), var(--raised-color) 0) fixed;
-}
-
-html:has(nav) {
-  scrollbar-gutter: stable;
 }
 
 body {
@@ -122,6 +117,25 @@ textarea {
 @layer components {
   .card {
     @apply rounded-lg bg-elevated shadow-sm shadow-black/15;
+  }
+
+  .scroll-fade[data-above],
+  .scroll-fade[data-more] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--fade-above, 0px),
+      black calc(100% - var(--fade-below, 0px)),
+      transparent
+    );
+  }
+
+  .scroll-fade[data-above] {
+    --fade-above: 3.5rem;
+  }
+
+  .scroll-fade[data-more] {
+    --fade-below: 3.5rem;
   }
 
   .card-header {

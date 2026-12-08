@@ -4,6 +4,7 @@
   import { challengesHref } from "#library/challenges/filters.js";
   import type { ActivityEntry, Player } from "#library/types.js";
   import { exactTime, timeAgo } from "#library/utils.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
 
   let { entries, players, error }: { entries: ActivityEntry[]; players: Player[]; error: string | null } = $props();
 
@@ -17,7 +18,7 @@
       <div class="text-label text-dim">{entries.length} solves</div>
     {/if}
   </div>
-  <div class="flex-1 min-h-0 overflow-y-auto">
+  <div use:scrollFade class="scroll-fade flex-1 min-h-0 overflow-y-auto">
     {#if error}
       <div class="text-center py-10 text-xs text-wrong/70">{error}</div>
     {:else if entries.length === 0}
