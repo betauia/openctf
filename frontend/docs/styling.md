@@ -243,6 +243,9 @@ one of three shapes.
 - **Full-width pages** fill the screen with no maximum. The challenges page is
   one.
 
+The sign-in and register cards are centred on the screen and use
+`w-full max-w-xs`.
+
 ```svelte
 <div class="page">...</div>
 ```
