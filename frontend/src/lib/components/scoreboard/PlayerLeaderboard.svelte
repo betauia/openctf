@@ -8,7 +8,7 @@
 </script>
 
 <section class="absolute inset-0 card flex flex-col overflow-hidden">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
+  <div class="card-header">
     <div class="card-title">Players</div>
     <div class="text-label text-dim">
       {players.length}

@@ -35,7 +35,7 @@ export function readFilter(params: QueryParams): ChallengeFilter {
   };
 }
 
-export type ChallengeQuery = ChallengeFilter & { q?: string; sort?: string; desc?: boolean };
+type ChallengeQuery = ChallengeFilter & { q?: string; sort?: string; desc?: boolean };
 
 export function challengeQuery(query: ChallengeQuery = {}) {
   const { cat, author, diff, status, min, max, fresh, remote, files, q, sort, desc } = query;

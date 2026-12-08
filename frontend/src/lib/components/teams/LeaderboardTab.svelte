@@ -9,7 +9,7 @@
 </script>
 
 <section class="card overflow-hidden">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
+  <div class="card-header">
     <div class="card-title">Teams</div>
     <div class="text-label text-dim">
       {teams.length}

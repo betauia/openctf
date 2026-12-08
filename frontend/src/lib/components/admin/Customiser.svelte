@@ -5,7 +5,7 @@
   import LivePreview from "#components/admin/LivePreview.svelte";
   import ThemeOptions from "#components/admin/ThemeOptions.svelte";
   import * as api from "#library/api/api.js";
-  import { fromSettings, toIso, validateDraft } from "#library/config/settings.js";
+  import { fromSettings, toIso } from "#library/config/settings.js";
   import type { SettingsDraft as Draft } from "#library/config/settings.js";
   import type { MyTeam, PublicSettings, Team, User } from "#library/types.js";
   import { errorMessage } from "#library/utils.js";
@@ -47,7 +47,6 @@
   let error = $state("");
 
   let changedKeys = $derived((Object.keys(draft) as (keyof Draft)[]).filter((key) => draft[key] !== saved[key]));
-  let problem = $derived(validateDraft(draft));
   let previewSettings = $derived({
     ...settings,
     ...draft,
@@ -74,7 +73,7 @@
 
   async function save(event: SubmitEvent) {
     event.preventDefault();
-    if (problem || changedKeys.length === 0 || saving) return;
+    if (changedKeys.length === 0 || saving) return;
     const submitted = { ...draft };
     const body = {
       ...submitted,
@@ -142,8 +141,8 @@
     {/each}
 
     <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-text/6 bg-background/40">
-      {#if error || (changedKeys.length > 0 && problem)}
-        <span class="mr-auto text-xs text-wrong">{error || problem}</span>
+      {#if error}
+        <span class="mr-auto text-xs text-wrong">{error}</span>
       {:else if justSaved}
         <span class="mr-auto inline-flex items-center gap-2 text-xs text-correct">
           <Check size="0.8125rem" />
@@ -155,7 +154,7 @@
       <button type="button" onclick={discard} disabled={changedKeys.length === 0 || saving} class="btn-secondary">
         Discard
       </button>
-      <button type="submit" disabled={changedKeys.length === 0 || !!problem || saving} class="btn-primary">
+      <button type="submit" disabled={changedKeys.length === 0 || saving} class="btn-primary">
         {saving ? "Saving..." : "Save changes"}
       </button>
     </div>

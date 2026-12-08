@@ -11,7 +11,7 @@
 </script>
 
 <div class="card flex flex-col min-h-0">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
+  <div class="card-header">
     <div class="card-title">Recent Activity</div>
     {#if entries.length > 0}
       <div class="text-label text-dim">{entries.length} solves</div>

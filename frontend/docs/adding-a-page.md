@@ -39,9 +39,8 @@ use `requireGuest(event)` instead, which sends signed-in visitors away. Both
 come from `lib/api/load.ts`.
 
 Wrap the content in `min-h-page mt-nav`, like the other pages, and put each
-block in `.card`. Keep the width the same as the other pages with
-`w-full max-w-content mx-auto`. The rule is in
-[Code style and styling](styling.md#page-width).
+block in `.card`. Keep the width the same as the other pages with the `page`
+class. The rule is in [Code style and styling](styling.md#page-width).
 
 Then add the page to the tests. Put its path in `PAGES` in
 `tests/layout.spec.ts`:

@@ -127,9 +127,9 @@ Conditional classes use the array form. Each item adds a class when it is true:
 
 ## Shared classes
 
-`global.css` has the shared classes: `card`, `card-title`, `pill`, `field`,
-`btn-primary`, `btn-secondary` and `icon-btn`. Use them instead of rebuilding
-them.
+`global.css` has the shared classes: `page`, `card`, `card-header`,
+`card-title`, `pill`, `field`, `btn-primary`, `btn-secondary` and `icon-btn`.
+Use them instead of rebuilding them.
 
 ```svelte
 <div class="card p-6">
@@ -218,19 +218,21 @@ is base and `gap-8` is section. New code uses the named steps.
 A page does not change width when you move between pages, as long as it follows
 one of three shapes.
 
-- **Content pages** use `w-full max-w-content mx-auto`. The `max-w-content`
+- **Content pages** use the `page` class. It sets
+  `w-full max-w-content mx-auto p-6 flex flex-col gap-3`. The `max-w-content`
   token is 75rem and is set in `@theme`. This is home, teams, scoreboard,
-  account, the admin pages and the no-team page.
+  account and the no-team page.
 - **Reading pages** use `w-full max-w-3xl mx-auto`. The rules page is one.
 - **Full-width pages** fill the screen with no maximum. The challenges page is
   one.
 
 ```svelte
-<div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">...</div>
+<div class="page">...</div>
 ```
 
-Always write `w-full` next to `mx-auto`. In a flex parent, `mx-auto` alone makes
-the box shrink to its content, so its width follows what is inside.
+Always write `w-full` next to `mx-auto`, as `page` does. In a flex parent,
+`mx-auto` alone makes the box shrink to its content, so its width follows what
+is inside.
 
 `global.css` also reserves the scrollbar space with `scrollbar-gutter: stable`.
 The page does not shift sideways when a scrollbar appears.

@@ -48,7 +48,7 @@
   />
 {:else}
   <div class="min-h-page mt-nav bg-raised">
-    <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+    <div class="page">
       <h1 class="sr-only">Scoreboard</h1>
       {#if data.teams.length === 0}
         <div class="flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>

@@ -4,7 +4,7 @@
 
 {#snippet generic()}
   <div class="min-h-page mt-nav bg-raised">
-    <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+    <div class="page">
       <div class="card p-6 flex items-center gap-6">
         <div class="w-16 h-16"></div>
         <div class="h-6 w-1/3"></div>

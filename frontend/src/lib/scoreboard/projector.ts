@@ -14,7 +14,7 @@ export type CardId = keyof typeof CARDS;
 export const GRID = 12;
 
 export type Rect = { x: number; y: number; w: number; h: number };
-export type Layout = { [id in CardId]?: Rect };
+type Layout = { [id in CardId]?: Rect };
 
 export const CARD_MIN_REM: Record<CardId, { w: number; h: number }> = {
   leaderboard: { w: 22, h: 15 },

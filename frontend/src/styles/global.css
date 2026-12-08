@@ -123,6 +123,14 @@ textarea {
     @apply rounded-lg bg-elevated border border-text/6;
   }
 
+  .card-header {
+    @apply flex items-center justify-between pb-3 pt-4 px-5;
+  }
+
+  .page {
+    @apply w-full max-w-content mx-auto p-6 flex flex-col gap-3;
+  }
+
   .card-title {
     @apply text-body font-medium text-strong;
   }

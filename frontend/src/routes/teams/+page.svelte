@@ -49,7 +49,7 @@
   {:else}
     <div class="flex-1 flex flex-col">
       {#if data.myTeam}
-        <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+        <div class="page">
           <TeamHeader
             team={data.myTeam}
             maxTeamSize={data.maxTeamSize}

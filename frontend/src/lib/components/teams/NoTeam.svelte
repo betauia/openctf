@@ -53,7 +53,7 @@
   </section>
 {/snippet}
 
-<div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+<div class="page">
   <section class="card p-6 flex flex-wrap items-center gap-6">
     <div class="flex items-center justify-center w-16 h-16 rounded-lg border border-dashed border-text/20 text-dim">
       <Users size="1.5rem" />

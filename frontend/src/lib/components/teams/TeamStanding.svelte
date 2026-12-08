@@ -15,7 +15,7 @@
 </script>
 
 <section class="card flex flex-col min-h-0 overflow-hidden">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
+  <div class="card-header">
     <div class="card-title">Standing</div>
     <span class="text-label text-dim">{teams.length} teams · points vs you</span>
   </div>

@@ -29,7 +29,7 @@
     {#if !selected}
       <div class="h-full flex items-center justify-center text-body text-dim">Pick a team on the left to scout it.</div>
     {:else}
-      <div class="w-full max-w-content mx-auto p-6 flex flex-col gap-3">
+      <div class="page">
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">
@@ -90,7 +90,7 @@
                 </div>
               </div>
               <section class="card overflow-hidden">
-                <div class="flex items-center justify-between px-5 pt-4 pb-3">
+                <div class="card-header">
                   <div class="card-title">Solved by them</div>
                   <ChevronLink href="/challenges" label="Challenges" />
                 </div>
