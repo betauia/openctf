@@ -1,8 +1,10 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import * as api from "#library/api.js";
-  import { afterLogin } from "#library/redirect.js";
+  import AuthCard from "#components/auth/AuthCard.svelte";
+  import AuthField from "#components/auth/AuthField.svelte";
+  import * as api from "#library/api/api.js";
+  import { afterLogin } from "#library/api/redirect.js";
   import { errorMessage } from "#library/utils.js";
 
   let username = $state("");
@@ -16,7 +18,7 @@
     busy = true;
     error = "";
     try {
-      await api.register({ username, email, password });
+      await api.register({ username: username.trim(), email, password });
       await goto(afterLogin(page.url), { refreshAll: true });
     } catch (e) {
       error = errorMessage(e, "Registration failed");
@@ -25,37 +27,36 @@
   }
 </script>
 
-<svelte:head><title>Register — OpenCTF</title></svelte:head>
+<svelte:head><title>Register | OpenCTF</title></svelte:head>
 
-<div class="bg-raised text-text pt-nav min-h-screen flex items-center justify-center">
-  <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
-    <h1 class="text-2xl font-bold text-text/92 m-0 mb-5">Create account</h1>
-
-    <form onsubmit={submit}>
-      <div class="flex flex-col gap-1.5 mb-4">
-        <label for="username" class="text-label text-text/45 tracking-[0.08em]"> Username </label>
-        <input id="username" type="text" autocomplete="username" required bind:value={username} class="field" />
-      </div>
-
-      <div class="flex flex-col gap-1.5 mb-4">
-        <label for="email" class="text-label text-text/45 tracking-[0.08em]"> Email </label>
-        <input id="email" type="email" autocomplete="email" required bind:value={email} class="field" />
-      </div>
-
-      <div class="flex flex-col gap-1.5 mb-4">
-        <label for="password" class="text-label text-text/45 tracking-[0.08em]"> Password </label>
-        <input id="password" type="password" autocomplete="new-password" required bind:value={password} class="field" />
-      </div>
-
-      <div class="text-label text-wrong min-h-0 mb-1.5">{error}</div>
-
-      <button type="submit" disabled={busy} class="btn-primary">
-        {busy ? "..." : "Create account"}
-      </button>
-    </form>
-
-    <p class="text-xs text-text/35 mt-5 mx-0 mb-0 text-center">
-      Already have an account? <a href="/login" class="text-accent no-underline"> Sign in </a>
-    </p>
-  </div>
-</div>
+<AuthCard
+  title="Create account"
+  {error}
+  {busy}
+  submitLabel="Create account"
+  switchText="Already have an account?"
+  switchLabel="Sign in"
+  switchHref="/login"
+  onsubmit={submit}
+>
+  <AuthField
+    id="username"
+    label="Username"
+    type="text"
+    autocomplete="username"
+    minlength={5}
+    maxlength={32}
+    hint="5–32 characters"
+    bind:value={username}
+  />
+  <AuthField id="email" label="Email" type="email" autocomplete="email" bind:value={email} />
+  <AuthField
+    id="password"
+    label="Password"
+    type="password"
+    autocomplete="new-password"
+    minlength={12}
+    hint="At least 12 characters"
+    bind:value={password}
+  />
+</AuthCard>

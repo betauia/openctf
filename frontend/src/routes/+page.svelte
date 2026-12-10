@@ -1,5 +1,20 @@
-<svelte:head><title>OpenCTF</title></svelte:head>
+<script lang="ts">
+  import HomeView from "#components/home/HomeView.svelte";
+  import type { PageProps } from "./$types";
 
-<div class="min-h-page mt-nav flex items-center justify-center bg-raised">
-  <p class="text-body text-text/30">This page will be customisable from the admin panel.</p>
+  let { data }: PageProps = $props();
+</script>
+
+<svelte:head><title>{data.settings?.ctf_name ?? "OpenCTF"}</title></svelte:head>
+
+<div class="min-h-page mt-nav bg-raised text-text">
+  <HomeView
+    settings={data.settings}
+    user={data.user}
+    teams={data.teams}
+    myTeam={data.myTeam}
+    solvedCount={data.solvedCount}
+    challengeCount={data.challengeCount}
+    editable={data.user?.role === "admin"}
+  />
 </div>

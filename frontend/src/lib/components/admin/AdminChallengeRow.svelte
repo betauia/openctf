@@ -1,0 +1,74 @@
+<script lang="ts">
+  import CategoryBadge from "#components/ui/CategoryBadge.svelte";
+  import DifficultyBadge from "#components/ui/DifficultyBadge.svelte";
+  import Tag from "#components/ui/Tag.svelte";
+  import type { ChallengeFilter } from "#library/challenges/filters.js";
+  import type { AdminChallenge } from "#library/types.js";
+  import { formatDateTime, formatLabel } from "#library/utils.js";
+
+  type Props = {
+    challenge: AdminChallenge;
+    filter: ChallengeFilter;
+    onopen: (tab: "overview" | "solves") => void;
+    oncategory: (category: string) => void;
+    ondifficulty: (difficulty: string) => void;
+  };
+  let { challenge, filter, onopen, oncategory, ondifficulty }: Props = $props();
+
+  let difficulty = $derived(challenge.difficulty.toLowerCase());
+  let remote = $derived(
+    challenge.connection_info ||
+      (challenge.docker_image ? `docker: ${challenge.docker_image}:${challenge.docker_port}` : null),
+  );
+</script>
+
+<tr class={["[&>td]:bg-elevated", !challenge.is_visible && "opacity-60"]}>
+  <td class="td">
+    <button onclick={() => onopen("overview")} class="text-left text-body text-muted-text font-medium hover:text-text">
+      {challenge.title}
+    </button>
+    {#if challenge.author}
+      <div class="text-2xs text-dim">{challenge.author}</div>
+    {/if}
+  </td>
+  <td class="td text-center">
+    <button
+      onclick={() => oncategory(challenge.category)}
+      title="Only show {formatLabel(challenge.category)}"
+      aria-pressed={filter.cat === challenge.category}
+      class="transition-opacity hover:opacity-75"
+    >
+      <CategoryBadge category={challenge.category} icon />
+    </button>
+  </td>
+  <td class="td text-center">
+    <DifficultyBadge
+      difficulty={challenge.difficulty}
+      title="Only show {formatLabel(challenge.difficulty)}"
+      pressed={filter.diff?.includes(difficulty) ?? false}
+      onclick={() => ondifficulty(difficulty)}
+    />
+  </td>
+  <td class="td text-body font-bold text-pts text-center">{challenge.points}</td>
+  <td class="td text-xs text-subtle text-center">
+    <button
+      onclick={() => onopen("solves")}
+      title="See who solved {challenge.title}"
+      class="px-2 py-1 rounded text-subtle tabular-nums transition-colors hover:text-text hover:bg-text/6"
+    >
+      {challenge.solves}
+    </button>
+  </td>
+  <td class="td text-center">
+    {#if challenge.is_visible}
+      <Tag label="Visible" tone="correct" />
+    {:else}
+      <Tag label="Hidden" tone="muted" />
+    {/if}
+  </td>
+  <td class="td max-w-[14rem] truncate font-mono text-2xs text-subtle" title={remote ?? undefined}>
+    {remote ?? "—"}
+  </td>
+  <td class="td text-xs text-subtle text-center">{challenge.files?.length ?? 0}</td>
+  <td class="td text-2xs text-subtle whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
+</tr>

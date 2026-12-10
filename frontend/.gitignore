@@ -25,10 +25,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# prettier stuff
-.prettierrc
-
 # playwright
 tests/.auth.json
+tests/.admin-auth.json
 test-results/
 playwright-report/

@@ -1,0 +1,48 @@
+<script lang="ts">
+  import Avatar from "#components/ui/Avatar.svelte";
+  import Tag from "#components/ui/Tag.svelte";
+  import type { Player } from "#library/types.js";
+  import { listRankClass } from "#library/ui/rank.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
+
+  let { players, meId }: { players: Player[]; meId: string } = $props();
+</script>
+
+<section class="absolute inset-0 card flex flex-col overflow-hidden">
+  <div class="card-header">
+    <div class="card-title">Players</div>
+    <div class="text-label text-dim">
+      {players.length}
+      {players.length === 1 ? "player" : "players"}
+    </div>
+  </div>
+  <div use:scrollFade class="scroll-fade flex-1 min-h-0 overflow-y-auto">
+    {#each players as player (player.id)}
+      {@const me = player.id === meId}
+      <a
+        href="/teams?member={player.id}"
+        class={[
+          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors",
+          "hover:bg-text/3",
+          me && "bg-accent/5",
+        ]}
+      >
+        <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(player.rank)]}>
+          {player.rank}
+        </span>
+        <Avatar name={player.username} size="lg" />
+        <div class="flex-1 min-w-0 flex items-center gap-2">
+          <span class={["text-body font-medium truncate", me ? "text-accent" : "text-muted-text"]}>
+            {player.username}
+          </span>
+          {#if me}
+            <Tag label="you" />
+          {/if}
+        </div>
+        <span class="w-16 text-right text-body font-bold text-pts tabular-nums">{player.score}</span>
+      </a>
+    {:else}
+      <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-dim">No players yet</div>
+    {/each}
+  </div>
+</section>

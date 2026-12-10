@@ -1,17 +1,24 @@
-import * as api from "#library/api.js";
-import { optional, requireUser, tolerated } from "#library/load.js";
+import * as api from "#library/api/api.js";
+import { optional, requireUser, tolerated } from "#library/api/load.js";
 import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async (event) => {
   const { user, settings } = await requireUser(event);
 
   const memberId = event.url.searchParams.get("member");
-  const myTeam = await optional(api.myTeam());
+  const myTeamData = optional(api.myTeam()).then((myTeam) =>
+    Promise.all([
+      myTeam,
+      myTeam ? tolerated(api.teamProgress(myTeam.id), null) : { value: null, error: null },
+      myTeam ? tolerated(api.teamActivity(myTeam.id), []) : { value: [], error: null },
+    ] as const),
+  );
 
-  const [progress, activity, member] = await Promise.all([
-    myTeam ? tolerated(api.teamProgress(myTeam.id), null) : { value: null, error: null },
-    myTeam ? tolerated(api.teamActivity(myTeam.id), []) : { value: [], error: null },
+  const [[myTeam, progress, activity], member, teams, players] = await Promise.all([
+    myTeamData,
     memberId ? tolerated(api.memberDetail(memberId), null) : { value: null, error: null },
+    tolerated(api.listTeams(), []),
+    tolerated(api.listPlayers(), []),
   ]);
 
   return {
@@ -21,5 +28,7 @@ export const load: PageLoad = async (event) => {
     progress: progress.value,
     activity,
     member,
+    teams: teams.value,
+    players: players.value,
   };
 };

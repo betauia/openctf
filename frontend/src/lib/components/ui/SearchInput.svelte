@@ -10,16 +10,11 @@
 
 <label
   class={[
-    "flex items-center gap-2 h-[2.125rem] px-3 rounded-md bg-background border border-text/10 cursor-text",
-    "transition-colors duration-100 focus-within:border-accent/60",
+    "flex items-center gap-2 h-9 px-3 rounded-md bg-background cursor-text",
+    "transition-colors focus-within:ring-1 focus-within:ring-accent/60",
     className,
   ]}
 >
-  <Search size="0.8125rem" class="shrink-0 text-text/30" />
-  <input
-    type="text"
-    {placeholder}
-    bind:value
-    class="flex-1 min-w-0 bg-transparent border-none outline-none p-0 text-xs text-muted-text"
-  />
+  <Search size="0.8125rem" class="shrink-0 text-dim" />
+  <input type="text" {placeholder} bind:value class="flex-1 min-w-0 outline-none text-xs text-muted-text" />
 </label>

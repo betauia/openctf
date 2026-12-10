@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CATEGORY_ICONS } from "#library/categories.js";
+  import { CATEGORY_ICONS } from "#library/challenges/categories.js";
   import { formatLabel } from "#library/utils.js";
 
   let { category, size = "md" }: { category: string; size?: "sm" | "md" } = $props();

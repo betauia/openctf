@@ -4,11 +4,12 @@
   import ScoutCategories from "#components/teams/ScoutCategories.svelte";
   import ScoutSidebar from "#components/teams/ScoutSidebar.svelte";
   import Avatar from "#components/ui/Avatar.svelte";
+  import Tag from "#components/ui/Tag.svelte";
   import CategoryIcon from "#components/ui/CategoryIcon.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
-  import ArrowLink from "#components/ui/ArrowLink.svelte";
-  import { challengesHref } from "#library/filters.js";
-  import { ArrowRight, Trophy, Users } from "lucide-svelte";
+  import ChevronLink from "#components/ui/ChevronLink.svelte";
+  import { challengesHref } from "#library/challenges/filters.js";
+  import { ChevronRight, Trophy, Users } from "lucide-svelte";
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
@@ -19,33 +20,32 @@
   let scoreDiff = $derived((selected?.score ?? 0) - (data.myTeam?.score ?? 0));
 </script>
 
-<svelte:head><title>Scout teams - OpenCTF</title></svelte:head>
+<svelte:head><title>Scout | OpenCTF</title></svelte:head>
 
-<div class="flex flex-col md:flex-row min-h-page md:h-page mt-nav bg-raised text-muted-text">
+<div class="flex h-page mt-nav bg-raised text-muted-text">
   <ScoutSidebar teams={data.teams} myTeam={data.myTeam} {highlighted} />
 
-  <main class="flex-1 min-w-0 md:overflow-y-auto">
+  <main class="flex-1 min-w-0 overflow-y-auto">
     {#if !selected}
-      <div class="h-full flex items-center justify-center text-body text-text/30">
-        Pick a team on the left to scout it.
-      </div>
+      <div class="h-full flex items-center justify-center text-body text-dim">Pick a team on the left to scout it.</div>
     {:else}
-      <div class="max-w-[60rem] mx-auto p-4 sm:p-6 flex flex-col gap-4">
+      <div class="page">
         <section class="card p-6 flex flex-wrap items-center gap-5">
           <Avatar name={selected.name} size="xl" />
           <div class="flex-1 min-w-60">
-            <h2 class="m-0 text-2xl font-bold text-text truncate">
-              {selected.name}
-            </h2>
-            <div class="flex flex-wrap items-center gap-2 mt-2.5">
-              <span class="pill text-text/70">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-2xl font-bold text-text truncate">{selected.name}</h2>
+              {#if selected.banned}<Tag label="banned" tone="wrong" />{/if}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span class="pill text-soft">
                 <Trophy size="0.6875rem" class="text-pts" />
                 Rank #{selected.rank}
               </span>
-              <span class="pill font-bold text-pts bg-pts/8 border-pts/20 tabular-nums">
+              <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
                 {selected.score} pts
               </span>
-              <span class="pill text-text/60">
+              <span class="pill text-soft">
                 <Users size="0.6875rem" />
                 {selected.member_count}
                 {selected.member_count === 1 ? "member" : "members"}
@@ -54,7 +54,7 @@
           </div>
           {#if comparing}
             <div class="text-right">
-              <div class="text-2xs tracking-[0.14em] text-text/35">VS YOUR TEAM</div>
+              <div class="text-2xs tracking-caps text-dim">VS YOUR TEAM</div>
               <div
                 class={[
                   "text-2xl font-bold tabular-nums mt-1",
@@ -65,7 +65,7 @@
               >
                 {Math.abs(scoreDiff)}
               </div>
-              <div class="text-label text-text/35">
+              <div class="text-label text-dim">
                 {#if scoreDiff > 0}
                   points ahead of you
                 {:else if scoreDiff < 0}
@@ -79,24 +79,27 @@
         </section>
 
         {#await data.scouted}
-          <div class="card py-12 text-center text-xs text-text/30">Loading solves...</div>
+          <div class="card py-12 text-center text-xs text-dim">Loading solves...</div>
         {:then loaded}
           {@const categories = loaded?.comparison?.categories ?? []}
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-            <ScoutCategories {categories} {comparing} />
-
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {#if comparing}
+              <div class="relative min-w-0 min-h-80">
+                <div class="absolute inset-0 grid">
+                  <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
+                </div>
+              </div>
               <section class="card overflow-hidden">
-                <div class="flex items-center justify-between px-5 pt-4 pb-3">
+                <div class="card-header">
                   <div class="card-title">Solved by them</div>
-                  <ArrowLink href="/challenges" label="Challenges" />
+                  <ChevronLink href="/challenges" label="Challenges" />
                 </div>
                 {#each loaded?.comparison?.missing ?? [] as challenge (challenge.id)}
                   <a
                     href={challengesHref({ open: challenge.id })}
                     title="Open {challenge.title}"
-                    class="group flex items-center gap-3 px-5 py-2.5 border-t border-text/5 no-underline
-                      transition-colors duration-100 hover:bg-text/4"
+                    class="group flex items-center gap-3 px-5 py-3 border-t border-text/5
+                      transition-colors hover:bg-text/4"
                   >
                     <CategoryIcon category={challenge.category} size="sm" />
                     <span class="flex-1 min-w-0 text-body text-muted-text truncate group-hover:text-text">
@@ -105,9 +108,9 @@
                     <span class="text-xs font-bold text-pts tabular-nums">
                       {challenge.points}
                     </span>
-                    <ArrowRight
+                    <ChevronRight
                       size="0.8125rem"
-                      class="text-text/20 transition-all duration-100 group-hover:text-accent group-hover:translate-x-0.5"
+                      class="text-faint transition-all group-hover:text-accent group-hover:translate-x-0.5"
                     />
                   </a>
                 {:else}
@@ -118,10 +121,16 @@
                   </EmptyState>
                 {/each}
               </section>
+            {:else}
+              <div class="min-w-0 lg:col-span-2">
+                <ScoutCategories {categories} entries={loaded?.entries ?? []} {comparing} />
+              </div>
             {/if}
           </div>
 
-          <Activity entries={loaded?.entries ?? []} error={loaded?.error ?? null} />
+          <div class="flex flex-col max-h-96">
+            <Activity entries={loaded?.entries ?? []} players={data.players} error={loaded?.error ?? null} />
+          </div>
         {/await}
       </div>
     {/if}

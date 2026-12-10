@@ -10,6 +10,7 @@ const PAGES = [
   "/scoreboard?tv",
   "/rules",
   "/admin/status",
+  "/",
   "/admin/config",
   "/admin/teams",
   "/admin/challenges",

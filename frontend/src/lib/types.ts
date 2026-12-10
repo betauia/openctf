@@ -4,6 +4,7 @@ export type User = {
   score: number;
   role: "user" | "maintainer" | "admin";
   rank: number;
+  points_gap: number | null;
 };
 
 export type Player = {
@@ -50,7 +51,15 @@ export type AdminTeam = Team & {
   invite_code?: string;
 };
 
+export type Stats = {
+  solved: number;
+  total: number;
+};
+
 export type MyTeam = Team & {
+  is_captain: boolean;
+  open_slots: number | null;
+  points_gap: number | null;
   members: Member[];
   invite_code?: string;
 };
@@ -87,7 +96,7 @@ export type Challenge = {
   connection_info?: string | null;
   docker_image?: string | null;
   docker_port: number;
-  files: string[];
+  files: string[] | null;
   is_visible: boolean;
 };
 
@@ -110,7 +119,6 @@ export type Solve = {
 
 export type SubmitResult = {
   correct: boolean;
-  challenge_id: string | null;
   points: number;
 };
 
@@ -128,7 +136,6 @@ export type PublicSettings = {
   max_team_size: number;
   rules: string;
   theme: ThemeId;
-  updated_at: string;
 };
 
 export type ThemeId = "uiactf" | "betauia";

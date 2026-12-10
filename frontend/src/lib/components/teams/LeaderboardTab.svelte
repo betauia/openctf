@@ -2,35 +2,34 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
+  import { listRankClass } from "#library/ui/rank.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
   import { Users } from "lucide-svelte";
 
-  let { teams, myTeam }: { teams: Team[]; myTeam: Team | null } = $props();
+  let { teams, myTeam, limit, rows }: { teams: Team[]; myTeam: Team | null; limit?: number; rows?: number } = $props();
 </script>
 
-<div class="w-full p-6 flex flex-col gap-4">
-  <section class="card overflow-hidden">
-    <div class="flex items-center justify-between px-5 pt-4 pb-3">
-      <div class="card-title">Leaderboard</div>
-      <div class="text-label text-text/30">
-        {teams.length}
-        {teams.length === 1 ? "team" : "teams"}
-      </div>
+<section class="card overflow-hidden">
+  <div class="card-header">
+    <div class="card-title">Teams</div>
+    <div class="text-label text-dim">
+      {teams.length}
+      {teams.length === 1 ? "team" : "teams"}
     </div>
-    {#each teams as team (team.id)}
+  </div>
+  <div
+    use:scrollFade
+    class="scroll-fade overflow-y-auto"
+    style:max-height={rows ? `calc(${rows} * (3.75rem + 1px))` : undefined}
+  >
+    {#each teams.slice(0, limit) as team (team.id)}
       {@const mine = team.id === myTeam?.id}
       <a
         href={mine ? "/teams" : `/teams/scout?team=${team.id}`}
-        class="flex items-center gap-4 px-5 py-3 border-t border-text/5 no-underline transition-colors
-          duration-100 hover:bg-text/3 {mine ? 'bg-accent/5' : ''}"
+        class="flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors
+           hover:bg-text/3 {mine ? 'bg-accent/5' : ''}"
       >
-        <span
-          class={[
-            "w-7 text-center text-xs font-bold tabular-nums",
-            team.rank === 1 && "text-pts",
-            team.rank !== 1 && team.rank <= 3 && "text-text/60",
-            team.rank > 3 && "text-text/25",
-          ]}
-        >
+        <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(team.rank)]}>
           {team.rank}
         </span>
         <Avatar name={team.name} size="lg" />
@@ -45,7 +44,7 @@
             <Tag label="banned" tone="wrong" />
           {/if}
         </div>
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-label text-text/35 w-24">
+        <span class="inline-flex items-center gap-2 text-label text-dim w-24">
           <Users size="0.6875rem" />
           {team.member_count}
           {team.member_count === 1 ? "member" : "members"}
@@ -55,5 +54,5 @@
         </span>
       </a>
     {/each}
-  </section>
-</div>
+  </div>
+</section>

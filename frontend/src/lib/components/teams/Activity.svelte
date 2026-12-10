@@ -1,53 +1,60 @@
 <script lang="ts">
   import Avatar from "#components/ui/Avatar.svelte";
   import EmptyState from "#components/ui/EmptyState.svelte";
-  import { challengesHref } from "#library/filters.js";
-  import type { ActivityEntry } from "#library/types.js";
-  import { timeAgo } from "#library/utils.js";
-  import { ArrowRight } from "lucide-svelte";
+  import { challengesHref } from "#library/challenges/filters.js";
+  import type { ActivityEntry, Player } from "#library/types.js";
+  import { exactTime, timeAgo } from "#library/utils.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
 
-  let { entries, error = null }: { entries: ActivityEntry[]; error?: string | null } = $props();
+  let { entries, players, error }: { entries: ActivityEntry[]; players: Player[]; error: string | null } = $props();
+
+  let playerIds = $derived(new Map(players.map((player) => [player.username, player.id])));
 </script>
 
-<div class="card flex flex-col">
-  <div class="flex items-center justify-between px-5 pt-4 pb-3">
+<div class="card flex flex-col min-h-0">
+  <div class="card-header">
     <div class="card-title">Recent Activity</div>
     {#if entries.length > 0}
-      <div class="text-label text-text/30">{entries.length} solves</div>
+      <div class="text-label text-dim">{entries.length} solves</div>
     {/if}
   </div>
-  <div class="max-h-80 overflow-y-auto">
+  <div use:scrollFade class="scroll-fade flex-1 min-h-0 overflow-y-auto">
     {#if error}
       <div class="text-center py-10 text-xs text-wrong/70">{error}</div>
     {:else if entries.length === 0}
       <EmptyState>No solves yet</EmptyState>
     {:else}
       {#each entries as entry (entry.username + entry.challenge_id)}
-        <a
-          href={challengesHref({ open: entry.challenge_id })}
-          title="Open {entry.challenge}"
-          class="group flex items-center gap-3 py-2.5 px-5 border-t border-text/5 no-underline
-            transition-colors duration-100 hover:bg-text/4"
-        >
-          <Avatar name={entry.username} size="sm" />
-          <div class="flex items-center flex-wrap gap-1.5 text-xs flex-1 min-w-0">
-            <span class="text-muted-text font-semibold">{entry.username}</span>
-            <span class="text-text/30">solved</span>
-            <span class="text-label py-px px-1.75 cat-{entry.category} group-hover:underline underline-offset-2">
+        {@const playerId = playerIds.get(entry.username)}
+        <div class="flex items-center gap-3 py-3 px-5 border-t border-text/5">
+          <div class="flex items-center flex-wrap gap-2 text-xs flex-1 min-w-0">
+            <svelte:element
+              this={playerId ? "a" : "span"}
+              href={playerId ? `/teams?member=${playerId}` : undefined}
+              title={playerId ? `View ${entry.username}` : undefined}
+              class="group flex items-center gap-2 shrink-0"
+            >
+              <Avatar name={entry.username} size="sm" />
+              <span class={["text-xs font-semibold text-muted-text", playerId && "group-hover:text-accent"]}>
+                {entry.username}
+              </span>
+            </svelte:element>
+            <span class="text-dim">solved</span>
+            <a
+              href={challengesHref({ open: entry.challenge_id })}
+              title="Open {entry.challenge}"
+              class="text-label py-px px-2 cat-{entry.category} hover:underline underline-offset-2"
+            >
               {entry.challenge}
-            </span>
+            </a>
           </div>
           <span class="text-xs font-bold text-pts tabular-nums">
             +{entry.points}
           </span>
-          <span class="text-label text-text/25 w-16 text-right shrink-0">
+          <span title={exactTime(entry.solved_at)} class="text-label text-faint w-16 text-right shrink-0">
             {timeAgo(entry.solved_at)}
           </span>
-          <ArrowRight
-            size="0.75rem"
-            class="text-text/15 shrink-0 transition-colors duration-100 group-hover:text-accent"
-          />
-        </a>
+        </div>
       {/each}
     {/if}
   </div>

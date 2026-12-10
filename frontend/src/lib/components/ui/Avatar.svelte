@@ -6,7 +6,7 @@
 
 <div
   class={[
-    "flex items-center justify-center shrink-0 bg-accent/15 border border-accent/30 font-bold text-accent",
+    "flex items-center justify-center shrink-0 bg-accent/15 font-bold text-accent",
     size === "xs" && "w-6 h-6 text-2xs rounded",
     size === "sm" && "w-7 h-7 text-label rounded",
     size === "md" && "w-8 h-8 text-xs rounded-md",
