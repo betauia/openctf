@@ -31,6 +31,26 @@ With Docker Compose (from the repository root), the `database` service starts fi
 docker compose up backend 
 ```
 
+## Seeding
+
+The files in `seed/` fill a development database with sample data. They are for development only: the seeded users all share the published password `dev-password-123`. Run them from the repository root, in this order:
+
+```sh
+cat backend/seed/challenges.sql | docker compose exec -T database psql -U openctf -d openctf
+cat backend/seed/users.sql      | docker compose exec -T database psql -U openctf -d openctf
+cat backend/seed/teams.sql      | docker compose exec -T database psql -U openctf -d openctf
+cat backend/seed/solves.sql     | docker compose exec -T database psql -U openctf -d openctf
+```
+
+| File             | Adds                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| `challenges.sql` | 20 visible challenges                                                                 |
+| `users.sql`      | `dev_admin`, `dev_maintainer` and 13 players, one of them banned                      |
+| `teams.sql`      | 5 teams: one full, one banned, one hidden, and the players' memberships, two players stay teamless |
+| `solves.sql`     | 15 solves, with the users' scores and the challenges' solve counts recalculated      |
+
+Each file runs in one transaction and skips what already exists, so it is safe to run again.
+
 ## Testing
 
 ```sh
