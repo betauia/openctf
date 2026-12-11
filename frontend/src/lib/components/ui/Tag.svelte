@@ -12,7 +12,7 @@
     tone === "correct" && "text-correct bg-correct/10",
     tone === "wrong" && "text-wrong bg-wrong/10",
     tone === "pts" && "text-pts bg-pts/10",
-    tone === "muted" && "text-subtle bg-text/5",
+    tone === "muted" && "text-dim bg-text/6",
   ]}
 >
   {#if Icon}<Icon size="0.625rem" />{/if}

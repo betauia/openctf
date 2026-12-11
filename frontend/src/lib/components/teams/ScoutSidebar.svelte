@@ -36,7 +36,7 @@
     </a>
   {/if}
 
-  <div class="px-4 pt-4 pb-3">
+  <div class="px-4 pt-4 pb-4">
     <SearchInput bind:value={search} placeholder="Search teams..." />
   </div>
 
@@ -47,10 +47,10 @@
       <button
         onclick={() => pick(team.id)}
         class={[
-          "w-full flex items-center gap-3 px-4 py-3 border-0 border-l-2 border-solid text-left transition-colors",
+          "w-full flex items-center gap-4 px-4 py-4 border-0 border-l-2 border-solid text-left transition-colors",
           team.id === highlighted
-            ? "bg-accent/8 border-l-accent"
-            : "bg-transparent border-l-transparent hover:bg-text/3",
+            ? "bg-accent/10 border-l-accent"
+            : "bg-transparent border-l-transparent hover:bg-text/4",
         ]}
       >
         <span class="w-6 text-center text-label font-bold tabular-nums text-dim">

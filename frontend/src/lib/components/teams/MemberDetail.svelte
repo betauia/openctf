@@ -20,7 +20,7 @@
   }
 </script>
 
-<div class="w-full p-6 flex flex-col gap-3">
+<div class="w-full p-6 flex flex-col gap-4">
   <button onclick={back} class="back-btn self-start">
     <ChevronLeft size="0.875rem" />
     Back
@@ -61,7 +61,7 @@
   </section>
 
   <section class="card overflow-hidden">
-    <div class="px-5 pt-4 pb-3 card-title">Solves</div>
+    <div class="px-5 pt-4 pb-4 card-title">Solves</div>
     {#if member.solves.length === 0}
       <EmptyState divided>No solves yet</EmptyState>
     {:else}
@@ -69,7 +69,7 @@
         <a
           href={challengesHref({ open: solve.challenge_id })}
           title="Open {solve.challenge}"
-          class="group flex items-center gap-4 px-5 py-3 border-t border-text/5
+          class="group list-row
             transition-colors hover:bg-text/4"
         >
           <CategoryIcon category={solve.category} />

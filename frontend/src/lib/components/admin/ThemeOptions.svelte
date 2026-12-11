@@ -8,7 +8,7 @@
   let { value, onchange }: { value: ThemeId; onchange: (theme: ThemeId) => void } = $props();
 </script>
 
-<div class="grid grid-cols-2 gap-3">
+<div class="grid grid-cols-2 gap-4">
   {#each THEMES as theme (theme.id)}
     {@const selected = theme.id === value}
     <button
@@ -18,10 +18,10 @@
       aria-pressed={selected}
       class={[
         "relative text-left rounded-md p-4 transition-colors",
-        selected ? "ring-2 ring-accent bg-accent/8" : "bg-background/40 hover:bg-text/6",
+        selected ? "ring-2 ring-accent bg-accent/10" : "bg-background/40 hover:bg-text/10",
       ]}
     >
-      <span class="h-6 flex items-center mb-3">
+      <span class="h-6 flex items-center mb-4">
         <ThemeLogo theme={theme.id} color={theme.swatches[3]} class="h-full" />
       </span>
       <span class="flex items-center gap-2">
@@ -31,7 +31,7 @@
       </span>
       {#if selected}
         <span
-          class="absolute top-3 right-3 flex items-center justify-center w-5 h-5 rounded-full bg-accent text-white"
+          class="absolute top-4 right-4 flex items-center justify-center w-5 h-5 rounded-full bg-accent text-white"
           in:scale={{ start: 0.5, duration: 150 }}
         >
           <Check size="0.75rem" />

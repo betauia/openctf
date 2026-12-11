@@ -21,11 +21,7 @@
       {@const me = player.id === meId}
       <a
         href="/teams?member={player.id}"
-        class={[
-          "flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors",
-          "hover:bg-text/3",
-          me && "bg-accent/5",
-        ]}
+        class={["list-row transition-colors", "hover:bg-text/4", me && "bg-accent/5"]}
       >
         <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(player.rank)]}>
           {player.rank}

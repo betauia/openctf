@@ -128,8 +128,8 @@ Conditional classes use the array form. Each item adds a class when it is true:
 ## Shared classes
 
 `global.css` has the shared classes: `page`, `card`, `card-header`,
-`card-title`, `pill`, `field`, `btn-primary`, `btn-secondary` and `icon-btn`.
-Use them instead of rebuilding them.
+`card-title`, `list-row`, `pill`, `field`, `btn-primary`, `btn-secondary` and
+`icon-btn`. Use them instead of rebuilding them.
 
 ```svelte
 <div class="card p-6">
@@ -170,8 +170,41 @@ values.
 
 Not this: `text-[#9aa0a6]`. This: `text-soft`.
 
-Greys have five steps, from the faintest to the strongest: `text-faint`,
-`text-dim`, `text-subtle`, `text-soft` and `text-strong`.
+Greys have four steps, from the faintest to the strongest: `text-faint`,
+`text-dim`, `text-soft` and `text-strong`.
+
+A wash of the accent colour has three strengths:
+
+| Class          | Use                                                            |
+| -------------- | -------------------------------------------------------------- |
+| `bg-accent/5`  | a row that is yours in a list                                  |
+| `bg-accent/10` | chips, tags, avatars, and a selected row or card               |
+| `bg-accent/20` | the selected pill: active nav link, tab, option or palette row |
+
+Do not add other strengths like `/8` or `/12`.
+
+Neutral washes, from the text colour, have four strengths:
+
+| Class              | Use                                                      |
+| ------------------ | -------------------------------------------------------- |
+| `hover:bg-text/4`  | a list or table row on hover                             |
+| `bg-text/6`        | a resting fill: pill, tag, icon button, disabled control |
+| `hover:bg-text/10` | a control on hover; also a secondary button at rest      |
+| `hover:bg-text/15` | a secondary button on hover; the switch when it is off   |
+
+`bg-text/40` is for the bars that draw data, like the "you" line. Do not add
+other strengths like `/3`, `/5` or `/8`.
+
+Borders and dividers have three strengths:
+
+| Class                  | Use                                                           |
+| ---------------------- | ------------------------------------------------------------- |
+| `border-text/5`        | a divider between rows, and a light section divider           |
+| `border-text/10`       | a stronger divider, like a panel's footer, and small outlines |
+| `border-text/15`       | a dashed placeholder, and an unchecked checkbox               |
+| `hover:border-text/25` | a dashed placeholder on hover                                 |
+
+Do not add other strengths like `/6`, `/8` or `/12`.
 
 Spaced capitals use `tracking-caps`. Transitions default to 100ms.
 
@@ -222,8 +255,8 @@ field, and the two groups sit 32px apart:
 </section>
 ```
 
-Cards on a page sit 12px apart, which is `gap-3`. That keeps them close without
-touching.
+Cards on a page sit 16px apart, which is `gap-4`. That keeps them close without
+touching. Do not use 12px (`p-3`, `gap-3`): it is off the scale, so use 8 or 16.
 
 A screen uses about three values, and bigger type gets more space around it.
 
@@ -236,12 +269,15 @@ A page does not change width when you move between pages, as long as it follows
 one of three shapes.
 
 - **Content pages** use the `page` class. It sets
-  `w-full max-w-content mx-auto p-6 flex flex-col gap-3`. The `max-w-content`
+  `w-full max-w-content mx-auto p-6 flex flex-col gap-4`. The `max-w-content`
   token is 75rem and is set in `@theme`. This is home, teams, scoreboard,
   account and the no-team page.
 - **Reading pages** use `w-full max-w-3xl mx-auto`. The rules page is one.
 - **Full-width pages** fill the screen with no maximum. The challenges page is
   one.
+
+The sign-in, register and error cards are centred on the screen and use
+`w-full max-w-xs`.
 
 ```svelte
 <div class="page">...</div>
@@ -299,17 +335,24 @@ A button is 36px high with 13px text. The capital letters are about 9px tall, so
 the visible gap above and below is about 13px. That is why the side padding is
 13px and not a round 16px.
 
-`btn-primary` and `btn-secondary` already do this:
+`btn-primary` and `btn-secondary` already do this. The height is a variable and
+the side padding follows from it:
 
 ```css
-padding-inline: calc((2.25rem - 1cap) / 2);
+--btn-height: 2.25rem;
+padding-inline: calc((var(--btn-height) - 1cap) / 2);
 ```
 
-So a new button needs no padding or height of its own:
+So a new button needs no padding or height of its own. For a smaller one, add
+`btn-sm` (2rem) or `btn-xs` (1.5rem). They change the variable, and the padding
+follows:
 
 ```svelte
 <button class="btn-primary">Create</button>
+<button class="btn-secondary btn-sm">Reset</button>
 ```
+
+Do not write `h-8 px-4` on a button. That bypasses the cap-height padding.
 
 Icons beside the text use a rem size that matches it, like `0.875rem`. The CSS
 unit `1lh` also works. It sizes the icon from the line height, so the gap holds

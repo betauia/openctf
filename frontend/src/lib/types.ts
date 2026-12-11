@@ -138,7 +138,7 @@ export type PublicSettings = {
   theme: ThemeId;
 };
 
-export type ThemeId = "uiactf" | "betauia";
+export type ThemeId = "betauia" | "openctf";
 
 export type SolveEvent = {
   challenge_id: string;

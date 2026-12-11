@@ -13,7 +13,7 @@
 </script>
 
 <section class="card px-5 pt-4 pb-5">
-  <div class="flex items-center justify-between mb-3">
+  <div class="flex items-center justify-between mb-4">
     <div class="card-title">Progress</div>
     <ChevronLink href="/challenges" label="Challenges" />
   </div>

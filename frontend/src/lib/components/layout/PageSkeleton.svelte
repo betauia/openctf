@@ -9,9 +9,9 @@
         <div class="w-16 h-16"></div>
         <div class="h-6 w-1/3"></div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-4">
         {#each [0, 1] as card (card)}
-          <div class="card p-6 flex flex-col gap-3">
+          <div class="card p-6 flex flex-col gap-4">
             {#each [0, 1, 2, 3, 4] as row (row)}
               <div class="h-9"></div>
             {/each}

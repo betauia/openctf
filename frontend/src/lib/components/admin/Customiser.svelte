@@ -96,13 +96,13 @@
   }
 </script>
 
-<div class="grid grid-cols-1 lg:grid-cols-[26rem_minmax(0,1fr)] gap-3 items-start">
+<div class="grid grid-cols-1 lg:grid-cols-[26rem_minmax(0,1fr)] gap-4 items-start">
   <form onsubmit={save} class="card overflow-hidden">
     {#each SECTIONS as section, index (section.id)}
-      <details open={index === 0} class={["group", index > 0 && "border-t border-text/6"]}>
+      <details open={index === 0} class={["group", index > 0 && "border-t border-text/5"]}>
         <summary
-          class="flex items-center gap-3 px-4 py-4 cursor-pointer list-none select-none transition-colors
-             hover:bg-text/3 [&::-webkit-details-marker]:hidden"
+          class="flex items-center gap-4 px-4 py-4 cursor-pointer list-none select-none transition-colors
+             hover:bg-text/4 [&::-webkit-details-marker]:hidden"
         >
           <section.Icon size="0.9375rem" class="shrink-0 text-dim group-open:text-accent" />
           <span class="flex flex-col flex-1 min-w-0">
@@ -140,7 +140,7 @@
       </details>
     {/each}
 
-    <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-text/6 bg-background/40">
+    <div class="flex items-center justify-end gap-2 px-4 py-4 border-t border-text/5 bg-background/40">
       {#if error}
         <span class="mr-auto text-xs text-wrong">{error}</span>
       {:else if justSaved}
@@ -149,7 +149,7 @@
           Saved
         </span>
       {:else if changedKeys.length > 0}
-        <span class="mr-auto text-xs text-subtle">Unsaved changes</span>
+        <span class="mr-auto text-xs text-dim">Unsaved changes</span>
       {/if}
       <button type="button" onclick={discard} disabled={changedKeys.length === 0 || saving} class="btn-secondary">
         Discard

@@ -34,4 +34,4 @@ func load(ctx context.Context, q database.Querier) (Settings, error) {
 	}, nil
 }
 
-var Themes = []string{"betauia", "uiactf"}
+var Themes = []string{"betauia", "openctf"}

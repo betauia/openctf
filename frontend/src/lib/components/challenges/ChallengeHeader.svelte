@@ -3,17 +3,15 @@
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
-  import { Check, User, Users, X } from "lucide-svelte";
+  import { User, Users, X } from "lucide-svelte";
 
   let {
     challenge,
-    solved,
     tab = $bindable(),
     onclose,
     onfilter,
   }: {
     challenge: Challenge;
-    solved: boolean;
     tab: "overview" | "solves";
     onclose: () => void;
     onfilter: (filter: ChallengeFilter) => void;
@@ -29,23 +27,17 @@
   let CatIcon = $derived(CATEGORY_ICONS[challenge.category]);
 </script>
 
-<div class="shrink-0 px-6 pt-5 pb-4 bg-elevated border-b border-text/6">
+<div class="shrink-0 px-6 pt-5 pb-4 bg-elevated border-b border-text/5">
   <div class="flex items-start gap-2">
     <h2 class="flex-1 min-w-0 text-xl font-bold leading-tight text-text">
       {challenge.title}
     </h2>
-    {#if solved}
-      <span class="pill shrink-0 font-medium text-correct bg-correct/10">
-        <Check size="0.75rem" />
-        Solved
-      </span>
-    {/if}
     <button onclick={onclose} aria-label="Close" class="icon-btn -mt-1 -mr-2">
       <X size="1rem" />
     </button>
   </div>
 
-  <div class="flex flex-wrap items-center gap-2 mt-3">
+  <div class="flex flex-wrap items-center gap-2 mt-4">
     <button
       onclick={() => onfilter({ cat: challenge.category })}
       title="Show all {formatLabel(challenge.category)} challenges"
@@ -89,9 +81,9 @@
     {#each TABS as { id, label } (id)}
       <button
         onclick={() => (tab = id)}
-        class="flex items-center px-3 py-1 rounded-full text-label tracking-caps
+        class="flex items-center px-4 py-1 rounded-full text-label tracking-caps
           transition-colors
-          {tab === id ? 'text-text bg-accent/15' : 'text-dim bg-transparent hover:text-soft'}"
+          {tab === id ? 'text-text bg-accent/20' : 'text-dim bg-transparent hover:text-soft'}"
       >
         {label}
       </button>

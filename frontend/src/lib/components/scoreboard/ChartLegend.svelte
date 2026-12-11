@@ -15,7 +15,7 @@
       onmouseenter={() => (hovered = team.id)}
       onmouseleave={() => (hovered = null)}
     >
-      <span class="w-3 h-[0.125rem] inline-block rounded-full bg-current"></span>
+      <span class="w-3 h-0.5 inline-block rounded-full bg-current"></span>
       {team.name}
     </button>
   {/each}

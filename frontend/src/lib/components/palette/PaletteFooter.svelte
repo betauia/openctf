@@ -8,13 +8,13 @@
   <kbd
     title={label}
     class="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-md border border-text/10 border-b-2
-      bg-elevated font-sans text-2xs text-subtle"
+      bg-elevated font-sans text-2xs text-dim"
   >
     {#if Icon}<Icon size="0.6875rem" strokeWidth={2.5} />{:else}{label}{/if}
   </kbd>
 {/snippet}
 
-<div class="flex items-center gap-4 px-4 py-3 bg-background border-t border-text/10 text-label text-dim">
+<div class="flex items-center gap-4 px-4 py-4 bg-background border-t border-text/10 text-label text-dim">
   <span class="flex items-center gap-2">
     {@render key("Up", ChevronUp)}{@render key("Down", ChevronDown)} navigate
   </span>

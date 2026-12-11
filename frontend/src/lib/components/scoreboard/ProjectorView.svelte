@@ -187,13 +187,13 @@
         <FinalPill />
       {/if}
     </div>
-    <div class="flex items-center gap-3 justify-self-end">
+    <div class="flex items-center gap-4 justify-self-end">
       <button
         onclick={() => (editing = !editing)}
         title="Customise layout"
         aria-label="Customise layout"
         aria-pressed={editing}
-        class={["icon-btn", editing && "text-accent bg-accent/15"]}
+        class={["icon-btn", editing && "text-accent bg-accent/20"]}
       >
         <LayoutDashboard size="1rem" />
       </button>
@@ -203,7 +203,7 @@
     </div>
   </header>
   {#if editing}
-    <div class="flex flex-wrap items-center gap-2 mx-6 mt-4 px-4 py-3 card">
+    <div class="flex flex-wrap items-center gap-2 mx-6 mt-4 px-4 py-4 card">
       <LayoutDashboard size="0.875rem" class="text-accent" />
       <span class="mr-2 text-body text-strong">Drag a card by its name, resize it from the corner</span>
       {#each hidden as id (id)}
@@ -215,11 +215,11 @@
       {#if notice}
         <span class="text-label text-wrong">{notice}</span>
       {/if}
-      <button onclick={reset} class="btn-secondary h-8 px-3 ml-auto text-xs">
+      <button onclick={reset} class="btn-secondary btn-sm ml-auto">
         <RotateCcw size="0.75rem" />
         Reset
       </button>
-      <button onclick={() => (editing = false)} class="btn-primary h-8 px-3 text-xs">
+      <button onclick={() => (editing = false)} class="btn-primary btn-sm">
         <Check size="0.75rem" />
         Done
       </button>
@@ -228,14 +228,14 @@
   <div
     bind:clientWidth={canvas.width}
     bind:clientHeight={canvas.height}
-    class="relative flex-1 min-h-0 m-6 grid grid-cols-12 grid-rows-12 gap-3"
+    class="relative flex-1 min-h-0 m-6 grid grid-cols-12 grid-rows-12 gap-4"
   >
     {#if editing}
       {#each { length: GRID * GRID } as _, cell (cell)}
         <div
           style:grid-column={(cell % GRID) + 1}
           style:grid-row={Math.floor(cell / GRID) + 1}
-          class="rounded-md border border-dashed border-text/8 pointer-events-none"
+          class="rounded-md border border-dashed border-text/15 pointer-events-none"
         ></div>
       {/each}
     {/if}
@@ -260,7 +260,7 @@
           {#if editing}
             <div
               class={[
-                "absolute inset-0 flex items-start justify-between p-3 rounded-lg border-2 border-dashed",
+                "absolute inset-0 flex items-start justify-between p-4 rounded-lg border-2 border-dashed",
                 "transition-colors",
                 active === id ? "border-accent bg-accent/10" : "border-accent/40 bg-raised/40",
               ]}

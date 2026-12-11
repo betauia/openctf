@@ -24,7 +24,7 @@
         "pill shrink-0 font-medium tabular-nums",
         gap > 0 && "text-correct bg-correct/10",
         gap < 0 && "text-wrong bg-wrong/10",
-        gap === 0 && "text-subtle",
+        gap === 0 && "text-dim",
       ]}
     >
       {#if gap > 0}
@@ -40,11 +40,11 @@
   {/if}
 {/snippet}
 
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 px-4 pt-4 shrink-0">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 px-4 pt-4 shrink-0">
   <TimeCard {settings} />
 
-  <div class="min-w-0 card px-4 py-3">
-    <div class="flex items-center gap-2 text-label text-subtle">
+  <div class="min-w-0 card px-4 py-4">
+    <div class="flex items-center gap-2 text-label text-dim">
       <Target size="0.75rem" />
       Progress
     </div>
@@ -60,8 +60,8 @@
     <ProgressBar percent={progressPct} class="mt-2 h-1" />
   </div>
 
-  <div class="min-w-0 card px-4 py-3">
-    <div class="flex items-center gap-2 text-label text-subtle">
+  <div class="min-w-0 card px-4 py-4">
+    <div class="flex items-center gap-2 text-label text-dim">
       <User size="0.75rem" />
       You
       <span class="ml-auto flex items-center">
@@ -79,10 +79,10 @@
   {#if myTeam}
     <a
       href="/teams"
-      class="group min-w-0 card px-4 py-3
+      class="group min-w-0 card px-4 py-4
         transition-shadow hover:shadow-lg hover:shadow-black/30"
     >
-      <div class="flex items-center gap-2 text-label text-subtle">
+      <div class="flex items-center gap-2 text-label text-dim">
         <Users size="0.75rem" />
         Team
         <span class="ml-auto flex items-center">
@@ -103,10 +103,10 @@
   {:else}
     <a
       href="/teams"
-      class="group min-w-0 rounded-lg border border-dashed border-text/12 px-4 py-3
+      class="group min-w-0 rounded-lg border border-dashed border-text/15 px-4 py-4
         transition-colors hover:border-text/25"
     >
-      <div class="flex items-center gap-2 text-label text-subtle">
+      <div class="flex items-center gap-2 text-label text-dim">
         <Users size="0.75rem" />
         Team
       </div>

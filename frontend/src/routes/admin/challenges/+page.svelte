@@ -70,13 +70,13 @@
   <div class="flex flex-wrap items-center gap-2 text-xs">
     <span class="pill text-soft">{data.challenges.length} total</span>
     <span class="pill text-correct bg-correct/10">{visibleCount} visible</span>
-    <span class="pill text-subtle">{data.challenges.length - visibleCount} hidden</span>
+    <span class="pill text-dim">{data.challenges.length - visibleCount} hidden</span>
     <span class="pill font-bold text-pts bg-pts/10 tabular-nums">{totalPoints} pts</span>
     <span class="pill text-soft">{totalSolves} solves</span>
   </div>
 
   <section class="card p-4 flex flex-col gap-4">
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-wrap items-center gap-4">
       <FilterMenu
         challenges={data.challenges}
         {filter}

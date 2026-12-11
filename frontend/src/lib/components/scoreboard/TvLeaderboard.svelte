@@ -11,7 +11,7 @@
 </script>
 
 <section class="card h-full flex flex-col overflow-hidden">
-  <div class="flex items-center justify-between px-6 pt-5 pb-3">
+  <div class="flex items-center justify-between px-6 pt-5 pb-4">
     <div class="text-lg font-medium text-strong">Leaderboard</div>
     <span class="text-body text-dim">
       {teams.length}
@@ -42,7 +42,7 @@
         <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
       </div>
     {:else}
-      <div class="py-10 text-center text-xl text-faint">No teams yet</div>
+      <div class="w-full flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>
     {/each}
   </div>
 </section>

@@ -7,15 +7,12 @@
     value: string;
     minlength?: number;
     maxlength?: number;
-    hint?: string;
+    placeholder?: string;
   };
-  let { id, label, type, autocomplete, value = $bindable(), minlength, maxlength, hint }: Props = $props();
+  let { id, label, type, autocomplete, value = $bindable(), minlength, maxlength, placeholder }: Props = $props();
 </script>
 
-<div class="flex flex-col gap-1 mb-3">
-  <label for={id} class="text-label text-subtle tracking-caps">{label}</label>
-  <input {id} {type} {autocomplete} {minlength} {maxlength} required bind:value class="field" />
-  {#if hint}
-    <span class="text-label text-dim">{hint}</span>
-  {/if}
+<div class="mb-base">
+  <label for={id} class="mb-tight block text-label text-dim tracking-caps">{label}</label>
+  <input {id} {type} {autocomplete} {minlength} {maxlength} {placeholder} required bind:value class="field" />
 </div>

@@ -18,7 +18,7 @@
 </script>
 
 <div class="bg-raised text-text pt-nav min-h-dvh flex items-center justify-center">
-  <div class="card rounded-xl py-8 px-8 w-[clamp(18.75rem,28vw,26.25rem)]">
+  <div class="card p-section w-full max-w-xs">
     <h1 class={["text-2xl font-bold text-strong text-center m-0", notice ? "mb-2" : "mb-4"]}>{title}</h1>
 
     {#if notice}
@@ -29,7 +29,7 @@
       {@render children()}
 
       {#if error}
-        <div class="text-label text-wrong mb-3">{error}</div>
+        <div class="text-label text-wrong mb-4">{error}</div>
       {/if}
 
       <button type="submit" disabled={busy} class="btn-primary w-full">

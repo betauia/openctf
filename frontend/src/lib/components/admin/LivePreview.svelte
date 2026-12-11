@@ -29,7 +29,7 @@
 
 <div class="flex flex-col gap-2 lg:sticky lg:top-[calc(var(--spacing-nav)+4.5rem)]">
   <div class="flex items-center justify-between">
-    <span class="text-label text-subtle">Live preview</span>
+    <span class="text-label text-dim">Live preview</span>
     <SegmentedControl options={VIEWS} value={view} onchange={(value) => (view = value)} class="w-40" />
   </div>
   <div

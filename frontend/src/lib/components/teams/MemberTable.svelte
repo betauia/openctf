@@ -2,6 +2,7 @@
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Member } from "#library/types.js";
+  import { scrollFade } from "#library/ui/scrollFade.js";
   import { Crown, UserPlus, X } from "lucide-svelte";
 
   type Props = {
@@ -32,7 +33,7 @@
 </script>
 
 <section class="card overflow-hidden">
-  <div class="px-5 pt-4 pb-3 card-title">Members</div>
+  <div class="px-5 pt-4 pb-4 card-title">Members</div>
 
   {#each members as member (member.id)}
     {@const share = teamScore ? Math.round((member.score / teamScore) * 100) : 0}
@@ -42,8 +43,8 @@
       tabindex="0"
       onclick={() => onselect(member)}
       onkeydown={(e) => selectOnEnter(e, member)}
-      class="group flex items-center gap-4 px-5 py-3 border-t border-text/5
-        transition-colors hover:bg-text/3"
+      class="group list-row
+        transition-colors hover:bg-text/4"
     >
       <Avatar name={member.username} size="lg" />
 
@@ -105,15 +106,17 @@
     </div>
   {/each}
 
-  {#if openSlots > 0}
-    <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
-      <div
-        class="w-9 h-9 rounded-md border border-dashed border-text/15 flex items-center justify-center
-          text-faint shrink-0"
-      >
-        <UserPlus size="0.875rem" />
+  <div use:scrollFade class="scroll-fade overflow-y-auto" style:max-height="calc(5 * (4.25rem + 1px))">
+    {#each { length: openSlots }, slot (slot)}
+      <div class="list-row">
+        <div
+          class="w-9 h-9 rounded-md border border-dashed border-text/15 flex items-center justify-center
+            text-faint shrink-0"
+        >
+          <UserPlus size="0.875rem" />
+        </div>
+        <span class="text-body text-dim">Open slot</span>
       </div>
-      <span class="text-body text-subtle">{openSlots} open {openSlots === 1 ? "slot" : "slots"}</span>
-    </div>
-  {/if}
+    {/each}
+  </div>
 </section>

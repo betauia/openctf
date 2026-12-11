@@ -27,13 +27,13 @@
   );
 </script>
 
-<aside class="shrink-0 bg-background flex flex-col w-40 overflow-x-hidden overflow-y-auto py-3">
+<aside class="shrink-0 bg-background flex flex-col w-40 overflow-x-hidden overflow-y-auto py-4">
   {#each entries as { cat, label, total, pct, Icon, color } (cat)}
     <button
       onclick={() => onselect(cat)}
       style:--item-color={color}
       class={[
-        "group flex flex-col shrink-0 py-3 px-3 text-subtle text-left w-full transition-colors hover:bg-text/3",
+        "group flex flex-col shrink-0 py-4 px-4 text-dim text-left w-full transition-colors hover:bg-text/4",
         activeCat === cat && "active",
       ]}
     >
@@ -47,7 +47,7 @@
           {#if Icon}<Icon size="0.8125rem" />{/if}
         </span>
         <span
-          class="text-body tracking-[0.03em] text-subtle transition-colors
+          class="text-body tracking-[0.03em] text-dim transition-colors
             group-hover:text-strong group-[.active]:text-strong"
         >
           {label} <em class="not-italic text-2xs text-faint ml-1">{total}</em>

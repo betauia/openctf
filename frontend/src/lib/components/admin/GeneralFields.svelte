@@ -5,14 +5,14 @@
 </script>
 
 {#snippet label(text: string, id: string)}
-  <label for={id} class="block mb-2 text-label text-subtle">{text}</label>
+  <label for={id} class="block mb-2 text-label text-dim">{text}</label>
 {/snippet}
 
 <div>
   {@render label("CTF name", "settings-name")}
   <input id="settings-name" type="text" maxlength="64" bind:value={draft.ctf_name} class="field" />
 </div>
-<div class="grid grid-cols-2 gap-3">
+<div class="grid grid-cols-2 gap-4">
   <div>
     {@render label("Starts", "settings-start")}
     <input id="settings-start" type="datetime-local" bind:value={draft.ctf_start} class="field [color-scheme:dark]" />
@@ -22,7 +22,7 @@
     <input id="settings-end" type="datetime-local" bind:value={draft.ctf_end} class="field [color-scheme:dark]" />
   </div>
 </div>
-<div class="grid grid-cols-2 gap-3 items-end">
+<div class="grid grid-cols-2 gap-4 items-end">
   <div>
     {@render label("Max team size", "settings-team-size")}
     <input
@@ -39,7 +39,7 @@
     role="switch"
     aria-checked={draft.registration}
     onclick={() => (draft.registration = !draft.registration)}
-    class="flex items-center justify-between gap-3 h-9.5 px-3 rounded-md bg-background
+    class="flex items-center justify-between gap-4 h-9.5 px-4 rounded-md bg-background
       text-sm text-muted-text transition-colors hover:bg-text/4"
   >
     Registration open

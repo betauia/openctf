@@ -60,7 +60,7 @@
         {:else}
           {@render controls()}
         {/if}
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-4">
           <LeaderboardTab teams={data.teams} myTeam={data.myTeam} rows={10} />
           <div class="relative min-h-80">
             <PlayerLeaderboard players={data.players} meId={data.user.id} />

@@ -26,7 +26,7 @@
 <AdminPage>
   <section class="card overflow-hidden">
     {#if data.instance}
-      <div class="px-5 pt-4 pb-3">
+      <div class="px-5 pt-4 pb-4">
         <div class="card-title">
           {data.instance.name}
         </div>
@@ -35,7 +35,7 @@
         </div>
       </div>
       {#each rows as row (row.label)}
-        <div class="flex items-center gap-4 px-5 py-3 border-t border-text/5">
+        <div class="list-row">
           <span class="w-24 shrink-0 text-label tracking-caps text-dim">
             {row.label}
           </span>

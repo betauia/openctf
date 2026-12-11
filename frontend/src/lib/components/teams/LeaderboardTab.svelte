@@ -20,14 +20,14 @@
   <div
     use:scrollFade
     class="scroll-fade overflow-y-auto"
-    style:max-height={rows ? `calc(${rows} * (3.75rem + 1px))` : undefined}
+    style:max-height={rows ? `calc(${rows} * (4.25rem + 1px))` : undefined}
   >
     {#each teams.slice(0, limit) as team (team.id)}
       {@const mine = team.id === myTeam?.id}
       <a
         href={mine ? "/teams" : `/teams/scout?team=${team.id}`}
-        class="flex items-center gap-4 px-5 py-3 border-t border-text/5 transition-colors
-           hover:bg-text/3 {mine ? 'bg-accent/5' : ''}"
+        class="list-row transition-colors
+           hover:bg-text/4 {mine ? 'bg-accent/5' : ''}"
       >
         <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(team.rank)]}>
           {team.rank}

@@ -3,55 +3,49 @@
   import { ChevronLeft, House } from "lucide-svelte";
 
   const JOKES = [
-    "You've wandered off the map. Points for exploring, minus points for everything else.",
+    "We would blame the intern, but this page was deployed on a Friday.",
+    "There's no place like 127.0.0.1, and this page isn't there either.",
+    "Our code is so clean, this page got garbage collected.",
     "404: flag not found. Also page not found. Also your sense of direction, apparently.",
-    "This page is like your teammate's \"I'll look at the pwn challenge\": it never showed up.",
-    "We checked robots.txt, the source, the cookies and the EXIF data. It's just gone.",
-    "Congratulations, you found the only challenge with no flag and no challenge.",
-    "Fuzzing the URL bar? Bold. Wrong, but bold.",
-    "This page has been base64-decoded into nothing. Twice.",
-    "Even with admin privileges this page wouldn't exist. We asked the backend team, they blamed the frontend.",
-    "The page you're looking for is in another castle. The castle is also a 404.",
-    "Have you tried turning the URL off and on again?",
-    "sudo find / -name {page} 2>/dev/null returned nothing. Not even sudo can help you.",
-    'Error 404: hint unlocked. The hint is "go back".',
-    "This page got first blood on not existing.",
-    "Our SOC has been notified that you are lost. They're laughing.",
     "Plot twist: the real flag was the 404s we hit along the way.",
+    "This page was deleted in a force push. Nobody will admit to it.",
+    "The cloud is just someone else's computer, and they lost this page too.",
+    "I blame the backend team, they broke the API endpoint.",
+    "It works on my machine.",
+    "EY! I haven't made this page yet.",
+    "You're lost, nothing here.",
+    "Heard of 100% uptime? Backend hasn't.",
+    "This page is in a better place now.",
+    "You found a dead end. Sadly it's the intended one.",
+    "Finding the page isn't a challenge.",
+    "This page is in a better place now. Frontend killed it.",
+    "Congratulations, you found the only page without bugs.",
+    "This page is on the todo list, I think.",
+    "What are you looking for a flag?",
+    "We looked everywhere. Even in ... light mode.",
   ];
 
   let notFound = $derived(page.status === 404);
-  let joke = $derived.by(() => {
-    const name = page.url.pathname.split("/").filter(Boolean).at(-1) ?? "/";
-    return JOKES[Math.floor(Math.random() * JOKES.length)].replace("{page}", () => readable(name));
-  });
-
-  function readable(segment: string) {
-    try {
-      return decodeURIComponent(segment);
-    } catch {
-      return segment;
-    }
-  }
+  const joke = JOKES[Math.floor(Math.random() * JOKES.length)];
 </script>
 
 <svelte:head><title>{page.status} | OpenCTF</title></svelte:head>
 
 <div class="min-h-page mt-nav bg-raised text-text flex items-center justify-center px-6">
-  <div class="w-full max-w-md card rounded-xl p-8 text-center">
+  <div class="w-full max-w-xs card p-section text-center">
     <div class="text-5xl font-bold text-accent tabular-nums">{page.status}</div>
-    <h1 class="m-0 mt-3 text-lg font-bold text-text">
+    <h1 class="m-0 mt-4 text-lg font-bold text-text">
       {notFound ? "Page not found" : "Something went wrong"}
     </h1>
-    <p class="m-0 mt-2 text-body leading-[1.7] text-subtle">
+    <p class="m-0 mt-2 grid min-h-[3lh] content-center text-balance text-body leading-[1.7] text-dim">
       {notFound ? joke : (page.error?.message ?? "An unexpected error occurred.")}
     </p>
     <div class="flex items-center justify-center gap-2 mt-6">
-      <button onclick={() => history.back()} class="btn-secondary h-8 px-4 text-xs">
+      <button onclick={() => history.back()} class="btn-secondary btn-sm">
         <ChevronLeft size="0.8125rem" />
         Back
       </button>
-      <a href="/challenges" class="btn-primary h-8 px-4 text-xs">
+      <a href="/challenges" class="btn-primary btn-sm">
         <House size="0.8125rem" />
         Challenges
       </a>

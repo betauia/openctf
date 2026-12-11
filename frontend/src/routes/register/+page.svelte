@@ -46,17 +46,24 @@
     autocomplete="username"
     minlength={5}
     maxlength={32}
-    hint="5–32 characters"
+    placeholder="5–32 characters"
     bind:value={username}
   />
-  <AuthField id="email" label="Email" type="email" autocomplete="email" bind:value={email} />
+  <AuthField
+    id="email"
+    label="Email"
+    type="email"
+    autocomplete="email"
+    placeholder="you@example.com"
+    bind:value={email}
+  />
   <AuthField
     id="password"
     label="Password"
     type="password"
     autocomplete="new-password"
     minlength={12}
-    hint="At least 12 characters"
+    placeholder="At least 12 characters"
     bind:value={password}
   />
 </AuthCard>

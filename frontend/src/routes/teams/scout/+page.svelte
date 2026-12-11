@@ -82,7 +82,7 @@
           <div class="card py-12 text-center text-xs text-dim">Loading solves...</div>
         {:then loaded}
           {@const categories = loaded?.comparison?.categories ?? []}
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {#if comparing}
               <div class="relative min-w-0 min-h-80">
                 <div class="absolute inset-0 grid">
@@ -98,7 +98,7 @@
                   <a
                     href={challengesHref({ open: challenge.id })}
                     title="Open {challenge.title}"
-                    class="group flex items-center gap-3 px-5 py-3 border-t border-text/5
+                    class="group flex items-center gap-4 px-5 py-4 border-t border-text/5
                       transition-colors hover:bg-text/4"
                   >
                     <CategoryIcon category={challenge.category} size="sm" />

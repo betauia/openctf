@@ -161,7 +161,7 @@
   <div bind:this={list} id="palette-list" role="listbox" class="max-h-[55vh] overflow-y-auto p-2">
     {#each groups as group (group.name)}
       <div role="group" aria-label={group.name}>
-        <div class="px-3 pt-3 pb-2 text-2xs tracking-caps uppercase text-dim">{group.name}</div>
+        <div class="px-4 pt-4 pb-2 text-2xs tracking-caps uppercase text-dim">{group.name}</div>
         {#each group.results as result (result.index)}
           <PaletteRow
             {result}
@@ -173,7 +173,7 @@
         {/each}
       </div>
     {:else}
-      <div class="px-3 py-8 text-center text-body text-dim">
+      <div class="px-4 py-8 text-center text-body text-dim">
         {menu?.prompt ? "Type a new name" : `No matches for "${query}"`}
       </div>
     {/each}

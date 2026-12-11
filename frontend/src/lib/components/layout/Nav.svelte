@@ -33,9 +33,9 @@
   <a
     href={link.href}
     class={[
-      "flex items-center shrink-0 px-3 py-1 rounded-full text-label tracking-caps",
+      "flex items-center shrink-0 px-4 py-1 rounded-full text-label tracking-caps",
       "transition-colors",
-      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/15" : "text-dim hover:text-soft",
+      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/20" : "text-dim hover:text-soft",
     ]}
   >
     {link.name}
@@ -58,16 +58,16 @@
       {/if}
     </div>
 
-    <div class="flex items-center gap-3 pl-2 pr-5 shrink-0">
+    <div class="flex items-center gap-4 pl-2 pr-5 shrink-0">
       {#if user}
         <div class="flex items-center h-8 rounded-md bg-text/6">
           <a
             href="/account"
             title="Account"
             class={[
-              "flex items-center gap-2 h-full pl-1 pr-3 rounded-l-md transition-colors",
+              "flex items-center gap-2 h-full pl-1 pr-4 rounded-l-md transition-colors",
               page.url.pathname.startsWith("/account")
-                ? "text-text bg-accent/15"
+                ? "text-text bg-accent/20"
                 : "text-muted-text hover:text-text hover:bg-text/4",
             ]}
           >
@@ -79,7 +79,7 @@
             title={logoutLabel}
             aria-label={logoutLabel}
             class={[
-              "flex items-center justify-center h-full px-3 border-l border-text/8",
+              "flex items-center justify-center h-full px-4 border-l border-text/10",
               "rounded-r-md transition-colors hover:text-accent hover:bg-accent/10",
               logoutFailed ? "text-wrong" : "text-dim",
             ]}
@@ -89,9 +89,9 @@
         </div>
       {:else}
         <a href="/login" class="group flex items-center h-8 rounded-md bg-text/6">
-          <span class="px-3 text-xs text-muted-text">Login</span>
+          <span class="px-4 text-xs text-muted-text">Login</span>
           <span
-            class="flex items-center justify-center h-full px-3 border-l border-text/8 text-dim rounded-r-md
+            class="flex items-center justify-center h-full px-4 border-l border-text/10 text-dim rounded-r-md
               transition-colors group-hover:text-accent group-hover:bg-accent/10"
           >
             <LogIn size="0.8125rem" />

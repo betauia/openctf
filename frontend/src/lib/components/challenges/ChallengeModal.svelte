@@ -71,10 +71,10 @@
     aria-label={challenge.title}
     class="flex w-[34rem] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-xl bg-raised"
   >
-    <ChallengeHeader {challenge} {solved} bind:tab {onclose} {onfilter} />
+    <ChallengeHeader {challenge} bind:tab {onclose} {onfilter} />
 
-    {#if tab === "overview"}
-      <div class="flex-1 flex flex-col gap-4 overflow-y-auto p-6">
+    <div class={["relative flex flex-1 flex-col overflow-hidden", tab === "solves" && "min-h-72"]}>
+      <div class={["flex flex-1 flex-col gap-4 overflow-y-auto p-6", tab !== "overview" && "invisible"]}>
         <div class="relative">
           <p
             class={["whitespace-pre-wrap text-body leading-[1.75] text-soft", collapsed && "max-h-23 overflow-hidden"]}
@@ -101,7 +101,7 @@
 
         {#if solved}
           <div
-            class="flex items-center gap-2 h-[2.5rem] px-4 rounded-md bg-correct/10
+            class="flex items-center gap-2 h-10 px-4 rounded-md bg-correct/10
               text-body text-correct"
           >
             <Check size="0.875rem" class="shrink-0" />
@@ -121,8 +121,11 @@
           {/if}
         {/await}
       </div>
-    {:else}
-      <SolvesList {solves} error={solvesError} />
-    {/if}
+      {#if tab === "solves"}
+        <div class="absolute inset-0 flex flex-col bg-raised">
+          <SolvesList {solves} error={solvesError} />
+        </div>
+      {/if}
+    </div>
   </div>
 </div>

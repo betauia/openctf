@@ -50,7 +50,7 @@
   </button>
 {/snippet}
 
-<div class="flex flex-wrap items-center gap-4 px-5 py-3 border-t border-text/5">
+<div class="list-row flex-wrap">
   <Avatar name={team.name} size="lg" />
 
   <div class="flex-1 min-w-48">
@@ -64,7 +64,7 @@
           onkeydown={cancelOnEscape}
           class="field flex-1 min-w-0 max-w-56 h-6 px-2 py-0 text-body font-medium text-text"
         />
-        <button type="submit" class="btn-primary h-6 px-3 text-label"> Save </button>
+        <button type="submit" class="btn-primary btn-xs"> Save </button>
         <button type="button" onclick={() => (renaming = false)} class="shrink-0 text-label text-dim hover:text-text">
           Cancel
         </button>

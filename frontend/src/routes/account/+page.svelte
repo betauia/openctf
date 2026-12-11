@@ -87,7 +87,7 @@
             bind:value={confirmation}
           />
         </div>
-        <div class="flex items-center justify-end gap-3">
+        <div class="flex items-center justify-end gap-4">
           {#if error || problem}
             <span class="mr-auto text-label text-wrong">{error || problem}</span>
           {:else if saved}

@@ -19,7 +19,7 @@
       };
     }
     if (end === null) {
-      return { label: "Time left", value: "—", sub: "", color: "text-subtle" };
+      return { label: "Time left", value: "—", sub: "", color: "text-dim" };
     }
     if (now < end) {
       const remaining = end - now;
@@ -53,7 +53,7 @@
   }
 </script>
 
-<div class={["min-w-0 px-4 py-3", inset ? "rounded-md bg-background/70" : "card"]}>
+<div class={["min-w-0 px-4 py-4", inset ? "rounded-md bg-background/70" : "card"]}>
   <div class={["flex items-center gap-2 text-label transition-colors duration-300", clock.color]}>
     <Clock size="0.75rem" />
     {clock.label}
