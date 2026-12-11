@@ -71,7 +71,7 @@
     aria-label={challenge.title}
     class="flex w-[34rem] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-xl bg-raised"
   >
-    <ChallengeHeader {challenge} {solved} bind:tab {onclose} {onfilter} />
+    <ChallengeHeader {challenge} bind:tab {onclose} {onfilter} />
 
     <div class={["relative flex flex-1 flex-col overflow-hidden", tab === "solves" && "min-h-72"]}>
       <div class={["flex flex-1 flex-col gap-4 overflow-y-auto p-6", tab !== "overview" && "invisible"]}>

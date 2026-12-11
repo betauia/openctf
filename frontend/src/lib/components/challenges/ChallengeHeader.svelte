@@ -3,17 +3,15 @@
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
   import { formatLabel } from "#library/utils.js";
-  import { Check, User, Users, X } from "lucide-svelte";
+  import { User, Users, X } from "lucide-svelte";
 
   let {
     challenge,
-    solved,
     tab = $bindable(),
     onclose,
     onfilter,
   }: {
     challenge: Challenge;
-    solved: boolean;
     tab: "overview" | "solves";
     onclose: () => void;
     onfilter: (filter: ChallengeFilter) => void;
@@ -34,12 +32,6 @@
     <h2 class="flex-1 min-w-0 text-xl font-bold leading-tight text-text">
       {challenge.title}
     </h2>
-    {#if solved}
-      <span class="pill shrink-0 font-medium text-correct bg-correct/10">
-        <Check size="0.75rem" />
-        Solved
-      </span>
-    {/if}
     <button onclick={onclose} aria-label="Close" class="icon-btn -mt-1 -mr-2">
       <X size="1rem" />
     </button>
