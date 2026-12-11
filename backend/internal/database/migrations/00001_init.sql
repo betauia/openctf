@@ -44,14 +44,18 @@ CREATE TABLE challenges (
     created_by_id   UUID REFERENCES users (id) ON DELETE SET NULL,
     uploaded_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE TABLE challenge_files (
-    id              UUID PRIMARY KEY,
-    challenge_id    UUID NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,
-    filename        TEXT NOT NULL, 
-    filepath        TEXT NOT NULL,
-    uploaded_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
+-- CREATE TABLE challenge_files (
+--     id              UUID PRIMARY KEY,
+--     challenge_id    UUID NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,
+--     filename        TEXT NOT NULL, 
+--     filepath        TEXT NOT NULL,
+--     uploaded_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- );
+CREATE TABLE categories (
+    idd     UUID PRIMARY KEY,
+    name    TEXT NOT NULL
+    icon    TEXT NOT NULL
+)
 CREATE TABLE solves (
     id           UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id      UUID        NOT NULL REFERENCES users (id) ON DELETE CASCADE,

@@ -8,25 +8,27 @@ import (
 	"os"
 
 	"github.com/betauia/openctf/backend/internal/auth"
-	"github.com/betauia/openctf/backend/internal/authz"
 	"github.com/betauia/openctf/backend/internal/database"
 	"github.com/betauia/openctf/backend/internal/httpx"
+	"github.com/betauia/openctf/backend/internal/policy"
 )
 
 func (h *Handler) Register(mux *http.ServeMux) {
 	// Player
-	mux.HandleFunc("GET /api/challenges", h.a.Authorise(authz.ChallengeRead, h.getChallenges))
-	mux.HandleFunc("GET /api/challenges/{id}", h.a.Authorise(authz.ChallengeRead, h.getChallenge))
-	mux.HandleFunc("GET /api/challenges/{id}/solves", h.a.Authorise(authz.ChallengeViewSolves, h.viewSolves))
-	mux.HandleFunc("GET /api/challenges/{id}/files", h.a.Authorise(authz.ChallengeDownload, h.getFiles))
-	mux.HandleFunc("GET /api/challenges/{id}/files/{fid}", h.a.Authorise(authz.ChallengeDownload, h.getFile))
-	mux.HandleFunc("POST /api/challenges/submit", h.a.Authorise(authz.ChallengeSubmit, h.submitFlag))
+	mux.HandleFunc("GET /api/challenges", h.a.Authorise(policy.ChallengeRead, h.getChallenges))
+	mux.HandleFunc("GET /api/challenges/{id}", h.a.Authorise(policy.ChallengeRead, h.getChallenge))
+	mux.HandleFunc("GET /api/challenges/{id}/solves", h.a.Authorise(policy.ChallengeViewSolves, h.viewSolves))
+	mux.HandleFunc("GET /api/challenges/{id}/files", h.a.Authorise(policy.ChallengeDownload, h.getFiles))
+	mux.HandleFunc("GET /api/challenges/{id}/files/{fid}", h.a.Authorise(policy.ChallengeDownload, h.getFile))
+	mux.HandleFunc("POST /api/challenges/submit", h.a.Authorise(policy.ChallengeSubmit, h.submitFlag))
 
 	// Admin
-	mux.HandleFunc("GET /api/admin/challenges", h.a.Authorise(authz.ChallengeReadSecrets, h.adminGetChallenges))
-	mux.HandleFunc("GET /api/admin/challenges/{id}", h.a.Authorise(authz.ChallengeReadSecrets, h.adminGetChallenge))
-	mux.HandleFunc("GET /api/admin/challenges/{id}/files", h.a.Authorise(authz.ChallengeManageFiles, h.adminGetFiles))
-	mux.HandleFunc("GET /api/admin/challenges/{id}/files/{fid}", h.a.Authorise(authz.ChallengeManageFiles, h.adminGetFile))
+	mux.HandleFunc("POST /api/admin/challenges", h.a.Authorise(policy.ChallengeCreate, h.createChallenge))
+	mux.HandleFunc("DELETE /api/admin/challenges/{id}", h.a.Authorise(policy.ChallengeDelete, h.deleteChallenge))
+	mux.HandleFunc("GET /api/admin/challenges", h.a.Authorise(policy.ChallengeReadSecrets, h.adminGetChallenges))
+	mux.HandleFunc("GET /api/admin/challenges/{id}", h.a.Authorise(policy.ChallengeReadSecrets, h.adminGetChallenge))
+	mux.HandleFunc("GET /api/admin/challenges/{id}/files", h.a.Authorise(policy.ChallengeManageFiles, h.adminGetFiles))
+	mux.HandleFunc("GET /api/admin/challenges/{id}/files/{fid}", h.a.Authorise(policy.ChallengeManageFiles, h.adminGetFile))
 }
 
 // Player Functions
@@ -211,4 +213,12 @@ func (h *Handler) adminGetFiles(w http.ResponseWriter, r *http.Request, u *auth.
 		return
 	}
 	httpx.JSON(w, http.StatusOK, files)
+}
+
+func (h *Handler) createChallenge(w http.ResponseWriter, r *http.Request, u *auth.User) {
+
+}
+
+func (h *Handler) deleteChallenge(w http.ResponseWriter, r *http.Request, u *auth.User) {
+
 }
