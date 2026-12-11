@@ -26,7 +26,7 @@ player who is in a team.
 To add the example challenges, run this from the repository root:
 
 ```sh
-docker compose exec -T database psql -U openctf -d openctf < backend/seed.sql
+docker compose exec -T database psql -U openctf -d openctf < backend/seed/challenges.sql
 ```
 
 ## Checks
