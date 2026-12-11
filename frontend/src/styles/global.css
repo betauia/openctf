@@ -166,7 +166,8 @@
 
   .field {
     @apply w-full py-2 px-4 rounded-md bg-background outline-none text-sm leading-5
-      text-muted-text transition-colors focus:ring-1 focus:ring-accent/60;
+      text-muted-text placeholder:text-dim placeholder:opacity-60 transition-colors focus:ring-1
+      focus:ring-accent/60;
   }
 
   .btn-primary,
